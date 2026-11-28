@@ -20,6 +20,9 @@ const dishAliases: Record<string, string[]> = {
   eclairs: [
     'еклер',
     'еклери',
+    'заварні тістечка',
+    'cream puffs',
+    'petisús',
     'еклерів',
     'eclair',
     'eclairs',

@@ -4,20 +4,36 @@ import {
   composeRecipeWithCream,
   resolveSelectedCreamRecipeId,
 } from './cream-composition.ts';
-import { getRecipeContent } from './registry.ts';
+import { getRecipeCreamOptions } from './cream-option-copy.ts';
+import { getLocalizedRecipePath } from '../../lib/i18n/routes.ts';
+import { getRecipe, getRecipeContent } from './registry.ts';
 
-void test('a host recipe starts without an implied cream selection', () => {
+void test('profiteroles start with the photographed condensed milk buttercream', () => {
   const eclairs = getRecipeContent('eclairs', 'uk');
   assert.ok(eclairs);
 
   assert.equal(resolveSelectedCreamRecipeId(eclairs, undefined), null);
   const unselected = composeRecipeWithCream(eclairs, null, null);
-  assert.equal(unselected.ingredientSections.length, 1);
+  assert.deepEqual(unselected.ingredientSections.map((s) => s.id), ['choux', 'condensed-milk-cream']);
   assert.equal(
     unselected.steps.some((step) => step.id === 'fill'),
     true,
   );
   assert.deepEqual(unselected.steps, eclairs.steps);
+});
+
+void test('the original profiterole filling opens the standalone card with the same ingredients and method', () => {
+  const host = getRecipe('eclairs')!;
+  const cream = getRecipe('condensed-milk-cream')!;
+  for (const locale of ['uk', 'en', 'es'] as const) {
+    const [original] = getRecipeCreamOptions(host, locale, (id) => getLocalizedRecipePath(id, locale)!);
+    assert.equal(original.id, cream.id);
+    assert.equal(original.title, cream.title[locale]);
+    assert.equal(original.href, getLocalizedRecipePath(cream.id, locale));
+  }
+  assert.deepEqual(host.ingredientSections.find((part) => part.id === cream.id), cream.ingredientSections[0]);
+  assert.deepEqual(host.steps.find((step) => step.id === cream.id), cream.steps[0]);
+  assert(cream.relatedRecipeIds.includes(host.id));
 });
 
 void test('a selected cream contributes namespaced ingredients and steps before filling', () => {
@@ -34,6 +50,9 @@ void test('a selected cream contributes namespaced ingredients and steps before 
   const composed = composeRecipeWithCream(eclairs, custard, selectedId);
 
   assert.equal(composed.ingredientSections.length, 2);
+  assert(!composed.steps.some((step) => step.id === 'condensed-milk-cream'));
+  assert(!composed.ingredientSections.some((section) => section.id === 'condensed-milk-cream'));
+  assert.equal(composed.evidence?.status, 'suggested');
   assert(
     composed.ingredientSections[1].ingredients.every((ingredient) =>
       ingredient.id.startsWith('cream-vanilla-egg-custard-'),

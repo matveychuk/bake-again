@@ -66,7 +66,7 @@ const sitemap = await sitemapResponse.text();
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
-assert.equal(entries.length, 84);
+assert.equal(entries.length, 87);
 const isUkBlogPath = (path) => path === '/uk/blog' || path.startsWith('/uk/blog/');
 for (const entry of entries) {
   if (entry.includes('<loc>https://bakeagain.com/uk/blog')) {
@@ -119,7 +119,7 @@ for (const entry of entries) {
     recipePages++;
   }
 }
-assert.equal(recipePages, 69);
+assert.equal(recipePages, 72);
 for (const [locale, slug] of Object.entries(slugs)) {
   const html = await (await request(`/${locale}/recipes/${slug}`)).text();
   assert.equal(

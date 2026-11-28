@@ -38,7 +38,7 @@ import {
   getRecipeContent,
   getRecipeDocument,
 } from '@/content/recipes/registry';
-import { getCreamOptionCopy } from '@/content/recipes/cream-option-copy';
+import { getCreamOptionCopy, getRecipeCreamOptions } from '@/content/recipes/cream-option-copy';
 import {
   composeRecipeWithCream,
   resolveSelectedCreamRecipeId,
@@ -190,19 +190,10 @@ export function InventoryRecipeDetail({
           `/${locale}/recipes/${recipeId}`)
       : `/recipes/${recipeId}`;
   };
-  const creamOptions = structured?.creamOptions?.recipeIds
-    .map((recipeId) => ({
-      id: recipeId,
-      href: linkedRecipePath(recipeId),
-      ...getCreamOptionCopy(recipeId, locale),
-    }))
-    .sort((left, right) =>
-      left.id === structured.creamOptions?.recommendedRecipeId
-        ? -1
-        : right.id === structured.creamOptions?.recommendedRecipeId
-          ? 1
-          : 0,
-    );
+  const host = document?.recipe;
+  const includedCreamId = host?.creamOptions?.includedCreamId;
+  const needsCream = Boolean(host?.creamOptions && !includedCreamId && !selectedCreamRecipeId);
+  const creamOptions = getRecipeCreamOptions(host, locale, linkedRecipePath);
 
   const structuredData =
     configuredStructured &&
@@ -248,7 +239,7 @@ export function InventoryRecipeDetail({
             ? getCreamOptionCopy(selectedCreamRecipeId, locale).title
             : undefined
         }
-        needsCream={Boolean(structured?.creamOptions && !selectedCreamRecipeId)}
+        needsCream={needsCream}
       />
     );
   }
@@ -353,12 +344,13 @@ export function InventoryRecipeDetail({
           recipeId={recipe.id}
         />
 
-        {structured?.creamOptions && creamOptions ? (
+        {host?.creamOptions ? (
           <RecipeCreamSelector
             locale={locale}
             options={creamOptions}
-            recommendedRecipeId={structured.creamOptions.recommendedRecipeId}
-            selectedRecipeId={selectedCreamRecipeId}
+            recommendedRecipeId={host.creamOptions.recommendedRecipeId}
+            includedOptionId={includedCreamId}
+            selectedRecipeId={selectedCreamRecipeId ?? includedCreamId ?? null}
           />
         ) : null}
 
@@ -487,13 +479,11 @@ export function InventoryRecipeDetail({
               }
               locale={locale}
               href={
-                structured?.creamOptions && !selectedCreamRecipeId
+                needsCream
                   ? '#cream-options'
                   : cookModePath
               }
-              needsCream={Boolean(
-                structured?.creamOptions && !selectedCreamRecipeId,
-              )}
+              needsCream={needsCream}
               hasMethod={methodSteps.length > 0}
               secondaryAction={
                 helpConfiguration ? (
@@ -509,7 +499,7 @@ export function InventoryRecipeDetail({
             {methodSteps.length > 0 ? (
               <ol className={styles.steps}>
                 {methodSteps.map((step, index) => (
-                  <li key={step.id}>
+                  <li key={step.id} id={step.id === includedCreamId ? `recipe-step-${step.id}` : undefined}>
                     <RecipeStepContent
                       stepNumber={String(index + 1).padStart(2, '0')}
                       meta={step.meta}
@@ -573,9 +563,7 @@ export function InventoryRecipeDetail({
                       locale={locale}
                       href={cookModePath}
                       step={{ id: step.id, title: step.title }}
-                      needsCream={Boolean(
-                        structured?.creamOptions && !selectedCreamRecipeId,
-                      )}
+                      needsCream={needsCream}
                     />
                     {invitation?.afterStepId === step.id && (
                       <RecipePdfInvitation

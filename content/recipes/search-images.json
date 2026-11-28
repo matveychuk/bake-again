@@ -245,7 +245,7 @@
     ]
   },
   "eclairs": {
-    "source": "/images/recipes/profiteroles-card-v2.webp",
+    "source": "/media/recipes/eclairs/author-2026-10-31/profiteroles-plate-2437.webp",
     "images": [
       {
         "url": "/images/seo/eclairs-4x3.webp",
@@ -366,6 +366,21 @@
         "url": "/images/seo/chocolate-ganache-16x9.webp",
         "width": 1200,
         "height": 675
+      }
+    ]
+  },
+  "condensed-milk-cream": {
+    "source": "/media/recipes/eclairs/author-2026-10-31/filled-shell-2432.webp",
+    "images": [
+      {
+        "url": "/images/seo/condensed-milk-cream-4x3.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "url": "/images/seo/condensed-milk-cream-16x9.webp",
+        "width": 960,
+        "height": 540
       }
     ]
   }

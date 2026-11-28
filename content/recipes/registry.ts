@@ -18,6 +18,7 @@ import {
   vanillaButtercreamRecipe,
   vanillaEggCustardRecipe,
 } from './cream-recipes.ts';
+import { condensedMilkCreamRecipe } from './condensed-milk-cream.recipe.ts';
 import { eclairsRecipe } from './eclairs.recipe.ts';
 import { easterBreadRecipe } from './easter-bread.recipe.ts';
 import { fruitSpongeRollRecipe } from './fruit-sponge-roll.recipe.ts';
@@ -60,6 +61,7 @@ export const recipes: readonly Recipe[] = [
   pruneCakeRecipe,
   cinnamonRollsRecipe,
   eclairsRecipe,
+  condensedMilkCreamRecipe,
   easterBreadRecipe,
   appleFrittersRecipe,
   bananaFrittersRecipe,

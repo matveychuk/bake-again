@@ -322,16 +322,16 @@ void test('apple-banana Cook Mode uses banana instead of added sweetener', () =>
   assert.match(steps[6].tip ?? '', /банан швидко підрум’янюється/i);
 });
 
-void test('eclairs Cook Mode keeps the four Ukrainian checkpoint photos', () => {
-  const content = getRecipeContent('eclairs', 'uk');
-  assert.ok(content);
-
+void test('profiterole Cook Mode preserves the author’s photo sequence and cream quantities', () => {
+  const content = getRecipeContent('eclairs', 'uk')!;
   const steps = createRecipeCookSteps(content, 'uk');
-  assert.equal(steps.length, 8);
-  assert.equal(steps[2].media?.[0]?.id, 'eclairs-cooked-panade-v1');
-  assert.equal(steps[3].media?.[0]?.id, 'eclairs-heavy-ribbon-v2');
-  assert.equal(steps[4].media?.[0]?.id, 'eclairs-piped-profiteroles-v2');
-  assert.equal(steps[6].media?.[0]?.id, 'eclairs-dry-hollow-shells-v2');
+  assert.equal(steps.length, 14);
+  const photos = steps.flatMap((step) => step.media ?? []);
+  assert.equal(photos.length, 20);
+  assert.deepEqual(photos.map((photo) => photo.id), content.steps.flatMap((step) => step.media ?? []).map((photo) => photo.id));
+  assert(photos.every((photo) => photo.src.includes('/eclairs/author-2026-10-31/') && photo.fit === 'cover'));
+  assert.deepEqual(steps.find((step) => step.stepIds.includes('condensed-milk-cream'))?.ingredients.map((i) => i.id),
+    ['filling-butter', 'condensed-milk']);
 });
 
 void test('both profiterole oven phases are available without scaling their duration', () => {

@@ -735,8 +735,17 @@ export const stepHelpCatalog: Record<
       ),
     ),
   },
+  'condensed-milk-cream': {
+    'condensed-milk-cream': skip('Описано м’якість масла і змішування зі згущеним молоком.'),
+  },
   eclairs: {
-    'mix-dry': skip('Просте просіювання перелічених інгредієнтів.'),
+    'add-flour': skip('Першу грудкувату стадію заварювання показано на фото.'),
+    'beat-eggs': skip('Ступінь змішування білків і жовтків показано на фото.'),
+    'add-eggs': skip('Послідовне введення порцій описано в кроці.'),
+    'load-bag': skip('Підготовку мішка описано в самому кроці.'),
+    'dry-shells': skip('Отвір для виходу пари й досушування описано в кроці.'),
+    'condensed-milk-cream': skip('Описано м’якість масла і змішування зі згущеним молоком.'),
+    'mix-dry': skip('У кроці перелічено сухі інгредієнти, які треба змішати.'),
     'heat-liquid': help(
       q(
         'tip',
@@ -753,7 +762,7 @@ export const stepHelpCatalog: Record<
         '¿Puedo añadir los huevos a la masa escaldada caliente?',
       ),
     ),
-    'add-eggs': help(
+    'check-dough': help(
       q(
         'checkpoint',
         'Як зрозуміти, що заварному тісту вже достатньо яйця?',
@@ -777,7 +786,7 @@ export const stepHelpCatalog: Record<
         '¿Cómo distingo las piezas hechas de las que aún están poco horneadas?',
       ),
     ),
-    'dry-shells': help(
+    'cool-shells': help(
       q(
         'checkpoint',
         'Якими мають бути оболонки після досушування й охолодження?',

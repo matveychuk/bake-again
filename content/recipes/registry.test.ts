@@ -495,7 +495,13 @@ void test('keeps the tested profiterole quantities, yield and Ukrainian guidance
   assert.match(recipe?.evidence?.explanation ?? '', /20 профітролів/i);
   assert.equal(recipe?.yield?.label, 'Близько 20 профітролів');
   assert.match(recipe?.geometry?.label ?? '', /волоський горіх/);
-  assert.equal(recipe?.overview.timing.totalElapsedMinutes, null);
+  assert.equal(recipe?.overview.timing.activeMinutes, 30);
+  assert.equal(recipe?.overview.timing.totalElapsedMinutes, 60);
+  assert.deepEqual(ingredients.find((line) => line.id === 'powdered-sugar')?.quantity.base, {
+    kind: 'exact', value: 1, unit: 'tsp',
+  });
+  assert(ingredients.every((line) => !line.note));
+  assert.match(recipe?.steps[0].title ?? '', /змішайте/i);
   assert.equal(recipe?.overview.difficulty, 'medium');
   assert.equal(recipe?.presentation, 'concise');
   assert.deepEqual(flour?.quantity.base, {
@@ -509,19 +515,16 @@ void test('keeps the tested profiterole quantities, yield and Ukrainian guidance
     value: 4,
     unit: 'piece',
   });
-  assert.equal(recipe?.steps.length, 8);
-  assert.match(recipe?.steps[3]?.checkpoint ?? '', /важкою стрічкою/i);
-  assert.equal(recipe?.steps[2]?.media?.[0]?.id, 'eclairs-cooked-panade-v1');
-  assert.equal(recipe?.steps[3]?.media?.[0]?.id, 'eclairs-heavy-ribbon-v2');
-  assert.equal(
-    recipe?.steps[4]?.media?.[0]?.id,
-    'eclairs-piped-profiteroles-v2',
-  );
-  assert.equal(
-    recipe?.steps[6]?.media?.[0]?.id,
-    'eclairs-dry-hollow-shells-v2',
-  );
-  assert.equal(recipe?.steps[5]?.meta, '200°C · 10 хв, потім 180°C · 15 хв');
+  assert.equal(recipe?.steps.length, 14);
+  const byId = (id: string) => recipe?.steps.find((step) => step.id === id);
+  assert.match(byId('check-dough')?.checkpoint ?? '', /важкою стрічкою/i);
+  assert.equal(byId('bake')?.meta, '200°C · 10 хв, потім 180°C · 15 хв');
+  const filling = recipe?.ingredientSections.find((section) => section.id === 'condensed-milk-cream');
+  assert.deepEqual(filling?.ingredients.map((line) => line.quantity.base), [
+    { kind: 'exact', value: 200, unit: 'g' },
+    { kind: 'exact', value: 100, unit: 'ml' },
+  ]);
+  assert.equal(byId('fill')?.media?.at(-1)?.id, 'eclairs-filled-shell-2432');
   assert.equal(recipe?.gapNote, undefined);
 });
 
@@ -659,7 +662,7 @@ void test('keeps cream compatibility and recommendation on the host recipe', () 
     assert.deepEqual(eclairs?.creamOptions?.recipeIds, expectedCreamIds);
     assert.equal(
       eclairs?.creamOptions?.recommendedRecipeId,
-      'vanilla-egg-custard',
+      'condensed-milk-cream',
     );
   }
 

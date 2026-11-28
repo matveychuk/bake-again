@@ -27,6 +27,11 @@ export const recipeSlugs: Record<string, Record<AppLocale, string>> = {
     en: 'lemon-butter-cream-cheese-frosting',
     es: 'crema-de-mantequilla-y-queso-al-limon',
   },
+  'condensed-milk-cream': {
+    uk: 'maslianyi-krem-zi-zghushchenym-molokom',
+    en: 'condensed-milk-buttercream',
+    es: 'crema-de-mantequilla-y-leche-condensada',
+  },
   'chocolate-ganache': {
     uk: 'shokoladnyi-hanash', en: 'chocolate-ganache', es: 'ganache-de-chocolate',
   },

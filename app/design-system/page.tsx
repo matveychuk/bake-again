@@ -89,7 +89,7 @@ import { ActionReviewExample } from '@/components/assistant/action-review-exampl
 import { Wordmark } from '@/components/site/wordmark';
 import { glutenFreeNapoleonRecipe } from '@/content/recipes/gluten-free-napoleon.recipe';
 import { recipeDetailTitles } from '@/content/recipes/catalog-locales';
-import { getCreamOptionCopy } from '@/content/recipes/cream-option-copy';
+import { getRecipeCreamOptions } from '@/content/recipes/cream-option-copy';
 import styles from './design-system.module.css';
 import { RecipeUtilityActions } from '@/components/recipe/recipe-utility-actions';
 import { recipePublicLink } from '@/content/recipes/recipe-public-link';
@@ -174,13 +174,10 @@ const colours = [
   },
 ];
 
-const creamSelectorOptions = (
-  ['mascarpone-whipped-cream', 'vanilla-buttercream'] as const
-).map((id) => ({
-  id,
-  ...getCreamOptionCopy(id, 'uk'),
-  href: getLocalizedRecipePath(id, 'uk')!,
-}));
+const creamSelectorOptions = getRecipeCreamOptions(
+  getRecipeDocument('eclairs', 'uk')?.recipe, 'uk',
+  (id) => getLocalizedRecipePath(id, 'uk')!,
+);
 
 const space = [4, 8, 12, 16, 24, 32, 48, 64, 96];
 
@@ -936,8 +933,10 @@ export default function DesignSystemPage() {
               <RecipeCreamSelector
                 locale="uk"
                 options={creamSelectorOptions}
-                recommendedRecipeId="mascarpone-whipped-cream"
-                selectedRecipeId={null}
+                includedOptionId="condensed-milk-cream"
+                recommendedRecipeId="condensed-milk-cream"
+                selectedRecipeId="condensed-milk-cream"
+                initiallyExpanded
               />
             </div>
 

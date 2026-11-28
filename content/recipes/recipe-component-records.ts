@@ -25,7 +25,7 @@ export function getComponentCopy(id: string, locale: AppLocale) {
 export function getComponentPageRecipe(slug: string) {
   const recipe = recipes.find(
     (recipe) =>
-      isReusableComponentRecipeId(recipe.id) && recipe.slug.en === slug,
+      isReusableComponentRecipeId(recipe.id) && (recipe.id === slug || recipe.slug.en === slug),
   );
   return recipe ? recipeInventoryView(recipe) : null;
 }

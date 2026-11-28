@@ -1,9 +1,10 @@
+import { condensedMilkCreamRecipe } from './condensed-milk-cream.recipe.ts';
 import type { Recipe } from './recipe.types.ts';
 
 export const eclairsRecipe = {
   schemaVersion: 3,
   id: 'eclairs',
-  versionId: 'eclairs-source-v1',
+  versionId: 'eclairs-v2',
   publicationStatus: 'published',
   translationState: {
     uk: 'reviewed',
@@ -21,20 +22,20 @@ export const eclairsRecipe = {
     uk: 'Безглютенові профітролі',
   },
   summary: {
-    en: 'Crisp, hollow choux pastries with a soft cream filling.',
-    es: 'Bocaditos de pasta choux huecos y crujientes con un relleno cremoso.',
-    uk: 'Порожнисті заварні тістечка з тонкою золотистою оболонкою й ніжною начинкою.',
+    en: 'These gluten-free choux buns have a thin golden crust and a hollow centre. I filled the batch in the photos with condensed milk buttercream.',
+    es: 'Estos profiteroles tienen una corteza fina y dorada y quedan huecos por dentro. Los de las fotos los rellené con crema de mantequilla y leche condensada.',
+    uk: 'У цих профітролів тонка золотиста скоринка й порожниста серединка. Партію на фото я наповнила масляним кремом зі згущеним молоком.',
   },
   categoryIds: [],
   situationIds: [],
   difficulty: 'medium',
   baseProvenance: {
     state: 'tested',
-    sourceIds: ['eclairs-recorded-source'],
+    sourceIds: ['eclairs-recorded-source', 'eclairs-author-bake'],
   },
   timing: {
-    activeMinutes: 15,
-    totalElapsedMinutes: null,
+    activeMinutes: 30,
+    totalElapsedMinutes: 60,
     planningNote: null,
     phases: [
       {
@@ -170,6 +171,18 @@ export const eclairsRecipe = {
         uk: 'кондитерський мішок',
       },
     },
+    {
+      id: 'teaspoon',
+      name: { uk: 'чайна ложка', en: 'teaspoon', es: 'cucharita' },
+    },
+    {
+      id: 'whisk',
+      name: {
+        en: 'whisk',
+        es: 'varillas',
+        uk: 'вінчик',
+      },
+    },
   ],
   flourConfiguration: {
     commercialMixLineId: 'flour',
@@ -186,9 +199,9 @@ export const eclairsRecipe = {
     {
       id: 'before-0',
       text: {
-        en: 'Prepare the selected cream in advance and chill it completely. Fill only completely cooled shells.',
-        es: 'Prepara con antelación la crema elegida y enfríala por completo. Rellena solo las piezas completamente frías.',
-        uk: 'Заздалегідь приготуйте вибраний крем і повністю охолодіть його. Наповнюйте лише повністю охололі оболонки.',
+        en: 'Line a baking tray with parchment. Preheat the oven to 200°C so the piped dough can go straight in.',
+        es: 'Forra una bandeja con papel de horno. Precalienta el horno a 200 °C para poder meter la masa en cuanto la formes.',
+        uk: 'Застеліть деко пергаментом. Розігрійте духовку до 200 °C, щоб відсаджене тісто можна було одразу поставити випікатися.',
       },
     },
   ],
@@ -228,11 +241,6 @@ export const eclairsRecipe = {
               mode: 'base',
             },
           },
-          qualifier: {
-            en: 'The exact flour mix used in the successful bake.',
-            es: 'Es la mezcla exacta utilizada en el horneado exitoso.',
-            uk: 'Саме цю суміш використано в успішній випічці.',
-          },
         },
         {
           id: 'powdered-sugar',
@@ -247,16 +255,7 @@ export const eclairsRecipe = {
             },
           ],
           quantity: {
-            base: {
-              kind: 'exact',
-              value: 2.3542,
-              unit: 'g',
-            },
-            equivalent: {
-              kind: 'exact',
-              value: 1,
-              unit: 'tsp',
-            },
+            base: { kind: 'exact', value: 1, unit: 'tsp' },
             shopping: {
               mode: 'base',
             },
@@ -316,9 +315,9 @@ export const eclairsRecipe = {
             {
               ingredientId: 'butter',
               name: {
-                en: 'Unsalted butter',
-                es: 'Mantequilla sin sal',
-                uk: 'Несолоне вершкове масло',
+                en: 'Butter',
+                es: 'Mantequilla',
+                uk: 'Вершкове масло',
               },
             },
           ],
@@ -331,11 +330,6 @@ export const eclairsRecipe = {
             shopping: {
               mode: 'base',
             },
-          },
-          qualifier: {
-            en: 'Chilled and cut into cubes.',
-            es: 'Fría y cortada en dados.',
-            uk: 'Охолоджене й нарізане кубиками.',
           },
         },
         {
@@ -362,27 +356,23 @@ export const eclairsRecipe = {
               rounding: 'up',
             },
           },
-          qualifier: {
-            en: 'Lightly beaten. The tested version uses 4 small eggs.',
-            es: 'Ligeramente batidos. En la versión probada se usaron 4 huevos pequeños.',
-            uk: 'Злегка збийте. У перевіреній версії використано 4 маленькі яйця.',
-          },
         },
       ],
     },
+    condensedMilkCreamRecipe.ingredientSections[0],
   ],
   steps: [
     {
       id: 'mix-dry',
       title: {
-        en: 'Sift the dry ingredients',
-        es: 'Tamiza los ingredientes secos',
-        uk: 'Просійте сухі інгредієнти',
+        en: 'Mix the dry ingredients',
+        es: 'Mezcla los ingredientes secos',
+        uk: 'Змішайте сухі інгредієнти',
       },
       instruction: {
-        en: 'Sift the Schär Mix B Bread flour, icing sugar and salt together into a small bowl.',
-        es: 'Tamiza en un bol pequeño la mezcla Schär Mix B Bread, el azúcar glas y la sal.',
-        uk: 'Просійте в невелику миску борошняну суміш Schär Mix B Bread, цукрову пудру й сіль.',
+        en: 'Mix the Schär Mix B Bread flour, icing sugar and salt in a small bowl.',
+        es: 'Mezcla en un bol pequeño la harina Schär Mix B Bread, el azúcar glas y la sal.',
+        uk: 'У невеликій мисці змішайте борошняну суміш Schär Mix B Bread, цукрову пудру й сіль.',
       },
       ingredientLineIds: ['flour', 'powdered-sugar', 'salt'],
       guidance: [],
@@ -400,6 +390,7 @@ export const eclairsRecipe = {
         ],
       },
       equipmentIds: ['bowl'],
+      mediaIds: ['eclairs-dry-mix-2418'],
     },
     {
       id: 'heat-liquid',
@@ -409,9 +400,9 @@ export const eclairsRecipe = {
         uk: 'Розтопіть масло у воді',
       },
       instruction: {
-        en: 'Put the water and butter in a small saucepan. Heat gently until the butter has melted, then bring the mixture to a boil.',
-        es: 'Pon el agua y la mantequilla en un cazo pequeño. Calienta suavemente hasta que la mantequilla se derrita y después lleva la mezcla a ebullición.',
-        uk: 'Покладіть воду й масло в невелику каструлю. Нагрівайте на слабкому вогні, доки масло не розтане, а потім доведіть суміш до кипіння.',
+        en: 'Put the water and cubed butter in a small saucepan. Heat gently until the last piece of butter melts, then bring to a boil.',
+        es: 'Pon el agua y la mantequilla en dados en un cazo. Calienta a fuego suave hasta que se derrita el último trozo y lleva a ebullición.',
+        uk: 'Налийте в сотейник воду й додайте масло кубиками. Нагрівайте на слабкому вогні, доки останній шматочок масла не розтане. Потім доведіть до кипіння.',
       },
       ingredientLineIds: ['water', 'butter'],
       guidance: [
@@ -436,18 +427,36 @@ export const eclairsRecipe = {
         ],
       },
       equipmentIds: ['saucepan'],
+      mediaIds: ['eclairs-butter-in-water-2420', 'eclairs-melted-butter-2420'],
+    },
+    {
+      id: 'add-flour',
+      guidance: [],
+      ingredientLineIds: [],
+      title: {
+        en: 'Add the dry mixture',
+        es: 'Añade la mezcla seca',
+        uk: 'Всипте суху суміш',
+      },
+      instruction: {
+        en: 'Tip all the dry ingredients into the boiling water and butter. Take the pan off the heat and stir immediately. At first the mixture forms uneven clumps with flour visible between them.',
+        es: 'Echa toda la mezcla seca en el agua hirviendo con mantequilla. Retira el cazo del fuego y remueve enseguida. Al principio verás grumos y algo de harina entre ellos.',
+        uk: 'Всипте всю суху суміш у киплячу воду з маслом і зніміть сотейник з вогню. Одразу перемішайте. Спершу вийдуть нерівні грудочки, а між ними ще буде видно борошно.',
+      },
+      mediaIds: ['eclairs-flour-in-pan-2421', 'eclairs-rough-paste-2421'],
+      equipmentIds: ['saucepan', 'spatula'],
     },
     {
       id: 'cook-panade',
       title: {
-        en: 'Cook the choux base',
-        es: 'Cuece la base de la masa',
-        uk: 'Заваріть основу',
+        en: 'Bring the paste together and let the steam escape',
+        es: 'Trabaja la masa y deja salir el vapor',
+        uk: 'Зберіть тісто докупи й випустіть пару',
       },
       instruction: {
-        en: 'Add all the dry mixture at once and remove the saucepan from the heat. Beat firmly with a spatula until the dough comes together and pulls away from the sides of the pan. Stir over low heat briefly, then set aside for a few minutes, beating out some of the hot steam.',
-        es: 'Añade de golpe toda la mezcla seca y retira el cazo del fuego. Bate con firmeza con una espátula hasta que la masa se una y se separe de las paredes. Remueve brevemente a fuego bajo y deja reposar unos minutos mientras eliminas parte del vapor caliente.',
-        uk: 'Одразу всипте всю суху суміш і зніміть каструлю з вогню. Енергійно вимішуйте лопаткою, доки тісто не збереться докупи й не відійде від стінок. Ненадовго поверніть на слабкий вогонь, а потім відставте на кілька хвилин, продовжуючи перемішувати й випускаючи гарячу пару.',
+        en: 'Beat with a spatula, scraping in any flour from the sides. Once the paste comes together and the spatula leaves a clear path across the bottom, stir briefly over low heat. Take the pan off the heat and keep stirring for a few minutes to release the steam.',
+        es: 'Remueve con energía con una espátula, recogiendo la harina de las paredes. Cuando la masa se una y puedas ver el fondo al pasar la espátula, remueve un momento a fuego suave. Retira el cazo y sigue removiendo unos minutos para que salga el vapor.',
+        uk: 'Енергійно вимішуйте лопаткою, захоплюючи борошно зі стінок. Коли тісто збереться докупи й за лопаткою буде видно дно, ненадовго поверніть сотейник на слабкий вогонь. Зніміть і ще кілька хвилин перемішуйте, щоб вийшла гаряча пара.',
       },
       ingredientLineIds: [],
       guidance: [
@@ -461,8 +470,25 @@ export const eclairsRecipe = {
           },
         },
       ],
-      mediaIds: ['eclairs-cooked-panade-v1'],
+      mediaIds: ['eclairs-cooked-panade-2421'],
       equipmentIds: ['spatula', 'saucepan'],
+    },
+    {
+      id: 'beat-eggs',
+      guidance: [],
+      ingredientLineIds: ['eggs'],
+      title: {
+        en: 'Whisk the eggs',
+        es: 'Bate los huevos',
+        uk: 'Розмішайте яйця вінчиком',
+      },
+      instruction: {
+        en: 'While the paste cools, crack the eggs into a separate bowl. Whisk lightly to combine the whites and yolks so you can add them a little at a time.',
+        es: 'Mientras se templa la masa, casca los huevos en un bol. Bátelos ligeramente con unas varillas hasta mezclar claras y yemas para poder incorporarlos poco a poco.',
+        uk: 'Поки основа остигає, розбийте яйця в окрему миску. Злегка розмішайте вінчиком, щоб білки й жовтки з’єдналися. Так їх зручно додавати потроху.',
+      },
+      mediaIds: ['eclairs-four-eggs-2422', 'eclairs-beaten-eggs-2422'],
+      equipmentIds: ['bowl', 'whisk'],
     },
     {
       id: 'add-eggs',
@@ -472,11 +498,17 @@ export const eclairsRecipe = {
         uk: 'Поступово введіть яйця',
       },
       instruction: {
-        en: 'Add the lightly beaten eggs a little at a time, mixing thoroughly after every addition, until the dough is soft, smooth and glossy.',
-        es: 'Añade los huevos ligeramente batidos en pequeñas porciones y mezcla bien después de cada una hasta obtener una masa blanda, lisa y brillante.',
-        uk: 'Додавайте злегка збиті яйця невеликими порціями, щоразу ретельно вимішуючи, доки тісто не стане м’яким, гладким і блискучим.',
+        en: 'Mix a little beaten egg into the warm paste. Add the next splash once the previous one is absorbed and the mixture is smooth again. Hold back a little egg for the final consistency check.',
+        es: 'Incorpora un poco de huevo batido a la masa templada. Añade la siguiente porción cuando se haya integrado la anterior y la masa vuelva a estar lisa. Reserva un poco para el ajuste final.',
+        uk: 'Влийте трохи збитих яєць у теплу основу й ретельно перемішайте. Додавайте наступну порцію, коли попередня вже ввібралася і в сотейнику знову однорідне тісто. Залиште трохи яйця для останньої перевірки.',
       },
-      ingredientLineIds: ['eggs'],
+      ingredientLineIds: [],
+      guidance: [],
+      mediaIds: ['eclairs-fold-in-egg-2423', 'eclairs-smooth-dough-2424'],
+      equipmentIds: ['spatula'],
+    },
+    {
+      id: 'check-dough',
       guidance: [
         {
           id: 'add-eggs-checkpoint',
@@ -491,20 +523,42 @@ export const eclairsRecipe = {
           id: 'add-eggs-tip',
           kind: 'practicalTip',
           text: {
-            en: 'Four small eggs were ideal in the tested bake. Hold back the last addition until you have checked the texture.',
-            es: 'Cuatro huevos pequeños fueron ideales en la prueba. Reserva la última porción hasta comprobar la textura.',
-            uk: 'У перевіреній випічці ідеально підійшли 4 маленькі яйця. Перед останньою порцією обов’язково перевірте консистенцію.',
+            en: 'I used four small eggs for the batch in the photos. If your eggs are larger, you may have some beaten egg left over.',
+            es: 'Para la tanda de las fotos usé cuatro huevos pequeños. Si los tuyos son más grandes, puede que te sobre un poco de huevo batido.',
+            uk: 'Для партії на фото я взяла 4 маленькі яйця. Якщо ваші яйця більші, частина збитого яйця може залишитися.',
           },
         },
       ],
-      cook: {
-        ingredients: [
-          {
-            ingredientId: 'eggs',
-          },
-        ],
+      ingredientLineIds: [],
+      title: {
+        en: 'Check how the dough falls',
+        es: 'Comprueba cómo cae la masa',
+        uk: 'Перевірте, як тісто спадає з вінчика',
       },
-      mediaIds: ['eclairs-heavy-ribbon-v2'],
+      instruction: {
+        en: 'Lift the whisk or spatula over the pan. If the dough still clings in a stiff lump, mix in a little of the reserved egg and check again. Once it falls slowly in a broad ribbon, it is ready for the piping bag.',
+        es: 'Levanta las varillas o la espátula. Si la masa sigue pegada en un bloque firme, incorpora un poco del huevo reservado y vuelve a comprobarla. Cuando caiga despacio en forma de cinta ancha, ya puedes pasarla a la manga.',
+        uk: 'Підніміть вінчик або лопатку над сотейником. Якщо тісто ще тримається щільною грудкою, вмішайте трохи відкладеного яйця й перевірте знову. Щойно тісто почне повільно спадати широкою стрічкою, можна наповнювати мішок.',
+      },
+      mediaIds: ['eclairs-dough-on-whisk-2425'],
+      equipmentIds: ['whisk'],
+    },
+    {
+      id: 'load-bag',
+      guidance: [],
+      ingredientLineIds: [],
+      title: {
+        en: 'Fill the piping bag',
+        es: 'Llena la manga pastelera',
+        uk: 'Наповніть кондитерський мішок',
+      },
+      instruction: {
+        en: 'Fit the bag with a nozzle about 1.5 cm wide. Fold back the top of the bag, spoon in the dough, then unfold the top and ease the dough towards the tip.',
+        es: 'Coloca en la manga una boquilla de unos 1,5 cm. Dobla los bordes hacia fuera, llena la manga con la masa y vuelve a subir los bordes. Empuja la masa hacia la boquilla.',
+        uk: 'Вставте в мішок насадку діаметром приблизно 1,5 см. Відігніть краї мішка назовні й перекладіть усередину тісто. Підніміть краї та зсуньте тісто до насадки.',
+      },
+      mediaIds: ['eclairs-fill-piping-bag-2426'],
+      equipmentIds: ['piping-bag'],
     },
     {
       id: 'pipe',
@@ -514,9 +568,9 @@ export const eclairsRecipe = {
         uk: 'Відсадіть заготовки',
       },
       instruction: {
-        en: 'Transfer the dough to a piping bag fitted with an approximately 1.5 cm nozzle. Pipe walnut-size rounds onto the lined tray, leaving room between them.',
-        es: 'Pasa la masa a una manga con boquilla de unos 1,5 cm. Forma montones del tamaño de una nuez sobre la bandeja, dejando espacio entre ellos.',
-        uk: 'Перекладіть тісто в кондитерський мішок із насадкою приблизно 1,5 см. Відсадіть на деко кульки розміром із волоський горіх, залишаючи між ними місце.',
+        en: 'Pipe walnut-sized mounds onto the parchment, leaving room between them to rise.',
+        es: 'Forma montoncitos del tamaño de una nuez sobre el papel de horno. Deja espacio entre ellos para que crezcan.',
+        uk: 'Відсадіть на пергамент кульки тіста завбільшки з волоський горіх. Залиште між ними місце, бо в духовці вони виростуть.',
       },
       ingredientLineIds: [],
       guidance: [
@@ -524,13 +578,13 @@ export const eclairsRecipe = {
           id: 'pipe-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'The piped dough keeps its shape and does not spread into flat puddles.',
-            es: 'Las piezas mantienen la forma y no se extienden en discos planos.',
-            uk: 'Заготовки тримають форму й не розпливаються пласкими калюжами.',
+            en: 'Each mound stays rounded on the parchment.',
+            es: 'Cada montoncito mantiene su forma redondeada sobre el papel.',
+            uk: 'Кожна порція тримає округлу форму на пергаменті.',
           },
         },
       ],
-      mediaIds: ['eclairs-piped-profiteroles-v2'],
+      mediaIds: ['eclairs-pipe-rounds-2426', 'eclairs-spaced-rounds-2426'],
       equipmentIds: ['piping-bag'],
     },
     {
@@ -541,9 +595,9 @@ export const eclairsRecipe = {
         uk: 'Випечіть до золотистого кольору',
       },
       instruction: {
-        en: 'Without opening the oven between stages, bake until the shells have risen and turned golden.',
-        es: 'Sin abrir el horno entre las dos etapas, hornea hasta que las piezas hayan subido y estén doradas.',
-        uk: 'Не відкривайте духовку між етапами й випікайте, доки оболонки добре не піднімуться та не стануть золотистими.',
+        en: 'Bake in a preheated oven at 200°C for 10 minutes. Turn the temperature down to 180°C and bake for another 15 minutes, keeping the door closed between stages. Through the glass you can watch the shells rise and cracks open on the surface.',
+        es: 'Hornea 10 minutos en el horno precalentado a 200 °C. Baja a 180 °C y hornea 15 minutos más, con la puerta cerrada entre las dos etapas. A través del cristal se ve cómo se hinchan las piezas y se abren grietas en la superficie.',
+        uk: 'Поставте деко в розігріту до 200 °C духовку на 10 хвилин. Знизьте температуру до 180 °C й випікайте ще 15 хвилин. Дверцята між етапами тримайте зачиненими. Через скло видно, як заготовки піднімаються й на поверхні розходяться тріщинки.',
       },
       ingredientLineIds: [],
       guidance: [
@@ -551,9 +605,9 @@ export const eclairsRecipe = {
           id: 'bake-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'The shells are well risen, golden and firm rather than pale or soft.',
-            es: 'Las piezas están bien hinchadas, doradas y firmes, no pálidas ni blandas.',
-            uk: 'Оболонки добре піднялися, стали золотистими й міцними, а не блідими чи м’якими.',
+            en: 'The shells have puffed up and turned golden, with a firm crust and visible cracks.',
+            es: 'Los profiteroles han crecido y tienen una corteza dorada y firme, con grietas visibles.',
+            uk: 'Профітролі піднялися, скоринка золотиста й міцна, з виразними тріщинками.',
           },
         },
       ],
@@ -580,6 +634,7 @@ export const eclairsRecipe = {
           },
         },
       ],
+      mediaIds: ['eclairs-rising-shells-2427', 'eclairs-baked-shells-2429'],
     },
     {
       id: 'dry-shells',
@@ -589,11 +644,15 @@ export const eclairsRecipe = {
         uk: 'Випустіть пару й досушіть',
       },
       instruction: {
-        en: 'Remove the tray and make a small hole in the base of each shell. Return them to the oven for a few minutes so the inside can dry, then cool completely.',
-        es: 'Saca la bandeja y haz un pequeño agujero en la base de cada pieza. Devuélvelas al horno unos minutos para secar el interior y deja que se enfríen por completo.',
-        uk: 'Вийміть деко й зробіть невеликий отвір у дні кожної оболонки. Поверніть їх у духовку ще на кілька хвилин, щоб середина підсохла, а потім повністю остудіть.',
+        en: 'Take the tray out and make a small hole in the base of each shell to let the steam escape. Return the shells to the oven for a few minutes to dry the insides.',
+        es: 'Saca la bandeja y haz un orificio en la base de cada pieza para que salga el vapor. Devuélvelas al horno unos minutos para que se sequen por dentro.',
+        uk: 'Вийміть деко. У дні кожної оболонки зробіть невеликий отвір, щоб випустити пару. Поверніть профітролі в духовку ще на кілька хвилин, щоб вони підсохли зсередини.',
       },
       ingredientLineIds: [],
+      guidance: [],
+    },
+    {
+      id: 'cool-shells',
       guidance: [
         {
           id: 'dry-shells-checkpoint',
@@ -605,8 +664,20 @@ export const eclairsRecipe = {
           },
         },
       ],
-      mediaIds: ['eclairs-dry-hollow-shells-v2'],
+      ingredientLineIds: [],
+      title: {
+        en: 'Cool the shells and check inside',
+        es: 'Deja enfriar y comprueba el interior',
+        uk: 'Остудіть і перевірте серединку',
+      },
+      instruction: {
+        en: 'Let the profiteroles cool completely. A cooled shell feels light in the hand and holds its shape. The opened shell shows the thin walls around a large pocket for the filling.',
+        es: 'Deja enfriar los profiteroles por completo. Al coger uno se nota ligero y conserva la forma. En la pieza abierta se ven las paredes finas que rodean el hueco para el relleno.',
+        uk: 'Повністю остудіть профітролі. Візьміть один у руку. Охолола оболонка легка й тримає форму. На фото розкритої оболонки видно тонкі стінки й велику порожнину, куди ляже крем.',
+      },
+      mediaIds: ['eclairs-cooled-shell-2431', 'eclairs-hollow-shell-2432'],
     },
+    condensedMilkCreamRecipe.steps[0],
     {
       id: 'fill',
       title: {
@@ -615,20 +686,21 @@ export const eclairsRecipe = {
         uk: 'Наповніть охололі оболонки',
       },
       instruction: {
-        en: 'Transfer the prepared cream to a piping bag and fill the completely cooled shells through the holes in their bases.',
-        es: 'Pasa la crema preparada a una manga y rellena las piezas completamente frías por los agujeros de la base.',
-        uk: 'Перекладіть приготований крем у кондитерський мішок і наповніть повністю охололі оболонки через отвори внизу.',
+        en: 'Gently open a cooled profiterole at the side, spoon the filling into the cavity and close the shell, as shown. To keep the shells whole, pipe the cream through the hole in the base instead.',
+        es: 'Abre un poco cada profiterol frío por un lado, rellena el hueco con una cucharita y vuelve a cerrarlo, como en la foto. Si prefieres dejar las piezas enteras, introduce la crema con una manga por el orificio de la base.',
+        uk: 'Злегка розкрийте охололий профітроль збоку, покладіть крем у порожнину чайною ложкою й прикрийте оболонку. Так начинено тістечко на фото. Якщо хочете залишити оболонки цілими, наповніть їх кремом через отвір у дні за допомогою кондитерського мішка.',
       },
       ingredientLineIds: [],
       guidance: [],
-      equipmentIds: ['piping-bag'],
+      equipmentIds: ['teaspoon', 'piping-bag'],
+      mediaIds: ['eclairs-spoon-filling-2432', 'eclairs-filled-shell-2432'],
     },
   ],
   storage: null,
   makeAhead: {
-    en: 'Prepare the selected cream in advance and chill it completely. Fill only completely cooled shells.',
-    es: 'Prepara con antelación la crema elegida y enfríala por completo. Rellena solo las piezas completamente frías.',
-    uk: 'Заздалегідь приготуйте вибраний крем і повністю охолодіть його. Наповнюйте лише повністю охололі оболонки.',
+    en: 'Let the shells cool completely before filling.',
+    es: 'Deja enfriar del todo las piezas antes de rellenarlas.',
+    uk: 'Оболонки мають повністю охолонути перед наповненням.',
   },
   creamOptions: {
     recipeIds: [
@@ -637,7 +709,8 @@ export const eclairsRecipe = {
       'eggless-vanilla-custard',
       'vanilla-buttercream',
     ],
-    recommendedRecipeId: 'vanilla-egg-custard',
+    recommendedRecipeId: 'condensed-milk-cream',
+    includedCreamId: 'condensed-milk-cream',
   },
   variations: [],
   heroMediaId: 'eclairs-hero',
@@ -645,56 +718,257 @@ export const eclairsRecipe = {
     {
       id: 'eclairs-hero',
       type: 'image',
-      path: '/images/recipes/profiteroles-card-v2.webp',
+      path: '/media/recipes/eclairs/author-2026-10-31/profiteroles-plate-2437.webp',
       usage: ['hero'],
       alt: {
-        en: 'Golden gluten-free profiteroles with one cut open to show vanilla cream',
-        es: 'Profiteroles sin gluten dorados con uno abierto para mostrar la crema de vainilla',
-        uk: 'Золотисті безглютенові профітролі, один розрізаний і показує ванільний крем',
+        en: 'Golden profiteroles on a plate, with pale cream peeking through the shells',
+        es: 'Profiteroles dorados en un plato con crema asomando entre las grietas',
+        uk: 'Золотисті профітролі на тарілці, між тріщинками видно світлий крем',
       },
     },
     {
-      id: 'eclairs-cooked-panade-v1',
+      id: 'eclairs-dry-mix-2418',
       type: 'image',
-      path: '/media/recipes/eclairs/selected/step-03-cooked-panade-v1.webp',
+      path: '/media/recipes/eclairs/author-2026-10-31/dry-mix-2418.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'A smooth pale choux paste gathered into one mass in a stainless-steel saucepan',
-        es: 'Masa choux clara y lisa reunida en una sola pieza dentro de un cazo de acero inoxidable',
-        uk: 'Гладке світле заварне тісто, зібране в одну масу в сталевій каструлі',
+        en: 'Dry flour mixture in a shallow bowl',
+        es: 'Mezcla de ingredientes secos en un bol',
+        uk: 'Суха борошняна суміш у світлій мисці',
       },
     },
     {
-      id: 'eclairs-heavy-ribbon-v2',
+      id: 'eclairs-butter-in-water-2420',
       type: 'image',
-      path: '/media/recipes/eclairs/selected/step-04-heavy-ribbon-v2.webp',
+      path: '/media/recipes/eclairs/author-2026-10-31/butter-in-water-2420.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Glossy choux dough falling slowly from a spatula in a thick ribbon above a bowl',
-        es: 'Masa choux brillante que cae lentamente de una espátula formando una cinta gruesa sobre un bol',
-        uk: 'Блискуче заварне тісто повільно спадає з лопатки густою стрічкою над мискою',
+        en: 'Cubes of butter in water in a saucepan',
+        es: 'Dados de mantequilla en agua en un cazo',
+        uk: 'Кубики вершкового масла у воді на дні сотейника',
       },
     },
     {
-      id: 'eclairs-piped-profiteroles-v2',
+      id: 'eclairs-melted-butter-2420',
       type: 'image',
-      path: '/media/recipes/eclairs/selected/step-05-piped-profiteroles-v2.webp',
+      path: '/media/recipes/eclairs/author-2026-10-31/melted-butter-2420.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Even walnut-size rounds of uncooked choux dough spaced apart on a parchment-lined tray',
-        es: 'Porciones iguales de masa choux cruda del tamaño de una nuez separadas sobre una bandeja con papel de horno',
-        uk: 'Однакові сирі кульки заварного тіста розміром із волоський горіх на застеленому пергаментом деку',
+        en: 'Melted butter on the surface of the hot water',
+        es: 'Mantequilla derretida en la superficie del agua caliente',
+        uk: 'Розтоплене масло на поверхні гарячої води',
       },
     },
     {
-      id: 'eclairs-dry-hollow-shells-v2',
+      id: 'eclairs-flour-in-pan-2421',
       type: 'image',
-      path: '/media/recipes/eclairs/selected/step-07-dry-hollow-shells-v2.webp',
+      path: '/media/recipes/eclairs/author-2026-10-31/flour-in-pan-2421.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Golden profiterole shells on a rack with one split open to show a dry hollow centre',
-        es: 'Profiteroles dorados sobre una rejilla con uno abierto para mostrar el interior seco y hueco',
-        uk: 'Золотисті оболонки профітролів на решітці, одна розкрита й показує суху порожнисту середину',
+        en: 'Flour mixture just added to the butter and water',
+        es: 'Mezcla de harina recién añadida al agua con mantequilla',
+        uk: 'Суха суміш гіркою поверх води з маслом',
+      },
+    },
+    {
+      id: 'eclairs-rough-paste-2421',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/rough-paste-2421.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Rough clumps of dough with flour still visible at the edge',
+        es: 'Grumos de masa con harina todavía visible en el borde',
+        uk: 'Після першого перемішування тісто ще грудкувате, по краю видно борошно',
+      },
+    },
+    {
+      id: 'eclairs-cooked-panade-2421',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/cooked-panade-2421.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A spatula gathers the cooked paste to one side, exposing the metal base',
+        es: 'La espátula recoge la masa escaldada y deja al descubierto el fondo del cazo',
+        uk: 'Лопатка збирає заварене тісто докупи й відкриває металеве дно',
+      },
+    },
+    {
+      id: 'eclairs-four-eggs-2422',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/four-eggs-2422.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Four eggs cracked into a bowl before whisking',
+        es: 'Cuatro huevos cascados en un bol antes de batirlos',
+        uk: 'Чотири яйця в мисці перед збиванням',
+      },
+    },
+    {
+      id: 'eclairs-beaten-eggs-2422',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/beaten-eggs-2422.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Egg yolks and whites mixed together with a whisk',
+        es: 'Claras y yemas mezcladas con unas varillas',
+        uk: 'Жовтки й білки перемішані вінчиком у мисці',
+      },
+    },
+    {
+      id: 'eclairs-fold-in-egg-2423',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/fold-in-egg-2423.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A little beaten egg on top of the thick choux paste',
+        es: 'Una porción de huevo batido sobre la masa escaldada',
+        uk: 'Порція збитих яєць поверх густої завареної основи',
+      },
+    },
+    {
+      id: 'eclairs-smooth-dough-2424',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/smooth-dough-2424.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A broad fold left by the whisk in the smooth yellow dough',
+        es: 'Un pliegue ancho en la masa lisa tras pasar las varillas',
+        uk: 'У гладкому жовтому тісті залишилася широка складка від вінчика',
+      },
+    },
+    {
+      id: 'eclairs-dough-on-whisk-2425',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/dough-on-whisk-2425.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A thick fold of choux dough hangs from the raised whisk',
+        es: 'Un pliegue grueso de masa choux cuelga de las varillas levantadas',
+        uk: 'Густе заварне тісто звисає з піднятого вінчика над сотейником',
+      },
+    },
+    {
+      id: 'eclairs-fill-piping-bag-2426',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/fill-piping-bag-2426.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'An open piping bag filled with yellow choux dough',
+        es: 'Manga pastelera abierta con la masa choux dentro',
+        uk: 'Відкритий кондитерський мішок наповнений жовтим тістом',
+      },
+    },
+    {
+      id: 'eclairs-pipe-rounds-2426',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/pipe-rounds-2426.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Piping tip at the edge of a round of dough on baking parchment',
+        es: 'Boquilla de la manga junto a una porción redonda sobre papel de horno',
+        uk: 'Насадка мішка біля круглої заготовки на пергаменті',
+      },
+    },
+    {
+      id: 'eclairs-spaced-rounds-2426',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/spaced-rounds-2426.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Rows of dough mounds spaced apart on the lined tray',
+        es: 'Filas de porciones de masa separadas sobre la bandeja forrada',
+        uk: 'Ряди порцій тіста з проміжками на застеленому деку',
+      },
+    },
+    {
+      id: 'eclairs-rising-shells-2427',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/rising-shells-2427.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Puffed choux shells developing cracks in the oven',
+        es: 'Profiteroles hinchados en el horno con las primeras grietas',
+        uk: 'Профітролі піднялися в духовці, поверхня починає розкриватися',
+      },
+    },
+    {
+      id: 'eclairs-baked-shells-2429',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/baked-shells-2429.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Golden-brown shells with distinct cracks on the tray',
+        es: 'Piezas doradas con grietas marcadas en la bandeja',
+        uk: 'Рум’яні оболонки з виразними тріщинками на деку',
+      },
+    },
+    {
+      id: 'eclairs-cooled-shell-2431',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/cooled-shell-2431.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A round golden shell holding its shape on a plate',
+        es: 'Una pieza redonda y dorada conserva su forma en el plato',
+        uk: 'Кругла золотиста оболонка тримає форму на тарілці',
+      },
+    },
+    {
+      id: 'eclairs-hollow-shell-2432',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/hollow-shell-2432.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'An opened profiterole reveals a large cavity for the filling',
+        es: 'Un profiterol abierto muestra el hueco donde irá la crema',
+        uk: 'У розкритому профітролі видно велику порожнину для крему',
+      },
+    },
+    {
+      id: 'eclairs-spoon-filling-2432',
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/spoon-filling-2432.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A spoon placing buttercream inside an opened shell',
+        es: 'Una cucharita coloca crema de mantequilla dentro de una pieza abierta',
+        uk: 'Ложечка з масляним кремом усередині розкритої оболонки',
+      },
+    },
+    {
+      id: 'eclairs-filled-shell-2432',
+      caption: {
+        uk: 'У цій партії профітролів — крем із м’якого масла та згущеного молока.',
+        en: 'The filling in this batch is softened butter mixed with condensed milk.',
+        es: 'Esta tanda lleva una crema de mantequilla ablandada y leche condensada.',
+      },
+      type: 'image',
+      path: '/media/recipes/eclairs/author-2026-10-31/filled-shell-2432.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Butter and condensed milk filling visible inside the opened profiterole',
+        es: 'Crema de mantequilla y leche condensada en el interior del profiterol abierto',
+        uk: 'Крем із масла та згущеного молока у розломі профітроля',
       },
     },
   ],
@@ -706,17 +980,24 @@ export const eclairsRecipe = {
       locator:
         'Gluten-free profiteroles · recipe text with author note above it',
     },
+    {
+      id: 'eclairs-author-bake',
+      file: 'media/recipes/eclairs/2026-10-31/',
+      locator:
+        'Author shoot IMG_2418–IMG_2437. Sasha identified the filling on 2026-11-28 as 200 g softened butter mixed with 100 ml condensed milk. Hero from IMG_2437.heic. Author confirmed 30 minutes active, 60 minutes total, one teaspoon of icing sugar and mixing the dry ingredients.',
+    },
   ],
   contentGaps: [],
   presentation: 'concise',
   evidenceExplanation: {
-    en: 'This exact choux made with Schär Mix B Bread and 4 small eggs baked successfully and yielded about 20 profiteroles.',
-    es: 'Esta masa choux con Schär Mix B Bread y 4 huevos pequeños se horneó con éxito y rindió unos 20 profiteroles.',
-    uk: 'Саме це заварне тісто на Schär Mix B Bread із 4 маленькими яйцями успішно випікалося й дало близько 20 профітролів.',
+    en: 'I used Schär Mix B Bread and 4 small eggs for this batch and got about 20 profiteroles.',
+    es: 'Con Schär Mix B Bread y 4 huevos pequeños me salieron unos 20 profiteroles.',
+    uk: 'На суміші Schär Mix B Bread із 4 маленькими яйцями в мене вийшло близько 20 профітролів.',
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-10-04',
+    dateModified: '2026-11-28',
+    dateModifiedVersionId: 'eclairs-v2',
     cookTimeMinutes: 25,
     recipeCuisine: {
       uk: null,
@@ -747,7 +1028,7 @@ export const eclairsRecipe = {
     },
     collectionIds: ['celebration'],
     catalogue: true,
-    imageKind: 'generated-preview',
+    imageKind: 'author-photo',
     sourceTitle: 'Профітролі',
     launchPriority: 'To confirm',
     heroCandidate: 'Possible',
@@ -762,26 +1043,26 @@ export const eclairsRecipe = {
     needsBeforePublishing: '',
   },
   translationReview: {
-    date: '2026-11-01',
+    date: '2026-11-28',
     reviewer: 'implementation',
     scope:
-      'ID-aligned transfer and semantic comparison of existing UK/EN/ES recipe text; not separate author approval',
+      'Reviewed localized method, ingredient list, author-confirmed timing and photographed filling.',
   },
   seo: {
     uk: {
-      title: 'Безглютенові профітролі',
+      title: 'Профітролі без глютену з кремом зі згущеного молока',
       description:
-        'Безглютенові профітролі із заварного тіста з кремовою начинкою. Підготовка тіста, випікання порожнистих тістечок і наповнення кремом.',
+        'Безглютенові профітролі на Schär Mix B з масляним кремом на згущеному молоці. Покрокові фото показують густоту заварного тіста, відсаджування й порожнисту серединку.',
     },
     en: {
-      title: 'Gluten-free profiteroles',
+      title: 'Gluten-free profiteroles with condensed milk buttercream',
       description:
-        'Gluten-free profiteroles with a cream filling. Follow the steps for making choux pastry, baking hollow shells and filling them.',
+        'Make gluten-free profiteroles with Schär Mix B and condensed milk buttercream. Step photos show the choux dough consistency, piping and hollow shells.',
     },
     es: {
-      title: 'Profiteroles sin gluten',
+      title: 'Profiteroles sin gluten con crema de leche condensada',
       description:
-        'Profiteroles sin gluten con relleno cremoso. Cómo preparar la pasta choux, hornear los bocaditos huecos y rellenarlos paso a paso.',
+        'Profiteroles sin gluten con Schär Mix B y crema de mantequilla y leche condensada. Fotos paso a paso de la masa choux, el formado y el interior hueco.',
     },
   },
   routeSlug: 'eclairs',

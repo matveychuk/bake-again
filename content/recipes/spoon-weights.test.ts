@@ -69,6 +69,12 @@ void test('keeps managed dry ingredients gram-first across every recipe', () => 
     for (const ingredient of recipe.ingredientSections.flatMap(
       (section) => section.ingredients,
     )) {
+      // Sasha measures this spoonful directly and keeps it in teaspoons throughout.
+      if (document.recipe.id === 'eclairs' && ingredient.id === 'powdered-sugar') {
+        assert.deepEqual(ingredient.quantity.base, { kind: 'exact', value: 1, unit: 'tsp' });
+        assert.equal(ingredient.quantity.equivalent, undefined);
+        continue;
+      }
       if (!usesSpoonWeightTable(ingredient.name) || !ingredient.quantity.base)
         continue;
       assert.equal(

@@ -20,17 +20,21 @@ export type RecipeCreamSelectorOption = {
 };
 
 export function RecipeCreamSelector({
+  includedOptionId,
+  initiallyExpanded,
   locale,
   options,
   recommendedRecipeId,
   selectedRecipeId,
 }: {
+  includedOptionId?: string;
+  initiallyExpanded?: boolean;
   locale: AppLocale;
   options: RecipeCreamSelectorOption[];
   recommendedRecipeId: string;
   selectedRecipeId: string | null;
 }) {
-  const [expanded, setExpanded] = useState(!selectedRecipeId);
+  const [expanded, setExpanded] = useState(initiallyExpanded ?? !selectedRecipeId);
   const [detailsVisible, setDetailsVisible] = useState(false);
   const optionsId = useId();
   const router = useRouter();
@@ -48,9 +52,11 @@ export function RecipeCreamSelector({
     if (recipeId !== selectedRecipeId)
       trackEvent('cream_select', { recipe_id: recipeId, locale });
     const next = new URLSearchParams(searchParams.toString());
-    next.set('cream', recipeId);
+    if (recipeId === includedOptionId) next.delete('cream');
+    else next.set('cream', recipeId);
+    const query = next.toString();
     setExpanded(false);
-    router.replace(`${pathname}?${next.toString()}#cream-options`, {
+    router.replace(`${pathname}${query ? '?' + query : ''}#cream-options`, {
       scroll: false,
     });
   }

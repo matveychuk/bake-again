@@ -318,6 +318,8 @@ an authorized delivery check. Do not claim browser preview proves email delivery
 
 ## Cream choice cards
 
+When a photographed recipe includes its own cream, the cream selector starts with that filling selected. The recipe link opens the standalone cream card, which shares the filling ingredients and method with the host recipe. Choosing another cream replaces the filling ingredients and method together. Readers can cook or print the original straight away.
+
 - At phone widths, use the same cards as compact labelled radio rows. A localized
   Compare creams disclosure reveals descriptions and source links. On wider screens
   details remain visible. Selecting a radio remains the only action that chooses a cream.

@@ -199,10 +199,24 @@ export function validateRecipe(
   for (const id of recipe.baseProvenance.sourceIds)
     check(sourceIds.has(id), 'unknown evidence source');
   if (recipe.creamOptions) {
+    const included = recipe.creamOptions.includedCreamId;
+    if (included) {
+      if (registeredIds) check(registeredIds.has(included), 'unknown included cream');
+      check(
+        stepIds.has(included) &&
+          recipe.ingredientSections.some((section) => section.id === included),
+        'included cream needs its own section and step',
+      );
+      check(
+        !recipe.creamOptions.recipeIds.includes(included),
+        'included cream is also an alternative',
+      );
+    }
     check(
-      recipe.creamOptions.recipeIds.includes(
-        recipe.creamOptions.recommendedRecipeId,
-      ),
+      included === recipe.creamOptions.recommendedRecipeId ||
+        recipe.creamOptions.recipeIds.includes(
+          recipe.creamOptions.recommendedRecipeId,
+        ),
       'recommended cream is unavailable',
     );
     for (const id of recipe.creamOptions.recipeIds)

@@ -1,5 +1,9 @@
 # Design system changelog
 
+## 2026-11-28 · Original recipe filling
+
+Profiteroles open with the photographed condensed milk buttercream selected. Its recipe link opens the standalone buttercream card. The same cream selector offers alternatives and restores the original recipe.
+
 ## 2026-11-28 · Step photos on phones
 
 Recipe detail and Cook Mode stack step photos vertically at widths up to 560px.

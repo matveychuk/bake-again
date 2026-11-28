@@ -53,7 +53,8 @@ export type Quantity =
 /**
  * The one canonical ingredient quantity model. `base` is the only amount that
  * can be bought or aggregated. Dry ingredients covered by `spoon-weights.ts`
- * always use grams in `base`; their spoon measure is generated as `equivalent`.
+ * normally use grams in `base` with a spoon `equivalent`. A recipe measured
+ * directly by the spoon can keep that as its sole amount.
  * `equivalent` is deliberately excluded from shopping.
  */
 export interface IngredientQuantity {
@@ -373,6 +374,8 @@ export interface RecipeVariation {
 export interface RecipeCreamOptions {
   recipeIds: [string, ...string[]];
   recommendedRecipeId: string;
+  /** The host's own filling uses this ID for both its ingredient section and preparation step. */
+  includedCreamId?: string;
 }
 
 export interface RecipeMedia {

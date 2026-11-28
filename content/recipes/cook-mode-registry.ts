@@ -110,7 +110,7 @@ function createInventoryCookMode(
         ? applyRecipeContentConfiguration(composed, configuration, locale)
         : null;
       const needsCreamSelection = Boolean(
-        structured?.creamOptions && !selectedCreamRecipeId,
+        structured?.creamOptions && !structured.creamOptions.includedCreamId && !selectedCreamRecipeId,
       );
       const isAvailable =
         configuration.kind !== 'invalid' &&

@@ -95,8 +95,9 @@
   },
   "eclairs": {
     "file": "content/recipes/eclairs.recipe.ts",
-    "date": "2026-10-04",
-    "commit": "dd9f85c"
+    "date": "2026-11-28",
+    "versionId": "eclairs-v2",
+    "evidence": "Author shoot of 31 October and author-confirmed filling, timing and dry ingredient method on 28 November."
   },
   "easter-bread": {
     "file": "content/recipes/easter-bread.recipe.ts",
@@ -144,5 +145,11 @@
     "file": "content/recipes/cream-recipes.ts",
     "date": "2026-09-27",
     "commit": "eed65f7"
+  },
+  "condensed-milk-cream": {
+    "file": "content/recipes/condensed-milk-cream.recipe.ts",
+    "date": "2026-11-28",
+    "versionId": "condensed-milk-cream-v1",
+    "evidence": "Author-confirmed buttercream method and amounts for the photographed profiteroles."
   }
 }

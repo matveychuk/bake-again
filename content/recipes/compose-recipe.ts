@@ -5,6 +5,11 @@ import type { Recipe } from './recipe.types.ts';
 export function composeRecipe(host: Recipe, cream: Recipe): Recipe {
   if (!host.creamOptions?.recipeIds.includes(cream.id))
     throw new Error('Unsupported cream');
+  const included = host.creamOptions.includedCreamId;
+  const hostSections = host.ingredientSections.filter(
+    (section) => section.id !== included,
+  );
+  const hostSteps = host.steps.filter((step) => step.id !== included);
   const prefix = (id: string) => `cream-${cream.id}-${id}`;
   const evidenceStatus = (recipe: Recipe) =>
     ['tested', 'repeatedlyVerified'].includes(recipe.baseProvenance.state)
@@ -51,6 +56,12 @@ export function composeRecipe(host: Recipe, cream: Recipe): Recipe {
   return {
     ...host,
     versionId: `${host.versionId}-cream-${cream.id}`,
+    creamOptions: included
+      ? {
+          recipeIds: host.creamOptions.recipeIds,
+          recommendedRecipeId: cream.id,
+        }
+      : host.creamOptions,
     baseProvenance: {
       state: 'suggested',
       sourceIds: [
@@ -77,10 +88,10 @@ export function composeRecipe(host: Recipe, cream: Recipe): Recipe {
         ['Основа', 'Крем'],
       ),
     },
-    ingredientSections: host.ingredientSections.some(
+    ingredientSections: hostSections.some(
       (section) => section.includeSelectedCream,
     )
-      ? host.ingredientSections.map((section) =>
+      ? hostSections.map((section) =>
           section.includeSelectedCream
             ? {
                 ...section,
@@ -91,9 +102,9 @@ export function composeRecipe(host: Recipe, cream: Recipe): Recipe {
               }
             : section,
         )
-      : [...host.ingredientSections, ...creamSections],
+      : [...hostSections, ...creamSections],
     steps: [
-      ...host.steps.filter((step) => !dependent(step)),
+      ...hostSteps.filter((step) => !dependent(step)),
       ...cream.steps.map((step) => ({
         ...step,
         id: prefix(step.id),
@@ -127,7 +138,7 @@ export function composeRecipe(host: Recipe, cream: Recipe): Recipe {
             }
           : undefined,
       })),
-      ...host.steps.filter(dependent),
+      ...hostSteps.filter(dependent),
     ],
     media: [
       ...host.media,
