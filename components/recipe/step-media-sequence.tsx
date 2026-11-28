@@ -61,7 +61,7 @@ export function StepMediaSequence({
                   }
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 560px) 100vw, (max-width: 900px) 52vw, 400px"
+                  sizes="(max-width: 560px) calc(100vw - 2.5rem), (max-width: 900px) 52vw, 400px"
                 />
               )}
               {items.length > 1 && <span aria-hidden="true">{index + 1}</span>}

@@ -88,15 +88,6 @@
 @media (max-width: 560px) {
   .viewport {
     grid-template-columns: minmax(0, 1fr);
-    margin-inline: calc(-1 * var(--layout-gutter-mobile));
-  }
-
-  .viewport:focus-visible {
-    outline-offset: -2px;
-  }
-
-  .viewport figcaption {
-    padding-inline: var(--layout-gutter-mobile);
   }
 }
 

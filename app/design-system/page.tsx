@@ -1335,9 +1335,7 @@ export default function DesignSystemPage() {
             <div className={styles.componentBlock} id="step-photography">
               <div className={styles.componentLabel}>
                 <strong>Step photography</strong>
-                <span>
-                  Full-width photos stacked on phones
-                </span>
+                <span>Mobile photos stack within the step text margins.</span>
               </div>
               <div className={styles.stepPhotographyExamples}>
                 {(['recipe', 'cook'] as const).map((variant) => (

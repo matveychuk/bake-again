@@ -497,8 +497,8 @@ variation.
   recipe step. Keep each image, title, caption and descriptive alternative text together.
 - Show three images in a row on wide screens. From 561–900px, use a compact horizontal
   sequence with each frame near half the available width, so almost two states remain
-  visible together. At 560px and below, stack the frames in recipe order. Each frame
-  reaches both edges of the screen. Captions and instructions retain the mobile gutter.
+  visible together. At 560px and below, stack the frames in recipe order. Photos,
+  captions and instructions share the page’s `layout-gutter-mobile` on both sides.
 - A single photo uses the same frame width as each photo in a sequence at every
   breakpoint in recipe detail and Cook Mode.
 - Multiple photos carry simple ordinal labels (`1`, `2`, `3`) rather than repeated
