@@ -16,21 +16,21 @@ export const mascarponeWhippedCreamRecipe = {
     uk: 'mascarpone-whipped-cream',
   },
   title: {
-    en: 'Whipped cream with mascarpone',
-    es: 'Crema de nata y mascarpone',
-    uk: 'Крем із вершків та маскарпоне',
+    en: 'Mascarpone whipped cream',
+    es: 'Nata montada con mascarpone',
+    uk: 'Крем із маскарпоне та вершків',
   },
   summary: {
-    en: 'A light, quick cream that spreads easily and holds its shape.',
-    es: 'Una crema ligera y rápida que se extiende bien y mantiene la forma.',
-    uk: 'Легкий швидкий крем, який легко намазується й добре тримає форму.',
+    en: 'I use this cream to fill my raspberry Swiss roll. It spreads easily over the sponge and holds its shape on a spoon.',
+    es: 'Con esta crema relleno mi brazo de gitano de frambuesas. Se extiende bien sobre el bizcocho y mantiene la forma al cogerla con una cuchara.',
+    uk: 'Цим кремом я начиняю бісквітний рулет із малиною. Він легко лягає на бісквіт і тримає форму на ложці.',
   },
   categoryIds: [],
   situationIds: [],
   difficulty: 'easy',
   baseProvenance: {
     state: 'tested',
-    sourceIds: ['mascarpone-whipped-cream-recorded-source'],
+    sourceIds: ['mascarpone-whipped-cream-recorded-source', 'mascarpone-raspberry-roll-method'],
   },
   timing: {
     activeMinutes: 10,
@@ -91,7 +91,12 @@ export const mascarponeWhippedCreamRecipe = {
       },
     },
   },
-  equipment: [],
+  equipment: [
+    {
+      id: 'mixer',
+      name: { uk: 'міксер із вінчиком', en: 'mixer with a whisk attachment', es: 'batidora de varillas' },
+    },
+  ],
   flourConfiguration: null,
   beforeStart: [],
   ingredientSections: [
@@ -109,9 +114,9 @@ export const mascarponeWhippedCreamRecipe = {
             {
               ingredientId: 'whipping-cream',
               name: {
-                en: 'Whipping cream, at least 33% fat',
-                es: 'Nata para montar, con al menos un 33 % de materia grasa',
-                uk: 'Вершки для збивання, від 33% жирності',
+                en: 'Whipping cream (at least 33% fat)',
+                es: 'Nata para montar (mínimo 33 % de materia grasa)',
+                uk: 'Вершки для збивання (від 33 % жирності)',
               },
             },
           ],
@@ -127,7 +132,7 @@ export const mascarponeWhippedCreamRecipe = {
           },
           qualifier: {
             en: 'Keep refrigerated until whipping.',
-            es: 'Mantenla refrigerada hasta el momento de batir.',
+            es: 'Guárdala en la nevera hasta el momento de montarla.',
             uk: 'Тримайте в холодильнику до збивання.',
           },
         },
@@ -183,8 +188,8 @@ export const mascarponeWhippedCreamRecipe = {
           },
           qualifier: {
             en: 'Keep refrigerated until needed.',
-            es: 'Mantenlo refrigerado hasta que lo necesites.',
-            uk: 'Тримайте в холодильнику до використання.',
+            es: 'Sácalo de la nevera justo antes de incorporarlo.',
+            uk: 'Дістаньте з холодильника перед тим, як додати до вершків.',
           },
         },
       ],
@@ -194,38 +199,47 @@ export const mascarponeWhippedCreamRecipe = {
     {
       id: 'whip-cream',
       title: {
-        en: 'Whip the cream with the sugar',
-        es: 'Monta la nata con el azúcar',
-        uk: 'Збийте вершки з цукром',
+        en: 'Whip the cold cream',
+        es: 'Empieza a montar la nata',
+        uk: 'Збийте холодні вершки',
       },
       instruction: {
-        en: 'Whip the cold cream with the sugar until it thickens and holds soft peaks.',
-        es: 'Bate la nata fría con el azúcar hasta que espese y forme picos suaves.',
-        uk: 'Спочатку збийте самі холодні вершки до середньої густоти. Додайте цукор і продовжуйте збивати до піків.',
+        en: 'Pour the cold cream into the mixing bowl. Whisk it on its own until it thickens noticeably.',
+        es: 'Vierte la nata fría en un bol y bátela sola con las varillas hasta que empiece a tomar cuerpo.',
+        uk: 'Налийте холодні вершки в чашу міксера. Збивайте самі вершки, доки вони помітно не загуснуть.',
+      },
+      equipmentIds: ['mixer'],
+      ingredientLineIds: ['whipping-cream'],
+      cook: { ingredients: [{ ingredientId: 'whipping-cream' }] },
+      guidance: [],
+    },
+    {
+      id: 'add-sugar',
+      title: {
+        en: 'Add the sugar and whip to soft peaks',
+        es: 'Añade el azúcar y bate hasta que se formen picos suaves',
+        uk: 'Додайте цукор і збийте до м’яких піків',
+      },
+      instruction: {
+        en: 'Add the sugar to the thickened cream and keep whisking. Lift the whisk to check the peaks.',
+        es: 'Añade el azúcar a la nata ya espesa y sigue batiendo. Levanta las varillas para comprobar el punto.',
+        uk: 'Всипте цукор у загуслі вершки й продовжуйте збивати. Підніміть вінчик, щоб перевірити піки.',
       },
       mediaIds: ['mascarpone-whipping'],
-      ingredientLineIds: ['whipping-cream', 'sugar'],
+      equipmentIds: ['mixer'],
+      ingredientLineIds: ['sugar'],
       guidance: [
         {
           id: 'whip-cream-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'The whisk leaves clear tracks and the peak bends gently without collapsing.',
-            es: 'Las varillas dejan marcas claras y el pico se inclina suavemente sin deshacerse.',
-            uk: 'Вінчики залишають чіткі сліди, а пік м’яко згинається, але не опадає.',
+            en: 'When the whisk leaves clear tracks and the tip of the peak curls over, the cream is ready for the mascarpone.',
+            es: 'Cuando las varillas dejan surcos y la punta del pico se dobla, ya puedes incorporar el mascarpone.',
+            uk: 'Коли від вінчика залишаються чіткі сліди, а верхівка піка м’яко загинається, час додавати маскарпоне.',
           },
         },
       ],
-      cook: {
-        ingredients: [
-          {
-            ingredientId: 'whipping-cream',
-          },
-          {
-            ingredientId: 'sugar',
-          },
-        ],
-      },
+      cook: { ingredients: [{ ingredientId: 'sugar' }] },
     },
     {
       id: 'add-mascarpone',
@@ -235,28 +249,29 @@ export const mascarponeWhippedCreamRecipe = {
         uk: 'Додайте маскарпоне',
       },
       instruction: {
-        en: 'Add the cold mascarpone and whip briefly, just until the cream is smooth and holds its shape.',
-        es: 'Añade el mascarpone frío y bate brevemente, solo hasta obtener una crema lisa que mantenga la forma.',
-        uk: 'Додайте холодний маскарпоне й перемішайте на низькій швидкості до гладкого, однорідного крему.',
+        en: 'Add the cold mascarpone. Mix on low speed just until the cream is smooth.',
+        es: 'Incorpora el mascarpone frío y mezcla a velocidad baja hasta que la crema quede lisa y homogénea.',
+        uk: 'Додайте холодний маскарпоне. Перемішайте на низькій швидкості, доки крем не стане гладким і однорідним.',
       },
+      equipmentIds: ['mixer'],
       ingredientLineIds: ['mascarpone'],
       guidance: [
         {
           id: 'add-mascarpone-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'The cream is smooth, spreadable and holds a firm soft peak on the whisk or spatula.',
-            es: 'La crema está lisa, se puede extender y mantiene un pico suave y firme en las varillas o la espátula.',
-            uk: 'Крем гладкий, легко намазується й тримає м’який стійкий пік на вінчику або лопатці.',
+            en: 'Scoop up a spoonful. The cream should hold its shape and still be soft enough to spread.',
+            es: 'Coge una cucharada. La crema mantiene la forma en la cuchara y sigue siendo fácil de extender.',
+            uk: 'Наберіть трохи крему ложкою. Готовий крем тримає форму на ложці й легко розмащується по бісквіту.',
           },
         },
         {
           id: 'add-mascarpone-tip',
           kind: 'practicalTip',
           text: {
-            en: 'Stop mixing as soon as the cream is stable; prolonged whipping can make it grainy.',
-            es: 'Deja de batir en cuanto esté estable; batir durante demasiado tiempo puede volverla granulosa.',
-            uk: 'Зупиніть збивання, щойно крем стане стійким: від надмірного збивання він може стати зернистим.',
+            en: 'Stop the mixer as soon as the cream holds its shape. Overwhipping can make it grainy.',
+            es: 'Para la batidora en cuanto la crema mantenga la forma. Si sigues batiendo, puede quedar granulosa.',
+            uk: 'Зупиніть міксер, щойно крем почне тримати форму. Якщо збивати далі, він може стати зернистим.',
           },
         },
       ],
@@ -281,9 +296,9 @@ export const mascarponeWhippedCreamRecipe = {
       path: '/images/recipes/mascarpone-whipped-cream-card-v1.webp',
       usage: ['hero'],
       alt: {
-        en: 'Smooth whipped mascarpone cream holding firm soft peaks in a ceramic bowl',
-        es: 'Crema de mascarpone montada con picos suaves y firmes en un bol de cerámica',
-        uk: 'Гладкий збитий крем із маскарпоне тримає м’які стійкі піки в керамічній мисці',
+        en: 'Mascarpone whipped cream with soft peaks and a spatula in a ceramic bowl',
+        es: 'Nata montada con mascarpone y picos suaves en un cuenco con una espátula',
+        uk: 'Крем із маскарпоне з м’якими піками, у керамічній мисці лежить лопатка',
       },
     },
     {
@@ -330,17 +345,23 @@ export const mascarponeWhippedCreamRecipe = {
       file: 'docs/reference/recipe-inventory.xlsx',
       locator: 'Recipe Archive · Бісквітний рулет з фруктами · крем',
     },
+    {
+      id: 'mascarpone-raspberry-roll-method',
+      file: 'media/web-source/media/recipes/fruit-sponge-roll/author-2026-11-27',
+      locator: 'Raspberry roll photos 2923, 2925 and 2928. Sasha confirmed on 2026-11-28 that the cream is whipped first, sugar is added second and cold mascarpone is mixed in last.',
+    },
   ],
   contentGaps: [],
   presentation: 'concise',
   evidenceExplanation: {
-    en: 'This exact cream has been prepared successfully.',
-    es: 'Esta versión exacta de la crema se ha preparado con éxito.',
-    uk: 'Цей точний варіант крему успішно готували.',
+    en: 'I made this cream for my raspberry Swiss roll.',
+    es: 'Preparé esta crema para mi brazo de gitano de frambuesas.',
+    uk: 'Саме цей крем я готувала для бісквітного рулету з малиною.',
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-09-27',
+    dateModified: '2026-11-28',
+    dateModifiedVersionId: 'mascarpone-whipped-cream-v2',
     cookTimeMinutes: null,
     recipeCuisine: {
       uk: null,
@@ -348,16 +369,16 @@ export const mascarponeWhippedCreamRecipe = {
       es: null,
     },
     keywords: {
-      uk: ['Крем із вершків та маскарпоне'],
-      en: ['Whipped cream with mascarpone'],
-      es: ['Crema de nata y mascarpone'],
+      uk: ['крем із маскарпоне та вершків', 'крем для бісквітного рулету'],
+      en: ['mascarpone whipped cream', 'Swiss roll filling'],
+      es: ['nata montada con mascarpone', 'relleno para brazo de gitano'],
     },
   },
   discovery: {
     cardTitle: {
-      en: 'Whipped cream with mascarpone',
-      es: 'Crema de nata y mascarpone',
-      uk: 'Крем із вершків та маскарпоне',
+      en: 'Mascarpone whipped cream',
+      es: 'Nata montada con mascarpone',
+      uk: 'Крем із маскарпоне та вершків',
     },
     category: {
       en: 'Cream',
@@ -376,43 +397,43 @@ export const mascarponeWhippedCreamRecipe = {
     needsBeforePublishing: '',
   },
   translationReview: {
-    date: '2026-11-01',
+    date: '2026-11-28',
     reviewer: 'implementation',
     scope:
-      'ID-aligned transfer and semantic comparison of existing UK/EN/ES recipe text; not separate author approval',
+      'UK, EN and ES checked against the author-confirmed mixing order and the raspberry roll photographs.',
   },
   seo: {
     uk: {
-      title: 'Крем із вершків та маскарпоне',
+      title: 'Крем із маскарпоне та вершків для бісквітного рулету',
       description:
-        'Крем зі збитих вершків і маскарпоне для начинки та оздоблення. Пропорції й покрокове приготування легкого крему, який тримає форму.',
+        '250 мл вершків від 33 % жирності, 80 г цукру й 250 г маскарпоне. За 10 хвилин виходить близько 580 г крему для рулету. На фото видно, як він тримається на ложці.',
     },
     en: {
-      title: 'Whipped cream with mascarpone',
+      title: 'Mascarpone whipped cream for a Swiss roll',
       description:
-        'Whipped cream with mascarpone for filling and decorating cakes. Ingredient quantities and steps for a light cream that holds its shape.',
+        'Whip 250 ml of cream, beat in 80 g of sugar, then mix in 250 g of cold mascarpone. Makes about 580 g of soft, spreadable Swiss roll filling in 10 minutes.',
     },
     es: {
-      title: 'Crema de nata y mascarpone',
+      title: 'Nata montada con mascarpone para rellenar un brazo de gitano',
       description:
-        'Crema de nata montada y mascarpone para rellenar y decorar. Cantidades y pasos para obtener una crema ligera que mantiene la forma.',
+        'Con 250 ml de nata, 80 g de azúcar y 250 g de mascarpone salen unos 580 g de crema en 10 minutos. Un relleno suave que se extiende bien sobre el bizcocho.',
     },
   },
   creamOption: {
     en: {
-      title: 'Whipped cream with mascarpone',
+      title: 'Mascarpone whipped cream',
       description:
-        'A light, quick cream for filling pastries or layering sponge cakes that holds its shape well.',
+        'A light filling that spreads easily over sponge and holds its shape.',
     },
     es: {
       title: 'Nata montada con mascarpone',
       description:
-        'Una crema ligera y rápida para rellenar pasteles o montar bizcochos que mantiene bien la forma.',
+        'Una crema ligera que se extiende bien sobre el bizcocho y mantiene la forma.',
     },
     uk: {
-      title: 'Збиті вершки з маскарпоне',
+      title: 'Крем із маскарпоне та вершків',
       description:
-        'Легкий швидкий крем для наповнення тістечок і прошарування бісквітів, який добре тримає форму.',
+        'Легкий крем, який тримає форму й добре розподіляється по бісквіту.',
     },
   },
   routeSlug: 'mascarpone-whipped-cream',

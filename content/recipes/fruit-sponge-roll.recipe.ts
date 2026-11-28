@@ -208,9 +208,9 @@ export const fruitSpongeRollRecipe = {
     {
       id: 'before-1',
       text: {
-        en: 'Have thick raspberry or blueberry jam and fresh raspberries ready. For this filling, I whip cream with sugar, then add mascarpone.',
-        es: 'Ten a mano mermelada espesa de frambuesa o de arándanos y frambuesas frescas. Para el relleno, monto la nata con azúcar y luego incorporo el mascarpone.',
-        uk: 'Підготуйте густе малинове або чорничне варення та свіжу малину. Для цього рулету я збиваю вершки з цукром і додаю маскарпоне.',
+        en: 'Have thick raspberry or blueberry jam and fresh raspberries ready. For the mascarpone filling, I whip the cold cream first. Once it thickens, I add the sugar and whip to soft peaks, then mix in the cold mascarpone on low speed.',
+        es: 'Ten a mano mermelada espesa de frambuesa o de arándanos y frambuesas frescas. Para el relleno de mascarpone, empiezo batiendo la nata fría sola. Cuando espesa, añado el azúcar y bato hasta que se forman picos suaves. Por último, incorporo el mascarpone frío a velocidad baja.',
+        uk: 'Підготуйте густе малинове або чорничне варення та свіжу малину. Для крему я спочатку збиваю самі холодні вершки. Коли загуснуть, додаю цукор і збиваю до м’яких піків. Наприкінці вмішую холодний маскарпоне на низькій швидкості.',
       },
     },
   ],

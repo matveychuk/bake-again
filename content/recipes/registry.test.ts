@@ -529,7 +529,7 @@ void test('stores four tested reusable creams with ingredients and practical gui
   const expected = {
     'mascarpone-whipped-cream': {
       ingredientCount: 3,
-      stepCount: 2,
+      stepCount: 3,
       activeMinutes: 10,
       totalMinutes: 10,
       difficulty: 'easy',
@@ -582,6 +582,14 @@ void test('stores four tested reusable creams with ingredients and practical gui
   }
 
   const mascarpone = getRecipeContent('mascarpone-whipped-cream', 'uk')!;
+  assert.deepEqual(
+    mascarpone.steps.map((step) => [step.id, step.cookIngredients?.map((item) => item.ingredientId)]),
+    [
+      ['whip-cream', ['whipping-cream']],
+      ['add-sugar', ['sugar']],
+      ['add-mascarpone', ['mascarpone']],
+    ],
+  );
   assert.deepEqual(
     mascarpone.ingredientSections[0].ingredients.find(
       (ingredient) => ingredient.id === 'mascarpone',

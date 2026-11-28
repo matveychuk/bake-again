@@ -126,8 +126,9 @@
   },
   "mascarpone-whipped-cream": {
     "file": "content/recipes/cream-recipes.ts",
-    "date": "2026-09-27",
-    "commit": "eed65f7"
+    "date": "2026-11-28",
+    "versionId": "mascarpone-whipped-cream-v2",
+    "evidence": "Sasha confirmed the mixing order used for the raspberry Swiss roll. The localized recipe and Cook Mode now show each addition separately."
   },
   "vanilla-egg-custard": {
     "file": "content/recipes/cream-recipes.ts",

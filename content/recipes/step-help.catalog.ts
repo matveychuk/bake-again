@@ -1015,8 +1015,16 @@ export const stepHelpCatalog: Record<
   'mascarpone-whipped-cream': {
     'whip-cream': help(
       q(
+        'body',
+        'Коли можна додавати цукор до вершків?',
+        'When should I add the sugar to the cream?',
+        '¿Cuándo se añade el azúcar a la nata?',
+      ),
+    ),
+    'add-sugar': help(
+      q(
         'checkpoint',
-        'Як виглядають м’які піки вершків перед маскарпоне?',
+        'Як зрозуміти, що вже можна додавати маскарпоне?',
         'What do soft cream peaks look like before adding mascarpone?',
         '¿Cómo son los picos suaves de la nata antes de añadir mascarpone?',
       ),
