@@ -99,6 +99,8 @@ export interface IngredientLine {
 }
 
 export interface IngredientSection {
+  /** Insert the chosen cream ingredients here alongside the rest of the filling. */
+  includeSelectedCream?: boolean;
   id: string;
   title: LocalizedText;
   provenance?: Provenance;

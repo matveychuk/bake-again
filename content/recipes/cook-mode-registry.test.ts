@@ -215,7 +215,7 @@ void test('fruit sponge roll Cook Mode keeps Ukrainian guidance and step ingredi
   assert.ok(content);
 
   const steps = createRecipeCookSteps(content, 'uk');
-  assert.equal(steps.length, 7);
+  assert.equal(steps.length, 10);
   assert.deepEqual(
     steps[0].ingredients.map((ingredient) => ingredient.id),
     ['eggs', 'sugar-sponge', 'salt'],
@@ -230,14 +230,21 @@ void test('fruit sponge roll Cook Mode keeps Ukrainian guidance and step ingredi
     ['jam'],
   );
   assert.deepEqual(steps[3].ingredients, []);
-  assert.equal(steps[3].media?.[0]?.id, 'fruit-roll-warm-roll-v3');
+  assert.deepEqual(steps.slice(0, 4).map((step) => step.media?.map((item) => item.id)), [
+    ['eggs-and-sugar', 'whipped-eggs'],
+    ['mixing-batter', 'finished-batter'],
+    ['lined-tray', 'batter-on-tray', 'baked-sponge'],
+    ['release-sponge', 'roll-warm-sponge', 'wrap-to-cool'],
+  ]);
   assert.deepEqual(
-    steps[6].ingredients.map((ingredient) => ingredient.id),
-    ['fresh-fruit', 'nuts'],
+    steps[7].ingredients.map((ingredient) => ingredient.id),
+    ['ganache-chocolate', 'ganache-cream'],
   );
   assert.deepEqual(steps[2].timerOptionsSeconds, [900, 1200]);
-  assert.equal(steps[0].media?.[0]?.id, 'fruit-roll-egg-foam-v1');
-  assert.equal(steps[2].media?.length, 1);
+  assert.deepEqual(steps[7].timerOptionsSeconds, [120, 180]);
+  assert.equal(steps[8].media?.[0]?.id, 'fruit-roll-glaze');
+  assert.equal(steps[9].media?.[0]?.id, 'fruit-roll-slice');
+  assert.equal(steps[9].timerSeconds, 7200);
 });
 
 void test('sponge cake Cook Mode separates sugar for whites and yolks', () => {

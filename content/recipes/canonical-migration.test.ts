@@ -50,7 +50,10 @@ void test('all canonical records preserve the independent pre-migration identiti
     // These author revisions supersede their historical baselines.
     // Registry and Cook Mode tests cover the current quantities and methods.
     if ((recipe.id === 'crinkle-cookies' && recipe.versionId === 'crinkle-cookies-v3') ||
+        (recipe.id === 'apple-fritters' && recipe.versionId === 'apple-fritters-v2') ||
         (recipe.id === 'carrot-cake' && recipe.versionId === 'carrot-cake-v2') ||
+        (recipe.id === 'mascarpone-whipped-cream' && recipe.versionId === 'mascarpone-whipped-cream-v2') ||
+        (recipe.id === 'fruit-sponge-roll' && recipe.versionId === 'fruit-sponge-roll-v2') ||
         (recipe.id === 'crepes' && recipe.versionId === 'crepes-pdf-v6') ||
         (recipe.id === 'lazy-dumplings' && recipe.versionId === 'lazy-dumplings-pdf-v5')) {
       assert.equal(recipe.routeSlug, original.routeSlug);
@@ -192,17 +195,21 @@ void test('all canonical records preserve the independent pre-migration identiti
               ? undefined
               : (s.cookIngredients ?? []),
             quantityMentions: s.quantityMentions,
-            media: s.media
-              ?.filter((m) => !isWaffleRecipe || !revisedWaffleMedia.has(m.id))
-              .map((m) => ({
-                id: m.id,
-                src: m.src,
-                type: m.type ?? 'image',
-                alt: m.alt,
-                caption: m.caption,
-                title: m.title,
-                fit: m.fit,
-              })),
+            // The roll shoot also replaced the reusable mascarpone step photos.
+            media:
+              recipe.id === 'mascarpone-whipped-cream'
+                ? undefined
+                : s.media
+                    ?.filter((m) => !isWaffleRecipe || !revisedWaffleMedia.has(m.id))
+                    .map((m) => ({
+                      id: m.id,
+                      src: m.src,
+                      type: m.type ?? 'image',
+                      alt: m.alt,
+                      caption: m.caption,
+                      title: m.title,
+                      fit: m.fit,
+                    })),
           };
         });
       assert.deepEqual(

@@ -1,9 +1,10 @@
+import { chocolateGanacheRecipe as ganache } from './chocolate-ganache.recipe.ts';
 import type { Recipe } from './recipe.types.ts';
 
 export const fruitSpongeRollRecipe = {
   schemaVersion: 3,
   id: 'fruit-sponge-roll',
-  versionId: 'fruit-sponge-roll-source-v1',
+  versionId: 'fruit-sponge-roll-v2',
   publicationStatus: 'published',
   translationState: {
     uk: 'reviewed',
@@ -16,21 +17,25 @@ export const fruitSpongeRollRecipe = {
     uk: 'fruit-sponge-roll',
   },
   title: {
-    en: 'Gluten-free fruit sponge roll',
-    es: 'Brazo de gitano de frutas sin gluten',
-    uk: 'Безглютеновий бісквітний рулет із фруктами',
+    en: 'Gluten-free raspberry Swiss roll',
+    es: 'Brazo de gitano de frambuesas sin gluten',
+    uk: 'Безглютеновий бісквітний рулет з малиною',
   },
   summary: {
-    en: 'A tender sponge with berry jam and cream, finished with cream and optional fresh fruit.',
-    es: 'Bizcocho tierno con mermelada de frutos rojos y crema, cubierto de crema y fruta fresca al gusto.',
-    uk: 'Ніжний бісквіт із ягідним варенням і кремом; зверху — крем і фрукти за бажанням.',
+    en: 'I spread the sponge with a thin layer of berry jam, then add mascarpone cream and fresh raspberries. Once rolled, I cover it with dark chocolate ganache and serve it chilled.',
+    es: 'Unto el bizcocho con una capa fina de mermelada y lo relleno de nata con mascarpone y frambuesas frescas. Una vez enrollado, lo cubro con ganache de chocolate negro y lo sirvo frío.',
+    uk: 'Я тоненько змащую бісквіт ягідним варенням, а поверх кладу крем із маскарпоне й свіжу малину. Готовий рулет поливаю ганашем із чорного шоколаду й подаю охолодженим.',
   },
   categoryIds: [],
   situationIds: [],
   difficulty: 'easy',
   baseProvenance: {
     state: 'tested',
-    sourceIds: ['fruit-sponge-roll-recorded-source'],
+    sourceIds: [
+      'fruit-sponge-roll-recorded-source',
+      'raspberry-roll-author-bake',
+      ...ganache.baseProvenance.sourceIds,
+    ],
   },
   timing: {
     activeMinutes: 30,
@@ -38,12 +43,13 @@ export const fruitSpongeRollRecipe = {
     planningNote: {
       phaseId: 'baking',
       text: {
-        en: 'Plus {duration} baking and complete cooling before filling.',
-        es: 'Además: {duration} de horno y enfriado completo antes de rellenar.',
-        uk: 'Додатково: {duration} випікання й повне охолодження перед начиненням.',
+        en: 'Allow {duration} for baking, time for the sponge to cool completely and about 2 hours in the fridge before serving.',
+        es: 'Cuenta con {duration} de horno, el tiempo que tarde el bizcocho en enfriarse y unas 2 horas de nevera antes de servir.',
+        uk: 'Закладіть {duration} на випікання й час, щоб бісквіт повністю охолов. Готовий рулет має постояти в холодильнику ще близько 2 годин.',
       },
     },
     phases: [
+      ...ganache.timing.phases,
       {
         id: 'whipping',
         label: {
@@ -75,7 +81,7 @@ export const fruitSpongeRollRecipe = {
       },
       {
         id: 'chill-filled-roll',
-        relatedStepId: 'fill',
+        relatedStepId: 'serve-chilled',
         duration: {
           kind: 'exact',
           value: 2,
@@ -115,20 +121,22 @@ export const fruitSpongeRollRecipe = {
     default: {
       id: 'fruit-sponge-roll-base',
       label: {
-        en: 'Rimmed baking tray',
-        es: 'Bandeja de horno con borde',
-        uk: 'Деко з бортиками',
+        en: 'Rimmed baking tray, about 39 × 36 cm inside',
+        es: 'Bandeja de horno con borde, de unos 39 × 36 cm por dentro',
+        uk: 'Деко з бортиками, приблизно 39 × 36 см усередині',
       },
       shape: 'rectangular',
       kind: 'tray',
       application: 'portion-on',
       diameterCm: null,
+      lengthCm: 39,
+      widthCm: 36,
       layerCount: null,
       material: null,
       availability: 'default',
       provenance: {
         state: 'tested',
-        sourceIds: ['fruit-sponge-roll-recorded-source'],
+        sourceIds: ['fruit-sponge-roll-recorded-source', 'raspberry-roll-author-bake'],
       },
     },
     alternatives: [],
@@ -161,6 +169,14 @@ export const fruitSpongeRollRecipe = {
   },
   equipment: [
     {
+      id: 'mixer',
+      name: { en: 'mixer with whisk attachment', es: 'batidora de varillas', uk: 'міксер із вінчиком' },
+    },
+    {
+      id: 'spatula',
+      name: { en: 'spatula', es: 'espátula', uk: 'лопатка' },
+    },
+    {
       id: 'parchment',
       name: {
         en: 'baking parchment',
@@ -184,17 +200,17 @@ export const fruitSpongeRollRecipe = {
     {
       id: 'before-0',
       text: {
-        en: 'Cool the sponge rolled with its parchment. Fill only when completely cold.',
-        es: 'Deja enfriar el bizcocho enrollado con su papel. Rellénalo solo cuando esté completamente frío.',
-        uk: 'Охолоджуйте бісквіт згорнутим разом із пергаментом. Начиняйте лише повністю холодним.',
+        en: 'Roll the sponge while it is still warm. Wrap it in the baking parchment and let it cool completely before filling.',
+        es: 'Enrolla el bizcocho aún caliente. Envuélvelo en el papel de horno y deja que se enfríe del todo antes de rellenarlo.',
+        uk: 'Згортайте бісквіт, поки він теплий. Загорніть його в пергамент і дайте повністю охолонути, перш ніж додавати начинку.',
       },
     },
     {
       id: 'before-1',
       text: {
-        en: 'Choose thick blueberry or raspberry jam and a cream. As soon as the cream is whipped, reserve a few spoonfuls for the top.',
-        es: 'Elige mermelada espesa de arándano o frambuesa y una crema. En cuanto esté batida, reserva unas cucharadas para decorar.',
-        uk: 'Оберіть густе чорничне або малинове варення й крем. Одразу після збивання відкладіть кілька ложок крему для оздоблення.',
+        en: 'Have thick raspberry or blueberry jam and fresh raspberries ready. For this filling, I whip cream with sugar, then add mascarpone.',
+        es: 'Ten a mano mermelada espesa de frambuesa o de arándanos y frambuesas frescas. Para el relleno, monto la nata con azúcar y luego incorporo el mascarpone.',
+        uk: 'Підготуйте густе малинове або чорничне варення та свіжу малину. Для цього рулету я збиваю вершки з цукром і додаю маскарпоне.',
       },
     },
   ],
@@ -293,9 +309,9 @@ export const fruitSpongeRollRecipe = {
             {
               ingredientId: 'oil',
               name: {
-                en: 'Neutral oil',
-                es: 'Aceite neutro',
-                uk: 'Нейтральна олія',
+                en: 'Neutral-flavoured oil',
+                es: 'Aceite de sabor suave',
+                uk: 'Олія нейтрального смаку',
               },
             },
           ],
@@ -340,9 +356,9 @@ export const fruitSpongeRollRecipe = {
             {
               ingredientId: 'flour',
               name: {
-                en: 'Schär Mix B Bread flour',
-                es: 'Harina Schär Mix B Bread',
-                uk: 'Борошно Schär Mix B Bread',
+                en: 'Schär Mix B Bread flour blend',
+                es: 'Mezcla de harinas Schär Mix B Bread',
+                uk: 'Безглютенова суміш Schär Mix B Bread',
               },
             },
           ],
@@ -362,14 +378,20 @@ export const fruitSpongeRollRecipe = {
             },
           },
         },
+        {
+          id: 'parchment-fat',
+          options: [{ ingredientId: 'parchment-fat', name: { uk: 'Олія або вершкове масло для пергаменту', en: 'Oil or butter for greasing the parchment', es: 'Aceite o mantequilla para engrasar el papel' } }],
+          quantity: { base: null, shopping: { mode: 'nameOnly' } },
+        },
       ],
     },
     {
       id: 'filling',
+      includeSelectedCream: true,
       title: {
-        en: 'Filling and decoration',
-        es: 'Relleno y decoración',
-        uk: 'Начинка й оздоблення',
+        en: 'Cream and filling',
+        es: 'Crema y relleno',
+        uk: 'Крем і начинка',
       },
       lines: [
         {
@@ -402,9 +424,9 @@ export const fruitSpongeRollRecipe = {
             {
               ingredientId: 'fresh-fruit',
               name: {
-                en: 'Fresh fruit or berries',
-                es: 'Fruta fresca o frutos rojos',
-                uk: 'Свіжі фрукти або ягоди',
+                en: 'Fresh raspberries',
+                es: 'Frambuesas frescas',
+                uk: 'Свіжа малина',
               },
             },
           ],
@@ -414,63 +436,40 @@ export const fruitSpongeRollRecipe = {
               mode: 'nameOnly',
             },
           },
-          optional: true,
           qualifier: {
-            en: 'For the filling and decoration; wash and dry thoroughly.',
-            es: 'Para el relleno y la decoración; lavar y secar bien.',
-            uk: 'Для начинки й оздоблення; добре вимити та обсушити.',
-          },
-        },
-        {
-          id: 'nuts',
-          options: [
-            {
-              ingredientId: 'nuts',
-              name: {
-                en: 'Chopped nuts',
-                es: 'Frutos secos picados',
-                uk: 'Подрібнені горіхи',
-              },
-            },
-          ],
-          quantity: {
-            base: null,
-            shopping: {
-              mode: 'nameOnly',
-            },
-          },
-          optional: true,
-          qualifier: {
-            en: 'For the top, instead of or together with fresh fruit.',
-            es: 'Para la parte superior, en lugar de la fruta fresca o junto con ella.',
-            uk: 'Для верху — замість свіжих фруктів або разом із ними.',
+            en: 'For the filling and decoration. Wash the berries and pat them dry.',
+            es: 'Para el relleno y para decorar. Lava las frambuesas y sécalas con cuidado.',
+            uk: 'Для начинки й оздоблення. Вимийте й обсушіть ягоди.',
           },
         },
       ],
     },
+    ...ganache.ingredientSections,
   ],
   steps: [
     {
       id: 'whip-eggs',
       title: {
-        en: 'Whip to ribbon stage',
-        es: 'Bate hasta el punto de cinta',
-        uk: 'Збийте до стрічки',
+        en: 'Whip the eggs with the sugar',
+        es: 'Bate los huevos con el azúcar',
+        uk: 'Збийте яйця з цукром',
       },
       instruction: {
         en: 'Whip the eggs with the sugar and salt for about 10 minutes.',
         es: 'Bate los huevos con el azúcar y la sal durante unos 10 minutos.',
         uk: 'Збивайте яйця з цукром і сіллю приблизно 10 хвилин.',
       },
+      mediaIds: ['eggs-and-sugar', 'whipped-eggs'],
+      equipmentIds: ['mixer'],
       ingredientLineIds: ['eggs', 'sugar-sponge', 'salt'],
       guidance: [
         {
           id: 'whip-eggs-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'The mixture is pale and thick, and falls from the whisk in a broad ribbon that remains visible briefly.',
-            es: 'La mezcla está pálida y espesa y cae de las varillas en una cinta ancha que permanece visible unos instantes.',
-            uk: 'Маса світла й густа, а слід від вінчика спадає широкою стрічкою та кілька секунд тримається на поверхні.',
+            en: 'The eggs should at least triple in volume. Lift the whisk. The pale, thick mixture falls in a broad ribbon that leaves a trail on the surface for a few seconds.',
+            es: 'La mezcla debe alcanzar al menos el triple de su volumen inicial. Al levantar las varillas, la mezcla, clara y espesa, cae en forma de cinta ancha y deja una marca visible durante unos segundos.',
+            uk: 'Маса посвітлішає, загусне й збільшиться в об’ємі щонайменше втричі. Коли піднімете вінчик, вона спадатиме широкою стрічкою. Слід від неї ще кілька секунд буде видно на поверхні.',
           },
         },
       ],
@@ -492,21 +491,22 @@ export const fruitSpongeRollRecipe = {
           },
         ],
       },
-      mediaIds: ['fruit-roll-egg-foam-v1'],
       durationPhaseId: 'whipping',
     },
     {
       id: 'fold-batter',
       title: {
-        en: 'Fold the batter',
-        es: 'Integra la masa',
-        uk: 'Змішайте тісто',
+        en: 'Fold in the oil, water and flour',
+        es: 'Incorpora el aceite, el agua y la harina',
+        uk: 'Вмішайте олію, воду й борошно',
       },
       instruction: {
-        en: 'Fold in the oil, then the water. Add the flour gradually and fold gently just until no dry pockets remain.',
-        es: 'Incorpora con movimientos envolventes el aceite y después el agua. Añade la harina poco a poco y mezcla con suavidad solo hasta que no queden zonas secas.',
-        uk: 'Обережно вмішайте олію, потім воду. Поступово додайте борошно й складайте лопаткою лише доки не зникнуть сухі ділянки.',
+        en: 'Gently fold in the oil, then the water. Add the flour blend a little at a time, folding with a spatula until the batter is smooth.',
+        es: 'Incorpora primero el aceite y luego el agua con movimientos envolventes. Añade la mezcla de harinas poco a poco y sigue mezclando con una espátula hasta que la masa quede homogénea.',
+        uk: 'Обережно вмішайте спочатку олію, потім воду. Потроху додавайте борошняну суміш і перемішуйте лопаткою, доки тісто не стане однорідним.',
       },
+      mediaIds: ['mixing-batter', 'finished-batter'],
+      equipmentIds: ['spatula'],
       ingredientLineIds: ['oil', 'water', 'flour'],
       guidance: [],
       cook: {
@@ -531,11 +531,12 @@ export const fruitSpongeRollRecipe = {
         uk: 'Спечіть бісквіт',
       },
       instruction: {
-        en: 'Preheat the oven to 180–200°C. Line a rimmed baking tray with parchment and spread the batter into a thin, even rectangle. Bake for 15–20 minutes.',
-        es: 'Precalienta el horno a 180–200°C. Forra una bandeja con borde con papel de horno y extiende la masa en un rectángulo fino y uniforme. Hornea durante 15–20 minutos.',
-        uk: 'Розігрійте духовку до 180–200°C. Застеліть пергаментом деко з бортиками й розподіліть тісто тонким рівним прямокутником. Випікайте 15–20 хвилин.',
+        en: 'Preheat the oven to 180–200°C. I use the rimmed tray that slides into the oven’s side rails. Mine measures about 39 × 36 cm inside. Line the tray with parchment, then lightly oil or butter the paper so the sponge will release easily. Spread the batter in a thin, even layer and bake for 15–20 minutes.',
+        es: 'Precalienta el horno a 180–200 °C. Uso la bandeja con borde que encaja en las guías laterales del horno. La mía mide unos 39 × 36 cm por dentro. Fórrala con papel de horno y engrasa el papel con un poco de aceite o mantequilla para que el bizcocho se despegue bien. Extiende la masa en una capa fina y uniforme y hornea de 15 a 20 minutos.',
+        uk: 'Розігрійте духовку до 180–200 °C. Я печу на деку з бортиками, яке стає на бічні напрямні духовки. Моє має приблизно 39 × 36 см усередині. Застеліть деко пергаментом. Збризніть папір олією або змастіть вершковим маслом, щоб бісквіт легко відділився. Розподіліть тісто тонким рівним шаром і випікайте 15–20 хвилин.',
       },
-      ingredientLineIds: [],
+      mediaIds: ['lined-tray', 'batter-on-tray', 'baked-sponge'],
+      ingredientLineIds: ['parchment-fat'],
       guidance: [
         {
           id: 'bake-roll-checkpoint',
@@ -543,7 +544,7 @@ export const fruitSpongeRollRecipe = {
           text: {
             en: 'The sponge is lightly golden, springs back when touched and remains flexible enough to roll.',
             es: 'El bizcocho está ligeramente dorado, recupera la forma al tocarlo y sigue flexible para enrollarlo.',
-            uk: 'Бісквіт злегка золотистий, пружинить після дотику й залишається достатньо гнучким для згортання.',
+            uk: 'Готовий бісквіт злегка золотистий. Він пружинить від легкого дотику й залишається гнучким.',
           },
         },
       ],
@@ -552,7 +553,6 @@ export const fruitSpongeRollRecipe = {
         es: '180–200°C · 15–20 min',
         uk: '180–200°C · 15–20 хв',
       },
-      mediaIds: ['fruit-roll-batter-tray-v1'],
       equipmentIds: ['parchment'],
       durationPhaseId: 'baking',
       temperature: {
@@ -567,31 +567,31 @@ export const fruitSpongeRollRecipe = {
     {
       id: 'roll-and-cool',
       title: {
-        en: 'Roll with the parchment',
-        es: 'Enrolla con el papel',
-        uk: 'Згорніть разом із пергаментом',
+        en: 'Roll the warm sponge',
+        es: 'Enrolla el bizcocho aún caliente',
+        uk: 'Згорніть теплий бісквіт',
       },
       instruction: {
-        en: 'While still warm, loosely roll the sponge together with the parchment it was baked on. Do not peel the paper away: it stays between the turns. Leave the sponge rolled until completely cool.',
-        es: 'Con el bizcocho aún caliente, enróllalo sin apretar junto con el papel en el que se ha horneado. No retires el papel: debe quedar entre las vueltas. Déjalo enrollado hasta que se enfríe por completo.',
-        uk: 'Ще теплий бісквіт нещільно згорніть разом із пергаментом, на якому він випікався. Не відділяйте папір: він має залишитися між витками. Залиште рулет згорнутим до повного охолодження.',
+        en: 'As soon as the sponge comes out of the oven, roll it up loosely, gently peeling away the parchment as you go. Wrap the roll in the same paper and leave it to cool completely.',
+        es: 'Nada más sacar el bizcocho del horno, enróllalo sin apretar y ve despegando el papel con cuidado a medida que avanzas. Envuelve el rollo en ese mismo papel y deja que se enfríe del todo.',
+        uk: 'Щойно дістанете бісквіт із духовки, почніть нещільно згортати його в рулет, обережно відділяючи пергамент. Загорніть рулет у той самий папір і дайте повністю охолонути.',
       },
+      mediaIds: ['release-sponge', 'roll-warm-sponge', 'wrap-to-cool'],
       ingredientLineIds: [],
       guidance: [],
-      mediaIds: ['fruit-roll-warm-roll-v3'],
       equipmentIds: ['parchment'],
     },
     {
       id: 'spread-jam',
       title: {
         en: 'Unroll and spread the jam',
-        es: 'Abre y unta la mermelada',
+        es: 'Desenrolla el bizcocho y úntalo con mermelada',
         uk: 'Розгорніть і намастіть варенням',
       },
       instruction: {
-        en: 'Set aside a few spoonfuls of the freshly whipped cream for the top. Gently unroll the completely cooled sponge. Then carefully peel the parchment away from the sponge, leaving the sponge resting on the same paper. Spread a thin layer of thick berry jam.',
-        es: 'Reserva unas cucharadas de la crema recién batida para decorar. Desenrolla con cuidado el bizcocho completamente frío. Después desprende suavemente el papel del bizcocho y deja el bizcocho apoyado sobre ese mismo papel. Unta una capa fina de mermelada espesa.',
-        uk: 'Відкладіть кілька ложок щойно збитого крему для оздоблення. Обережно розгорніть повністю охолоджений бісквіт. Потім обережно відділіть від нього пергамент і залиште бісквіт лежати на тому ж папері. Намастіть тонким шаром густого ягідного варення.',
+        en: 'Once the sponge is completely cool, gently unroll it and spread it with a thin layer of thick berry jam.',
+        es: 'Cuando el bizcocho esté completamente frío, desenróllalo con cuidado y úntalo con una capa fina de mermelada espesa.',
+        uk: 'Обережно розгорніть охолоджений бісквіт і намастіть тонким шаром густого ягідного варення.',
       },
       ingredientLineIds: ['jam'],
       guidance: [
@@ -599,9 +599,9 @@ export const fruitSpongeRollRecipe = {
           id: 'spread-jam-tip',
           kind: 'practicalTip',
           text: {
-            en: 'Do not press the sponge flat: let the edge keep its inward curve to avoid cracking.',
-            es: 'No fuerces el bizcocho para dejarlo plano: conserva la curva del extremo hacia dentro para evitar que se agriete.',
-            uk: 'Не намагайтеся розпрямити бісквіт повністю: збережіть природний загин краю всередину, щоб він не тріснув.',
+            en: 'Let the curled edge keep its shape. Pressing it flat can crack the sponge.',
+            es: 'Deja el extremo curvado tal como está. Si lo fuerzas para aplanarlo, el bizcocho puede agrietarse.',
+            uk: 'Залиште загнутий край як є. Якщо його розпрямляти, бісквіт може тріснути.',
           },
         },
       ],
@@ -613,7 +613,7 @@ export const fruitSpongeRollRecipe = {
           },
         ],
       },
-      mediaIds: ['fruit-roll-blueberry-jam-v4'],
+      mediaIds: ['unrolled-sponge', 'fruit-roll-raspberry-jam'],
       equipmentIds: ['parchment'],
     },
     {
@@ -624,9 +624,9 @@ export const fruitSpongeRollRecipe = {
         uk: 'Нанесіть крем',
       },
       instruction: {
-        en: 'Gently spread the remaining cream over the jam. Leave about 2 cm without cream along the edge that will close the roll. Add fresh fruit or berries if you like.',
-        es: 'Extiende con suavidad el resto de la crema sobre la mermelada. Deja unos 2 cm sin crema en el borde que cerrará el rollo. Si quieres, añade fruta fresca o frutos rojos.',
-        uk: 'Обережно розподіліть решту крему поверх варення. Уздовж краю, який закриватиме рулет, залиште приблизно 2 см без крему. За бажанням додайте свіжі фрукти чи ягоди.',
+        en: 'Spread the cream over the jam, leaving a strip about 2 cm wide clear of cream along the edge opposite the curl. Arrange the raspberries over the cream.',
+        es: 'Extiende la crema sobre la mermelada. En el extremo opuesto al borde curvado, deja una franja de unos 2 cm sin crema. Reparte las frambuesas por encima.',
+        uk: 'Розподіліть крем поверх варення. З протилежного від загину краю залиште смужку приблизно 2 см без крему. Розкладіть малину по крему.',
       },
       ingredientLineIds: ['fresh-fruit'],
       guidance: [
@@ -648,45 +648,64 @@ export const fruitSpongeRollRecipe = {
           },
         ],
       },
-      mediaIds: ['fruit-roll-cream-over-jam-v4'],
+      mediaIds: ['fruit-roll-cream-layer', 'fruit-roll-raspberries'],
     },
     {
       id: 'fill',
       title: {
-        en: 'Reroll and decorate',
-        es: 'Enrolla y decora',
-        uk: 'Згорніть і оздобте',
+        en: 'Reroll the sponge',
+        es: 'Vuelve a enrollar el bizcocho',
+        uk: 'Згорніть рулет із начинкою',
       },
       instruction: {
-        en: 'On the same parchment, reroll from the curled edge. Keep the paper underneath the roll and place the roll seam-side down. Spread the reserved cream over the top and decorate with fruit, berries or chopped nuts if you like.',
-        es: 'Sobre el mismo papel, vuelve a enrollar desde el extremo curvado. El papel queda debajo del rollo; coloca la unión hacia abajo. Unta por encima la crema reservada y decora con fruta, frutos rojos o frutos secos picados si quieres.',
-        uk: 'На тому ж пергаменті згорніть рулет від загнутого краю. Папір залиште під рулетом, а рулет покладіть швом донизу. Намастіть зверху відкладеним кремом і за бажанням прикрасьте фруктами, ягодами чи подрібненими горіхами.',
+        en: 'Roll the sponge back up, starting at the curled edge. Set it down with the seam low on one side, close to the base.',
+        es: 'Vuelve a enrollar el bizcocho empezando por el borde curvado. Colócalo de modo que la unión quede en un lateral, cerca de la base.',
+        uk: 'Згорніть бісквіт від загнутого краю. Покладіть рулет так, щоб шов був збоку, ближче до нижнього краю.',
       },
-      ingredientLineIds: ['fresh-fruit', 'nuts'],
-      guidance: [
-        {
-          id: 'fill-tip',
-          kind: 'practicalTip',
-          text: {
-            en: 'Before serving, refrigerate the roll for about 2 hours so the cream and filling can set.',
-            es: 'Antes de servir, deja el rollo unas 2 horas en la nevera para que la crema y el relleno se asienten.',
-            uk: 'Перед подачею дайте рулету постояти в холодильнику приблизно 2 години, щоб крем і начинка стабілізувалися.',
-          },
-        },
-      ],
-      cook: {
-        requiresCream: true,
-        ingredients: [
-          {
-            ingredientId: 'fresh-fruit',
-          },
-          {
-            ingredientId: 'nuts',
-          },
-        ],
-      },
-      mediaIds: ['fruit-roll-decorate-v1'],
+      ingredientLineIds: [],
+      guidance: [],
+      cook: { requiresCream: true },
+      mediaIds: ['fruit-roll-filled'],
       equipmentIds: ['parchment'],
+    },
+    ...ganache.steps.map((step) => ({
+      ...step,
+      cook: { requiresCream: true },
+    })),
+    {
+      id: 'coat-with-ganache',
+      title: {
+        uk: 'Покрийте рулет ганашем',
+        en: 'Coat the roll with ganache',
+        es: 'Cubre el rollo con ganache',
+      },
+      instruction: {
+        uk: 'Полийте рулет ганашем і розподіліть його ложкою. За бажанням прикрасьте свіжою малиною.',
+        en: 'Pour the ganache over the roll and spread it with a spoon. Decorate with fresh raspberries if you like.',
+        es: 'Vierte la ganache sobre el brazo de gitano y repártela con una cuchara. Si quieres, decora con frambuesas frescas.',
+      },
+      ingredientLineIds: ['fresh-fruit'],
+      guidance: [],
+      cook: { requiresCream: true },
+      mediaIds: ['fruit-roll-glaze'],
+    },
+    {
+      id: 'serve-chilled',
+      title: {
+        uk: 'Подавайте охолодженим',
+        en: 'Serve chilled',
+        es: 'Sirve frío',
+      },
+      instruction: {
+        uk: 'Поставте рулет у холодильник приблизно на 2 години, щоб крем і начинка схопилися. Наріжте охолоджений рулет скибками й подавайте.',
+        en: 'Refrigerate the roll for about 2 hours so the cream and filling can set. Slice and serve chilled.',
+        es: 'Deja el brazo de gitano unas 2 horas en la nevera para que se asienten la crema y el relleno. Córtalo en rodajas y sírvelo frío.',
+      },
+      ingredientLineIds: [],
+      guidance: [],
+      cook: { requiresCream: true },
+      durationPhaseId: 'chill-filled-roll',
+      mediaIds: ['fruit-roll-slice'],
     },
   ],
   storage: null,
@@ -698,86 +717,226 @@ export const fruitSpongeRollRecipe = {
   variations: [],
   heroMediaId: 'fruit-sponge-roll-hero',
   media: [
+    ...ganache.media,
     {
       id: 'fruit-sponge-roll-hero',
       type: 'image',
-      path: '/images/recipes/fruit-sponge-roll-card-v3.webp',
       usage: ['hero'],
+      fit: 'contain',
+      path: '/images/recipes/fruit-sponge-roll-ganache-2942.webp',
       alt: {
-        en: 'Homemade fruit sponge roll with berry jam, mascarpone cream spread on top and fresh berries',
-        es: 'Brazo de gitano casero con mermelada, crema de mascarpone extendida por encima y frutos rojos frescos',
-        uk: 'Домашній бісквітний рулет із ягідним варенням, кремом із маскарпоне зверху та свіжими ягодами',
+        uk: 'Бісквітний рулет під шоколадним ганашем зі свіжою малиною зверху та спіраллю крему на зрізі',
+        en: 'Sponge roll covered in chocolate ganache, with fresh raspberries on top and a cream spiral at the cut end',
+        es: 'Brazo de gitano cubierto de ganache, con frambuesas encima y una espiral de crema a la vista en el corte',
       },
     },
     {
-      id: 'fruit-roll-egg-foam-v1',
+      id: 'eggs-and-sugar',
       type: 'image',
-      path: '/media/recipes/fruit-sponge-roll/selected/whipped-egg-foam-v1.webp',
       usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/eggs-and-sugar-2907.webp',
       alt: {
-        en: 'Thick pale egg foam falling from a whisk in a broad ribbon',
-        es: 'Espuma de huevo pálida y espesa cayendo de las varillas en una cinta ancha',
-        uk: 'Густа світла яєчна піна спадає з вінчика широкою стрічкою',
+        uk: 'Яйця й цукор у чаші міксера перед збиванням',
+        en: 'Eggs and sugar in the mixer bowl before whipping',
+        es: 'Huevos y azúcar en el bol antes de batir',
       },
     },
     {
-      id: 'fruit-roll-batter-tray-v1',
+      id: 'whipped-eggs',
       type: 'image',
-      path: '/media/recipes/fruit-sponge-roll/selected/batter-on-tray-v1.webp',
       usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/whipped-eggs-2908.webp',
       alt: {
-        en: 'Airy sponge batter spread in a thin, even rectangle on parchment',
-        es: 'Masa aireada extendida en un rectángulo fino y uniforme sobre papel de horno',
-        uk: 'Повітряне бісквітне тісто розподілене тонким рівним прямокутником на пергаменті',
+        uk: 'Світла густа яєчна маса на піднятій лопатці над чашею',
+        en: 'Thick pale egg foam on a spatula lifted above the bowl',
+        es: 'Espuma de huevo espesa y clara en una espátula levantada sobre el bol',
       },
     },
     {
-      id: 'fruit-roll-warm-roll-v3',
+      id: 'finished-batter',
       type: 'image',
-      path: '/media/recipes/fruit-sponge-roll/selected/warm-sponge-roll-v3.webp',
       usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/finished-batter-2913.webp',
       alt: {
-        en: 'Warm sponge rolled together with its baking parchment, with paper visible between the turns',
-        es: 'Bizcocho caliente enrollado junto con su papel de horno, visible entre las vueltas',
-        uk: 'Теплий бісквіт згортають разом із пергаментом; папір видно між витками',
+        uk: 'Вимішане бісквітне тісто в чаші, однорідне, з дрібними бульбашками на поверхні',
+        en: 'Mixed sponge batter in the bowl, smooth with small bubbles on the surface',
+        es: 'Masa de bizcocho ya mezclada en el bol, homogénea y con pequeñas burbujas en la superficie',
       },
     },
     {
-      id: 'fruit-roll-blueberry-jam-v4',
+      id: 'mixing-batter',
       type: 'image',
-      path: '/media/recipes/fruit-sponge-roll/selected/blueberry-jam-v4.webp',
       usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/mixing-batter-2911.webp',
       alt: {
-        en: 'Blueberry jam with small berry pieces spread on the sponge while one edge curves smoothly upward and inward over the jam',
-        es: 'Mermelada de arándanos con trocitos de fruta sobre el bizcocho, con un extremo que se curva suavemente hacia arriba y hacia dentro sobre la mermelada',
-        uk: 'Чорничне варення зі шматочками ягід на бісквіті, край якого плавно заокруглюється вгору й усередину над начинкою',
+        uk: 'Борошно на поверхні тіста й лопатка для обережного вимішування',
+        en: 'Flour on the batter with a spatula for gentle mixing',
+        es: 'Harina sobre la masa y una espátula para incorporarla con suavidad',
       },
     },
     {
-      id: 'fruit-roll-cream-over-jam-v4',
+      id: 'lined-tray',
       type: 'image',
-      path: '/media/recipes/fruit-sponge-roll/selected/cream-over-jam-v4.webp',
       usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/lined-tray-2913.webp',
       alt: {
-        en: 'Whipped cream with mascarpone spread over blueberry jam, leaving a 2 cm border without cream at the closing edge',
-        es: 'Nata montada con mascarpone sobre mermelada de arándanos, dejando 2 cm sin crema en el borde de cierre',
-        uk: 'Крем із вершків і маскарпоне поверх чорничного варення; край для закривання рулету на 2 см залишений без крему',
+        uk: 'Деко з бортиками, застелене пергаментом',
+        en: 'Rimmed baking tray lined with parchment',
+        es: 'Bandeja con borde forrada con papel de horno',
       },
     },
     {
-      id: 'fruit-roll-decorate-v1',
+      id: 'batter-on-tray',
       type: 'image',
-      path: '/media/recipes/fruit-sponge-roll/selected/decorate-roll-v1.webp',
       usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/batter-on-tray-2914.webp',
       alt: {
-        en: 'Reserved cream being spread on top of the finished roll, with a few berries added for decoration',
-        es: 'Crema reservada extendiéndose sobre el rollo terminado, con algunos frutos rojos de decoración',
-        uk: 'Відкладений крем наносять зверху на згорнутий рулет; частину вже прикрашено ягодами',
+        uk: 'Бісквітне тісто рівномірним шаром на деку',
+        en: 'An even layer of sponge batter on the baking tray',
+        es: 'Masa de bizcocho extendida en una capa uniforme en la bandeja',
+      },
+    },
+    {
+      id: 'baked-sponge',
+      type: 'image',
+      usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/baked-sponge-2915.webp',
+      alt: {
+        uk: 'Рівномірно золотистий бісквіт на деку після випікання',
+        en: 'An evenly golden sheet of sponge on the baking tray',
+        es: 'Plancha de bizcocho dorada por igual en la bandeja de horno',
+      },
+    },
+    {
+      id: 'release-sponge',
+      type: 'image',
+      usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/release-sponge-2918.webp',
+      alt: {
+        uk: 'Пергамент відходить від бісквіта під час згортання',
+        en: 'Parchment peeling away as the sponge is rolled',
+        es: 'El papel se desprende del bizcocho al enrollarlo',
+      },
+    },
+    {
+      id: 'roll-warm-sponge',
+      type: 'image',
+      usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/roll-warm-sponge-2920.webp',
+      alt: {
+        uk: 'Теплий бісквіт згортається, пергамент залишається під ним',
+        en: 'Warm sponge curling into a roll with the parchment underneath',
+        es: 'El bizcocho caliente se enrolla con el papel por debajo',
+      },
+    },
+    {
+      id: 'wrap-to-cool',
+      type: 'image',
+      usage: ['step'],
+      fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/wrap-to-cool-2916.webp',
+      alt: {
+        uk: 'Рулет у пергаменті на деку для охолодження',
+        en: 'The rolled sponge wrapped in parchment on the tray to cool',
+        es: 'Bizcocho enrollado y envuelto en papel sobre la bandeja para enfriarse',
+      },
+    },
+    {
+      id: 'unrolled-sponge', type: 'image', usage: ['step'], fit: 'cover',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/unrolled-sponge-2934.webp',
+      alt: { uk: 'Розгорнутий бісквіт із загнутим краєм перед нанесенням варення', en: 'Unrolled sponge with one curled edge before spreading jam', es: 'Bizcocho desenrollado con un borde curvado antes de untar la mermelada' },
+    },
+    {
+      id: 'fruit-roll-raspberry-jam',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/raspberry-jam-2929.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A thin layer of red berry jam spread over the sponge',
+        es: 'Plancha de bizcocho untada con una capa fina de mermelada roja',
+        uk: 'Тонкий шар ягідного варення на розгорнутому бісквіті',
+      },
+    },
+    {
+      id: 'fruit-roll-cream-layer',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/cream-layer-2930.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Cream spread over the jam, with a strip of jam visible at the edge',
+        es: 'Crema extendida sobre la mermelada, con una franja de mermelada visible en el borde',
+        uk: 'Крем поверх варення, вздовж краю бісквіта видно смужку варення',
+      },
+    },
+    {
+      id: 'fruit-roll-raspberries',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/raspberries-on-cream-2931.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Fresh raspberries spaced across the cream before rolling',
+        es: 'Frambuesas repartidas sobre la crema antes de enrollar el bizcocho',
+        uk: 'Свіжа малина на шарі крему перед згортанням',
+      },
+    },
+    {
+      id: 'fruit-roll-filled',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/filled-roll-2935.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'End of the filled sponge roll with cream and raspberries visible between the layers',
+        es: 'Extremo del bizcocho enrollado con crema y frambuesas entre las capas',
+        uk: 'Згорнутий бісквіт до глазурування, між витками видно крем і малину',
+      },
+    },
+    {
+      id: 'fruit-roll-glaze',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/spreading-glaze-2939.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Glossy chocolate ganache running down the sides of the filled roll',
+        es: 'La ganache de chocolate brillante cae por los lados del bizcocho relleno',
+        uk: 'Блискучий шоколадний ганаш стікає по боках рулету з начинкою',
+      },
+    },
+    {
+      id: 'fruit-roll-slice',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/chilled-slice-2947.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'A chilled slice of sponge roll on a plate with cream and raspberries visible in the spiral',
+        es: 'Rodaja fría de brazo de gitano en un plato, con crema y frambuesas a la vista',
+        uk: 'Скибка охолодженого рулету на тарілці, на зрізі видно крем і малину',
       },
     },
   ],
-  relatedRecipeIds: [],
+  relatedRecipeIds: [ganache.id],
   sources: [
+    ...ganache.sources,
+    {
+      id: 'raspberry-roll-author-bake',
+      file: 'media/recipes/rulet_z_malunoyu/originals',
+      locator:
+        'Author bake, 2026-11-27 · raspberry filling and chocolate glaze · IMG_2922–2949. Sasha measured the photographed oven tray at about 39 × 36 cm inside.',
+    },
     {
       id: 'fruit-sponge-roll-recorded-source',
       file: 'docs/reference/recipe-inventory.xlsx',
@@ -793,7 +952,8 @@ export const fruitSpongeRollRecipe = {
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-09-27',
+    dateModified: '2026-11-28',
+    dateModifiedVersionId: 'fruit-sponge-roll-v2',
     cookTimeMinutes: null,
     recipeCuisine: {
       uk: null,
@@ -801,16 +961,16 @@ export const fruitSpongeRollRecipe = {
       es: null,
     },
     keywords: {
-      uk: ['Безглютеновий бісквітний рулет із фруктами'],
-      en: ['Gluten-free fruit sponge roll'],
-      es: ['Brazo de gitano de frutas sin gluten'],
+      uk: ['бісквітний рулет з малиною', 'малиновий рулет без глютену'],
+      en: ['raspberry Swiss roll', 'gluten-free raspberry cake roll'],
+      es: ['brazo de gitano de frambuesas', 'bizcocho enrollado sin gluten'],
     },
   },
   discovery: {
     cardTitle: {
-      en: 'Fruit roll',
-      es: 'Rollo de frutas',
-      uk: 'Рулет із фруктами',
+      en: 'Raspberry Swiss roll',
+      es: 'Brazo de gitano de frambuesas',
+      uk: 'Малиновий рулет',
     },
     category: {
       en: 'Rolled sponge / dessert',
@@ -824,7 +984,7 @@ export const fruitSpongeRollRecipe = {
     },
     collectionIds: ['celebration'],
     catalogue: true,
-    imageKind: 'generated-preview',
+    imageKind: 'author-photo',
     sourceTitle: 'Бісквітний рулет з фруктами',
     launchPriority: 'Medium–High',
     heroCandidate: 'Yes',
@@ -845,26 +1005,26 @@ export const fruitSpongeRollRecipe = {
     needsBeforePublishing: '',
   },
   translationReview: {
-    date: '2026-11-01',
+    date: '2026-11-28',
     reviewer: 'implementation',
     scope:
-      'ID-aligned transfer and semantic comparison of existing UK/EN/ES recipe text; not separate author approval',
+      'Localized names, ingredients and sponge technique checked against the current Ukrainian recipe and the photographed raspberry roll.',
   },
   seo: {
     uk: {
-      title: 'Безглютеновий бісквітний рулет із фруктами',
+      title: 'Малиновий рулет без глютену з кремом із маскарпоне',
       description:
-        'Безглютеновий бісквітний рулет із ягідним варенням і кремом. Як спекти бісквіт, додати начинку та згорнути рулет; фрукти — за бажанням.',
+        'Бісквіт на Schär Mix B зі свіжою малиною, кремом із маскарпоне й шоколадним ганашем. На покрокових фото видно, як згорнути теплий бісквіт і розподілити начинку.',
     },
     en: {
-      title: 'Gluten-free fruit sponge roll',
+      title: 'Gluten-free raspberry Swiss roll with mascarpone cream',
       description:
-        'Gluten-free sponge roll with berry jam and cream. Bake, fill and roll the sponge step by step, then finish with optional fresh fruit.',
+        'Roll a gluten-free sponge around berry jam, mascarpone cream and fresh raspberries, then finish with dark chocolate ganache. Step-by-step photos show how.',
     },
     es: {
-      title: 'Brazo de gitano de frutas sin gluten',
+      title: 'Brazo de gitano de frambuesas sin gluten con mascarpone',
       description:
-        'Brazo de gitano sin gluten con mermelada de frutos rojos y crema. Cómo hornear, rellenar y enrollar el bizcocho, con fruta fresca al gusto.',
+        'Bizcocho sin gluten relleno de mermelada, nata con mascarpone y frambuesas frescas, cubierto con ganache de chocolate negro. Fotos paso a paso para enrollarlo.',
     },
   },
   routeSlug: 'fruit-sponge-roll',

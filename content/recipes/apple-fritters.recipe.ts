@@ -3,7 +3,7 @@ import type { Recipe } from './recipe.types.ts';
 export const appleFrittersRecipe = {
   schemaVersion: 3,
   id: 'apple-fritters',
-  versionId: 'apple-fritters-source-v1',
+  versionId: 'apple-fritters-v2',
   publicationStatus: 'published',
   translationState: {
     uk: 'reviewed',
@@ -16,30 +16,30 @@ export const appleFrittersRecipe = {
     uk: 'apple-fritters',
   },
   title: {
-    en: 'Gluten-free apple fritters',
+    en: 'Gluten-free apple pancakes',
     es: 'Tortitas de manzana sin gluten',
     uk: 'Безглютенові яблучні оладки',
   },
   summary: {
-    en: 'Tender gluten-free apple fritters with Schär Mix B Bread.',
-    es: 'Tortitas tiernas de manzana sin gluten con Schär Mix B Bread.',
-    uk: 'Ніжні безглютенові яблучні оладки з борошном Schär Mix B Bread.',
+    en: 'I grate the apples coarsely so you can still see the shreds in the batter. The pancakes turn out tender, and I love them with a drizzle of honey.',
+    es: 'Rallo las manzanas por la parte gruesa del rallador para que se vean las hebras en la masa. Las tortitas quedan muy tiernas y me encantan con un hilo de miel.',
+    uk: 'Яблука натираю на грубій тертці, щоб у тісті було видно довгу стружку. Виходять найніжніші оладки, які чудово смакують із медом.',
   },
   categoryIds: [],
   situationIds: [],
   difficulty: 'easy',
   baseProvenance: {
     state: 'tested',
-    sourceIds: ['apple-fritters-recorded-source'],
+    sourceIds: ['apple-fritters-author-revision', 'apple-fritters-recorded-source'],
   },
   timing: {
     activeMinutes: 30,
     totalElapsedMinutes: null,
     planningNote: {
       text: {
-        en: 'A handy rule of thumb: one large apple per person.',
+        en: 'Allow one large apple per person.',
         es: 'Como orientación, calcula una manzana grande por persona.',
-        uk: 'Зручний розрахунок: одне велике яблуко на людину.',
+        uk: 'Я беру одне велике яблуко на людину.',
       },
     },
     phases: [
@@ -48,8 +48,8 @@ export const appleFrittersRecipe = {
         relatedStepId: 'fry',
         duration: {
           kind: 'range',
-          min: 2,
-          max: 3,
+          min: 3,
+          max: 4,
           unit: 'minute',
         },
         label: {
@@ -64,7 +64,7 @@ export const appleFrittersRecipe = {
     default: {
       id: 'twenty-fritters',
       label: {
-        en: '20 fritters',
+        en: '20 pancakes',
         es: '20 tortitas',
         uk: '20 оладок',
       },
@@ -75,7 +75,7 @@ export const appleFrittersRecipe = {
       unit: 'serving',
       provenance: {
         state: 'tested',
-        sourceIds: ['apple-fritters-recorded-source'],
+        sourceIds: ['apple-fritters-author-revision', 'apple-fritters-recorded-source'],
       },
       availability: 'default',
     },
@@ -88,7 +88,7 @@ export const appleFrittersRecipe = {
       label: {
         en: 'Frying pan',
         es: 'Sartén',
-        uk: 'Сковорода',
+        uk: 'Пательня',
       },
       shape: 'round',
       kind: 'other',
@@ -99,7 +99,7 @@ export const appleFrittersRecipe = {
       availability: 'default',
       provenance: {
         state: 'tested',
-        sourceIds: ['apple-fritters-recorded-source'],
+        sourceIds: ['apple-fritters-author-revision', 'apple-fritters-recorded-source'],
       },
     },
     alternatives: [],
@@ -144,7 +144,7 @@ export const appleFrittersRecipe = {
       name: {
         en: 'frying pan',
         es: 'sartén',
-        uk: 'сковорода',
+        uk: 'пательня',
       },
     },
   ],
@@ -153,7 +153,7 @@ export const appleFrittersRecipe = {
     additionalStarchLineIds: [],
     provenance: {
       state: 'tested',
-      sourceIds: ['apple-fritters-recorded-source'],
+      sourceIds: ['apple-fritters-author-revision', 'apple-fritters-recorded-source'],
     },
     testedAlternativeMixes: [],
     knownUnsupportedMixes: [],
@@ -164,7 +164,7 @@ export const appleFrittersRecipe = {
     {
       id: 'batter',
       title: {
-        en: 'Apple fritter batter',
+        en: 'Apple pancake batter',
         es: 'Masa de las tortitas de manzana',
         uk: 'Тісто для яблучних оладок',
       },
@@ -175,9 +175,9 @@ export const appleFrittersRecipe = {
             {
               ingredientId: 'apples',
               name: {
-                en: 'Apples',
-                es: 'Manzanas',
-                uk: 'Яблука',
+                en: 'Large apples',
+                es: 'Manzanas grandes',
+                uk: 'Великі яблука',
               },
             },
           ],
@@ -187,6 +187,11 @@ export const appleFrittersRecipe = {
               value: 3,
               unit: 'piece',
             },
+            equivalent: {
+              kind: 'exact',
+              value: 600,
+              unit: 'g',
+            },
             shopping: {
               mode: 'base',
               increment: 1,
@@ -194,9 +199,9 @@ export const appleFrittersRecipe = {
             },
           },
           qualifier: {
-            en: 'Peel and grate coarsely.',
-            es: 'Pela y ralla por el lado grueso del rallador.',
-            uk: 'Очистьте та натріть на великій тертці.',
+            en: 'Weigh the apples after peeling and coring.',
+            es: 'Pesa las manzanas una vez peladas y sin corazón.',
+            uk: 'Зважуйте яблука після того, як знімете шкірку й видалите серцевини.',
           },
         },
         {
@@ -230,7 +235,7 @@ export const appleFrittersRecipe = {
             {
               ingredientId: 'kefir-or-yogurt',
               name: {
-                en: 'Kefir or natural yoghurt',
+                en: 'Kefir or plain yoghurt',
                 es: 'Kéfir o yogur natural',
                 uk: 'Кефір або натуральний йогурт',
               },
@@ -253,21 +258,21 @@ export const appleFrittersRecipe = {
             {
               ingredientId: 'flour',
               name: {
-                en: 'Schär Mix B Bread flour',
-                es: 'Harina Schär Mix B Bread',
-                uk: 'Борошно Schär Mix B Bread',
+                en: 'Schär Mix B Bread flour mix',
+                es: 'Mezcla de harinas Schär Mix B Bread',
+                uk: 'Борошняна суміш Schär Mix B Bread',
               },
             },
           ],
           quantity: {
             base: {
               kind: 'exact',
-              value: 100,
+              value: 120,
               unit: 'g',
             },
             equivalent: {
               kind: 'exact',
-              value: 5,
+              value: 6,
               unit: 'tbsp',
             },
             shopping: {
@@ -281,9 +286,9 @@ export const appleFrittersRecipe = {
             {
               ingredientId: 'sweetener',
               name: {
-                en: 'Sugar or a ripe soft banana',
-                es: 'Azúcar o un plátano maduro y blando',
-                uk: 'Цукор або стиглий м’який банан',
+                en: 'Sugar or a ripe banana',
+                es: 'Azúcar o plátano maduro',
+                uk: 'Цукор або стиглий банан',
               },
             },
           ],
@@ -298,9 +303,9 @@ export const appleFrittersRecipe = {
             },
           },
           qualifier: {
-            en: 'Use the sugar amount shown. To replace it, mash one ripe soft banana per tablespoon of sugar.',
-            es: 'Usa la cantidad de azúcar indicada. Para sustituirla, machaca un plátano maduro y blando por cada cucharada de azúcar.',
-            uk: 'Візьміть зазначену кількість цукру. Для заміни розімніть один стиглий м’який банан на кожну столову ложку цукру.',
+            en: 'The spoon measure is for sugar. For the banana variation, try one mashed ripe banana per tablespoon of sugar.',
+            es: 'La medida en cucharadas es para el azúcar. Si prefieres probar la variante con plátano, usa un plátano maduro machacado por cada cucharada de azúcar.',
+            uk: 'Ложкою відміряйте цукор. Якщо хочете спробувати варіант із бананом, розімніть один стиглий банан на кожну столову ложку цукру.',
           },
         },
         {
@@ -332,23 +337,26 @@ export const appleFrittersRecipe = {
           },
         },
         {
-          id: 'oil',
+          id: 'cinnamon',
           options: [
             {
-              ingredientId: 'oil',
-              name: {
-                en: 'Oil for frying',
-                es: 'Aceite para freír',
-                uk: 'Олія для смаження',
-              },
+              ingredientId: 'cinnamon',
+              name: { en: 'Cinnamon', es: 'Canela', uk: 'Кориця' },
             },
           ],
-          quantity: {
-            base: null,
-            shopping: {
-              mode: 'nameOnly',
+          quantity: { base: null, shopping: { mode: 'nameOnly' } },
+          optional: true,
+        },
+        {
+          id: 'vanilla',
+          options: [
+            {
+              ingredientId: 'vanilla',
+              name: { en: 'Vanilla', es: 'Vainilla', uk: 'Ваніль' },
             },
-          },
+          ],
+          quantity: { base: null, shopping: { mode: 'nameOnly' } },
+          optional: true,
         },
       ],
     },
@@ -357,14 +365,14 @@ export const appleFrittersRecipe = {
     {
       id: 'prepare-apples',
       title: {
-        en: 'Prepare the apples',
-        es: 'Prepara las manzanas',
-        uk: 'Підготуйте яблука',
+        en: 'Grate the apples',
+        es: 'Ralla las manzanas',
+        uk: 'Натріть яблука',
       },
       instruction: {
-        en: 'Wash and peel the apples, then grate them on the coarse side of a grater. Do not grate them finely, or they will release too much juice.',
-        es: 'Lava y pela las manzanas y rállalas por el lado grueso del rallador. No las ralles finas: soltarían demasiado zumo.',
-        uk: 'Помийте й очистьте яблука, потім натріть їх на великій тертці. Не натирайте дрібно, інакше яблука пустять забагато соку.',
+        en: 'Wash, peel and core the apples, then grate them on the coarse side of a grater. If a lot of juice collects in the bowl, pour off the excess.',
+        es: 'Lava las manzanas, pélalas y quítales el corazón. Rállalas por la parte gruesa del rallador. Si sueltan mucho zumo, escurre el exceso.',
+        uk: 'Помийте яблука, зніміть шкірку й видаліть серцевини. Натріть яблука на грубій тертці. Якщо вони пустили багато соку, злийте зайвий.',
       },
       ingredientLineIds: ['apples'],
       guidance: [
@@ -372,9 +380,9 @@ export const appleFrittersRecipe = {
           id: 'prepare-apples-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'The apples are in distinct coarse shreds rather than a fine, wet pulp.',
-            es: 'La manzana queda en hebras gruesas y sueltas, sin convertirse en una pulpa húmeda.',
-            uk: 'Яблука натерті виразною великою стружкою, а не перетворені на дрібну вологу масу.',
+            en: 'You should be able to see individual shreds of apple.',
+            es: 'Las hebras de manzana se distinguen a simple vista.',
+            uk: 'У мисці добре видно окремі яблучні стружки.',
           },
         },
       ],
@@ -385,7 +393,7 @@ export const appleFrittersRecipe = {
           },
         ],
       },
-      mediaIds: ['apple-fritters-coarse-grated-apples-v1'],
+      mediaIds: ['whole-apples', 'grated-apples'],
       equipmentIds: ['grater'],
     },
     {
@@ -396,9 +404,9 @@ export const appleFrittersRecipe = {
         uk: 'Замішайте тісто',
       },
       instruction: {
-        en: 'Crack the eggs directly into the grated apples. Add the kefir or yoghurt and the sugar, or the mashed banana instead of sugar, then mix. Add the Schär Mix B Bread flour and bicarbonate of soda and stir until combined.',
-        es: 'Casca los huevos directamente sobre la manzana rallada. Añade el kéfir o yogur y el azúcar, o el plátano machacado si lo usas en su lugar. Mezcla. Incorpora la harina Schär Mix B Bread y el bicarbonato y remueve hasta integrar.',
-        uk: 'Прямо в натерті яблука вбийте яйця. Додайте кефір або йогурт і цукор чи розім’ятий банан замість цукру, перемішайте. Потім додайте борошно Schär Mix B Bread і соду та перемішайте до поєднання.',
+        en: 'Crack the eggs into the grated apple. Stir in the kefir or yoghurt and the sugar (or mashed banana). Mix in the flour and bicarbonate of soda, along with cinnamon and vanilla if you like.',
+        es: 'Casca los huevos sobre la manzana rallada. Añade el kéfir o el yogur y el azúcar (o el plátano machacado). Mezcla e incorpora la harina y el bicarbonato. Si te apetece, añade canela y vainilla.',
+        uk: 'Вбийте яйця прямо в натерті яблука. Додайте кефір або йогурт і цукор (або розім’ятий банан). Перемішайте. Всипте борошно й соду, за бажанням додайте корицю та ваніль і ще раз перемішайте.',
       },
       ingredientLineIds: [
         'eggs',
@@ -406,8 +414,20 @@ export const appleFrittersRecipe = {
         'sweetener',
         'flour',
         'baking-soda',
+        'cinnamon',
+        'vanilla',
       ],
-      guidance: [],
+      guidance: [
+        {
+          id: 'mix-batter-checkpoint',
+          kind: 'checkpoint',
+          text: {
+            en: 'The batter is thick, with long shreds of apple visible throughout.',
+            es: 'La masa queda espesa y se distinguen las hebras largas de manzana.',
+            uk: 'Тісто густе, у ньому добре видно довгу яблучну стружку.',
+          },
+        },
+      ],
       cook: {
         ingredients: [
           {
@@ -425,31 +445,33 @@ export const appleFrittersRecipe = {
           {
             ingredientId: 'baking-soda',
           },
+          { ingredientId: 'cinnamon' },
+          { ingredientId: 'vanilla' },
         ],
       },
-      mediaIds: ['apple-fritters-mix-batter-v1'],
+      mediaIds: ['eggs-on-apples', 'mixed-batter'],
     },
     {
       id: 'fry',
       title: {
-        en: 'Fry the fritters',
+        en: 'Cook the pancakes',
         es: 'Cocina las tortitas',
         uk: 'Посмажте оладки',
       },
       instruction: {
-        en: 'Heat a little oil in a frying pan. Spoon 1 tablespoon of batter per fritter into the hot pan and fry over medium heat for 2–3 minutes per side, so the apples have time to cook through.',
-        es: 'Calienta una sartén con un poco de aceite. Añade 1 cucharada de masa por tortita y cocina a fuego medio durante 2–3 minutos por cada lado, para que la manzana se haga por dentro.',
-        uk: 'Розігрійте пательню з невеликою кількістю олії. Викладайте на гарячу пательню по 1 столовій ложці тіста на оладок і смажте на середньому вогні по 2–3 хвилини з кожного боку, щоб яблука встигли пропектися.',
+        en: 'Heat a little oil in a frying pan over medium heat. Use a tablespoon of batter for each pancake. Cook for 3–4 minutes on each side to give the apple time to soften.',
+        es: 'Calienta un poco de aceite en una sartén a fuego medio. Echa una cucharada de masa por tortita. Cocina las tortitas de 3 a 4 minutos por cada lado para que la manzana se haga por dentro.',
+        uk: 'Розігрійте пательню з невеликою кількістю олії на середньому вогні. Викладайте по столовій ложці тіста на кожну оладку. Смажте по 3–4 хвилини з кожного боку, щоб яблука встигли розм’якнути.',
       },
-      ingredientLineIds: ['oil'],
+      ingredientLineIds: [],
       guidance: [
         {
           id: 'fry-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'Turn when the underside is golden and the top has begun to set around the edges; the centre should no longer look wet after the second side cooks.',
-            es: 'Dales la vuelta cuando la base esté dorada y los bordes empiecen a cuajar. Al terminar el segundo lado, el centro no debe quedar crudo.',
-            uk: 'Перевертайте, коли низ уже золотистий, а поверхня почала схоплюватися по краях; після другого боку серединка не має виглядати вологою.',
+            en: 'Flip when the underside is golden and the edges start to set. Once the second side is cooked, the batter in the centre should no longer look wet.',
+            es: 'Dales la vuelta cuando la base esté dorada y los bordes empiecen a cuajar. Al terminar de cocinar el otro lado, comprueba que la masa del centro ya no tenga aspecto húmedo.',
+            uk: 'Перевертайте, коли низ уже золотистий, а тісто по краях почало схоплюватися. Коли підсмажиться другий бік, перевірте серединку. Там не має бути вологого тіста.',
           },
         },
         {
@@ -463,25 +485,27 @@ export const appleFrittersRecipe = {
         },
       ],
       displayMeta: {
-        en: '2–3 min per side · medium heat',
-        es: '2–3 min por lado · fuego medio',
-        uk: 'По 2–3 хв з кожного боку · середній вогонь',
+        en: '3–4 min per side',
+        es: '3–4 min por lado',
+        uk: 'По 3–4 хв з кожного боку',
       },
-      cook: {
-        ingredients: [
-          {
-            ingredientId: 'oil',
-            quantity: 'omit',
-            note: {
-              en: 'Add a little more between batches if needed.',
-              es: 'Añade un poco más de aceite entre tandas si hace falta.',
-              uk: 'За потреби додайте ще трохи олії між партіями.',
-            },
-          },
-        ],
-      },
-      mediaIds: ['apple-fritters-fry-fritters-v1'],
+      mediaIds: ['portioned-batter', 'browned-fritters'],
       equipmentIds: ['frying-pan'],
+    },
+    {
+      id: 'serve',
+      title: {
+        en: 'Serve with honey',
+        es: 'Sirve con miel',
+        uk: 'Подавайте з медом',
+      },
+      instruction: {
+        en: 'Drizzle the pancakes with honey just before serving.',
+        es: 'Échales un hilo de miel justo antes de servirlas.',
+        uk: 'Полийте оладки медом перед подачею.',
+      },
+      ingredientLineIds: [],
+      mediaIds: ['fritters-with-honey'],
     },
   ],
   storage: null,
@@ -492,50 +516,106 @@ export const appleFrittersRecipe = {
     {
       id: 'apple-fritters-hero',
       type: 'image',
-      path: '/images/recipes/apple-fritters-card-v1.webp',
+      path: '/images/recipes/apple-fritters-plate-2888.webp',
       usage: ['hero'],
       alt: {
-        en: 'Gluten-free apple fritters',
-        es: 'Tortitas de manzana sin gluten',
-        uk: 'Безглютенові яблучні оладки',
+        en: 'Golden apple pancakes piled on a light-coloured plate',
+        es: 'Tortitas de manzana doradas y apiladas en un plato claro',
+        uk: 'Підрум’янені яблучні оладки гіркою на світлій тарілці',
       },
     },
     {
-      id: 'apple-fritters-coarse-grated-apples-v1',
+      id: 'whole-apples',
       type: 'image',
-      path: '/media/recipes/apple-fritters/selected/step-01-coarse-grated-apples-v1.webp',
+      path: '/media/recipes/apple-fritters/selected/step-01-whole-apples-2862.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Peeled apples grated into coarse shreds in a ceramic bowl',
-        es: 'Manzanas peladas ralladas en hebras gruesas sobre un bol de cerámica',
-        uk: 'Очищені яблука натирають великою стружкою в керамічну миску',
+        en: 'Three red apples on a plate',
+        es: 'Tres manzanas rojas en un plato',
+        uk: 'Три червоні яблука на тарілці',
       },
     },
     {
-      id: 'apple-fritters-mix-batter-v1',
+      id: 'grated-apples',
       type: 'image',
-      path: '/media/recipes/apple-fritters/selected/step-02-mix-batter-v1.webp',
+      path: '/media/recipes/apple-fritters/selected/step-01-grated-apples-2865.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Thick apple-fritter batter with coarse apple shreds mixed in a ceramic bowl',
-        es: 'Masa espesa de tortitas con manzana rallada en un bol de cerámica',
-        uk: 'Густе тісто для оладок із великою яблучною стружкою перемішують у керамічній мисці',
+        en: 'Coarsely grated apple in a white bowl',
+        es: 'Manzana rallada en hebras gruesas en un bol blanco',
+        uk: 'Яблука, натерті великою стружкою, у білій мисці',
       },
     },
     {
-      id: 'apple-fritters-fry-fritters-v1',
+      id: 'eggs-on-apples',
       type: 'image',
-      path: '/media/recipes/apple-fritters/selected/step-03-fry-fritters-v1.webp',
+      path: '/media/recipes/apple-fritters/selected/step-02-eggs-on-apples-2875.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Small apple fritters frying in a lightly oiled uncovered pan',
-        es: 'Tortitas pequeñas de manzana en una sartén destapada con una capa fina de aceite',
-        uk: 'Невеликі яблучні оладки смажаться на відкритій пательні з тонким шаром олії',
+        en: 'Two eggs cracked over the grated apple before mixing',
+        es: 'Dos huevos cascados sobre la manzana rallada antes de mezclar',
+        uk: 'Два яйця поверх тертих яблук перед замішуванням',
+      },
+    },
+    {
+      id: 'mixed-batter',
+      type: 'image',
+      path: '/media/recipes/apple-fritters/selected/step-02-mixed-batter-2877.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Long shreds of apple visible in the thick batter',
+        es: 'Hebras largas de manzana visibles en la masa espesa',
+        uk: 'У густому тісті видно довгу яблучну стружку',
+      },
+    },
+    {
+      id: 'portioned-batter',
+      type: 'image',
+      path: '/media/recipes/apple-fritters/selected/step-03-portioned-batter-2879.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Separate spoonfuls of apple batter in the pan before turning',
+        es: 'Porciones de masa de manzana en la sartén antes de darles la vuelta',
+        uk: 'Окремі порції яблучного тіста на пательні до перевертання',
+      },
+    },
+    {
+      id: 'browned-fritters',
+      type: 'image',
+      path: '/media/recipes/apple-fritters/selected/step-03-browned-fritters-2884.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Golden crusts on the apple pancakes after flipping',
+        es: 'Superficie dorada de las tortitas después de darles la vuelta',
+        uk: 'Золотиста скоринка на оладках після перевертання',
+      },
+    },
+    {
+      id: 'fritters-with-honey',
+      type: 'image',
+      path: '/media/recipes/apple-fritters/selected/step-04-honey-2891.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        uk: 'Яблучні оладки, политі бурштиновим медом, на світлій тарілці',
+        en: 'Apple pancakes drizzled with amber honey on a light-coloured plate',
+        es: 'Tortitas de manzana con miel de color ámbar en un plato claro',
       },
     },
   ],
   relatedRecipeIds: [],
   sources: [
+    {
+      id: 'apple-fritters-author-revision',
+      file: 'media/recipes/apple-pancakes/originals',
+      locator: 'Author corrections, 2026-11-28: 3 large apples (600 g after peeling and coring), 120 g flour (6 tbsp), optional cinnamon and vanilla, 3–4 minutes per side, honey to serve.',
+    },
     {
       id: 'apple-fritters-recorded-source',
       file: 'https://trueua.info/news/smachno-ta-korysno-retsept-yabluchnykh-oladkiv-bez-tsukru',
@@ -552,7 +632,7 @@ export const appleFrittersRecipe = {
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-09-27',
+    dateModified: '2026-11-28',
     cookTimeMinutes: null,
     recipeCuisine: {
       uk: null,
@@ -561,13 +641,13 @@ export const appleFrittersRecipe = {
     },
     keywords: {
       uk: ['Безглютенові яблучні оладки'],
-      en: ['Gluten-free apple fritters'],
+      en: ['Gluten-free apple pancakes'],
       es: ['Tortitas de manzana sin gluten'],
     },
   },
   discovery: {
     cardTitle: {
-      en: 'Apple fritters',
+      en: 'Apple pancakes',
       es: 'Tortitas de manzana',
       uk: 'Яблучні оладки',
     },
@@ -583,7 +663,7 @@ export const appleFrittersRecipe = {
     },
     collectionIds: ['breakfast', 'everyday'],
     catalogue: true,
-    imageKind: 'generated-preview',
+    imageKind: 'author-photo',
     sourceTitle: 'Яблучні оладки',
     launchPriority: 'Medium',
     heroCandidate: 'No',
@@ -604,27 +684,27 @@ export const appleFrittersRecipe = {
     needsBeforePublishing: '',
   },
   translationReview: {
-    date: '2026-11-01',
+    date: '2026-11-28',
     reviewer: 'implementation',
     scope:
-      'ID-aligned transfer and semantic comparison of existing UK/EN/ES recipe text; not separate author approval',
+      'UK, EN and ES terminology, ingredient notes, cooking cues, photo descriptions and search copy checked against the current recipe and author corrections.',
   },
   showImageNote: false,
   seo: {
     uk: {
-      title: 'Безглютенові яблучні оладки',
+      title: 'Яблучні оладки без глютену на кефірі або йогурті',
       description:
-        'Безглютенові яблучні оладки на Schär Mix B Bread. Склад, пропорції, приготування тіста та смаження ніжних оладок на пательні.',
+        'Із трьох великих яблук і 120 г суміші Schär Mix B Bread виходить 20 ніжних оладок. Натріть яблука на грубій тертці, підсмажте оладки й подайте з медом.',
     },
     en: {
-      title: 'Gluten-free apple fritters',
+      title: 'Gluten-free apple pancakes with kefir or yoghurt',
       description:
-        'Gluten-free apple fritters made with Schär Mix B Bread. Ingredient quantities and step-by-step instructions for mixing and pan-frying.',
+        'Three coarsely grated apples and 120 g of Schär Mix B Bread make 20 tender gluten-free apple pancakes. Pan-fry until golden and serve with a drizzle of honey.',
     },
     es: {
-      title: 'Tortitas de manzana sin gluten',
+      title: 'Tortitas de manzana sin gluten con kéfir o yogur',
       description:
-        'Tortitas de manzana sin gluten con Schär Mix B Bread. Ingredientes, cantidades y preparación de la masa y cocción en sartén.',
+        'Con tres manzanas ralladas y 120 g de Schär Mix B Bread salen 20 tortitas de manzana sin gluten. Se doran en la sartén y quedan muy tiernas. Sírvelas con miel.',
     },
   },
   routeSlug: 'apple-fritters',

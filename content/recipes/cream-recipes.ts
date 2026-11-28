@@ -3,7 +3,7 @@ import type { Recipe } from './recipe.types.ts';
 export const mascarponeWhippedCreamRecipe = {
   schemaVersion: 3,
   id: 'mascarpone-whipped-cream',
-  versionId: 'mascarpone-whipped-cream-source-v1',
+  versionId: 'mascarpone-whipped-cream-v2',
   publicationStatus: 'published',
   translationState: {
     uk: 'reviewed',
@@ -109,9 +109,9 @@ export const mascarponeWhippedCreamRecipe = {
             {
               ingredientId: 'whipping-cream',
               name: {
-                en: 'Whipping cream',
-                es: 'Nata para montar',
-                uk: 'Вершки для збивання',
+                en: 'Whipping cream, at least 33% fat',
+                es: 'Nata para montar, con al menos un 33 % de materia grasa',
+                uk: 'Вершки для збивання, від 33% жирності',
               },
             },
           ],
@@ -201,8 +201,9 @@ export const mascarponeWhippedCreamRecipe = {
       instruction: {
         en: 'Whip the cold cream with the sugar until it thickens and holds soft peaks.',
         es: 'Bate la nata fría con el azúcar hasta que espese y forme picos suaves.',
-        uk: 'Збивайте холодні вершки з цукром, доки вони не загуснуть і не утворять м’які піки.',
+        uk: 'Спочатку збийте самі холодні вершки до середньої густоти. Додайте цукор і продовжуйте збивати до піків.',
       },
+      mediaIds: ['mascarpone-whipping'],
       ingredientLineIds: ['whipping-cream', 'sugar'],
       guidance: [
         {
@@ -236,7 +237,7 @@ export const mascarponeWhippedCreamRecipe = {
       instruction: {
         en: 'Add the cold mascarpone and whip briefly, just until the cream is smooth and holds its shape.',
         es: 'Añade el mascarpone frío y bate brevemente, solo hasta obtener una crema lisa que mantenga la forma.',
-        uk: 'Додайте холодний маскарпоне й коротко збийте лише до гладкого крему, який тримає форму.',
+        uk: 'Додайте холодний маскарпоне й перемішайте на низькій швидкості до гладкого, однорідного крему.',
       },
       ingredientLineIds: ['mascarpone'],
       guidance: [
@@ -266,7 +267,7 @@ export const mascarponeWhippedCreamRecipe = {
           },
         ],
       },
-      mediaIds: ['mascarpone-cream-final-v1'],
+      mediaIds: ['mascarpone-added', 'mascarpone-cream-final-v1'],
     },
   ],
   storage: null,
@@ -286,14 +287,39 @@ export const mascarponeWhippedCreamRecipe = {
       },
     },
     {
+      id: 'mascarpone-whipping',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/whipped-cream-2923.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Whisk leaving ridges in the thickened cream',
+        es: 'Las varillas dejan surcos en la nata espesa',
+        uk: 'Вінчик залишає борозенки в густих вершках',
+      },
+    },
+    {
+      id: 'mascarpone-added',
+      type: 'image',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/add-mascarpone-2925.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Mascarpone added to the whipped cream in the mixing bowl',
+        es: 'Mascarpone sobre la nata montada en el bol',
+        uk: 'Маскарпоне у чаші поверх збитих вершків',
+      },
+    },
+    {
       id: 'mascarpone-cream-final-v1',
       type: 'image',
-      path: '/media/recipes/fruit-sponge-roll/selected/mascarpone-cream-v1.webp',
+      path: '/media/recipes/fruit-sponge-roll/author-2026-11-27/mascarpone-cream-2928.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Whipped mascarpone cream holding a smooth stable peak on a spatula',
-        es: 'Crema de mascarpone montada que mantiene un pico liso y estable en una espátula',
-        uk: 'Збитий крем із маскарпоне тримає гладкий стійкий пік на лопатці',
+        en: 'A spoonful of finished mascarpone cream holding its shape',
+        es: 'Una cucharada de crema de mascarpone que mantiene la forma',
+        uk: 'Готовий крем із маскарпоне тримає форму на ложці',
       },
     },
   ],

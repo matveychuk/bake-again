@@ -143,8 +143,10 @@ void test('publishes the reviewed fruit sponge roll with its final hero and prac
 
   assert.equal(roll?.detail, 'Активний час: 30 хв');
   assert.equal(roll?.difficulty, 'Складність: Легка');
-  assert.equal(roll?.image, '/images/recipes/fruit-sponge-roll-card-v3.webp');
-  assert.equal(roll?.imageKind, 'generated-preview');
+  assert.equal(roll?.image, '/images/recipes/fruit-sponge-roll-ganache-2942.webp');
+  assert.equal(roll?.cardImage ?? roll?.image, '/images/recipes/fruit-sponge-roll-ganache-2942.webp');
+  assert.equal(roll?.title, 'Малиновий рулет');
+  assert.equal(roll?.imageKind, 'author-photo');
 });
 
 void test('keeps apple charlotte in drafts while publishing the reviewed plum cake', () => {

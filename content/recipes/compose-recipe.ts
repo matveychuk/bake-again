@@ -27,6 +27,27 @@ export function composeRecipe(host: Recipe, cream: Recipe): Recipe {
       .join(' ');
   const dependent = (step: Recipe['steps'][number]) =>
     step.cook?.requiresCream === true || step.id === 'fill';
+  const creamSections = cream.ingredientSections.map((section) => ({
+    ...section,
+    id: prefix(section.id),
+    lines: section.lines.map(
+      (line): Recipe['ingredientSections'][number]['lines'][number] => ({
+        ...line,
+        id: prefix(line.id),
+        scaling: line.scaling ?? cream.configuration.ingredientScaling.default,
+        options: [
+          {
+            ...line.options[0],
+            ingredientId: prefix(line.options[0].ingredientId),
+          },
+          ...line.options.slice(1).map((option) => ({
+            ...option,
+            ingredientId: prefix(option.ingredientId),
+          })),
+        ],
+      }),
+    ),
+  }));
   return {
     ...host,
     versionId: `${host.versionId}-cream-${cream.id}`,
@@ -56,31 +77,21 @@ export function composeRecipe(host: Recipe, cream: Recipe): Recipe {
         ['Основа', 'Крем'],
       ),
     },
-    ingredientSections: [
-      ...host.ingredientSections,
-      ...cream.ingredientSections.map((section) => ({
-        ...section,
-        id: prefix(section.id),
-        lines: section.lines.map(
-          (line): Recipe['ingredientSections'][number]['lines'][number] => ({
-            ...line,
-            id: prefix(line.id),
-            scaling:
-              line.scaling ?? cream.configuration.ingredientScaling.default,
-            options: [
-              {
-                ...line.options[0],
-                ingredientId: prefix(line.options[0].ingredientId),
-              },
-              ...line.options.slice(1).map((option) => ({
-                ...option,
-                ingredientId: prefix(option.ingredientId),
-              })),
-            ],
-          }),
-        ),
-      })),
-    ],
+    ingredientSections: host.ingredientSections.some(
+      (section) => section.includeSelectedCream,
+    )
+      ? host.ingredientSections.map((section) =>
+          section.includeSelectedCream
+            ? {
+                ...section,
+                lines: [
+                  ...creamSections.flatMap((part) => part.lines),
+                  ...section.lines,
+                ],
+              }
+            : section,
+        )
+      : [...host.ingredientSections, ...creamSections],
     steps: [
       ...host.steps.filter((step) => !dependent(step)),
       ...cream.steps.map((step) => ({

@@ -66,17 +66,15 @@ const sitemap = await sitemapResponse.text();
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
-assert.equal(entries.length, 81);
+assert.equal(entries.length, 84);
 const isUkBlogPath = (path) => path === '/uk/blog' || path.startsWith('/uk/blog/');
-assert.equal(
-  entries.filter((e) => /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(e)).length,
-  78,
-);
 for (const entry of entries) {
   if (entry.includes('<loc>https://bakeagain.com/uk/blog')) {
+    assert.doesNotMatch(entry, /<lastmod>/);
     assert.match(entry, /hreflang="uk"/);
     assert.doesNotMatch(entry, /hreflang="(?:en|es|x-default)"/);
   } else {
+    assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
     assert.match(entry, /hreflang="x-default" href="https:\/\/bakeagain\.com\/en(?:\/|")/);
   }
   assert.ok(
@@ -112,7 +110,7 @@ for (const entry of entries) {
     for (const forbidden of ['aggregateRating', 'review', 'nutrition'])
       assert.ok(!(forbidden in recipe));
     const expectedCrops = ['4x3', '16x9'];
-    if (recipe.image.some((url) => /^\/images\/seo\/(?:lazy-dumplings|crinkle-cookies|carrot-cake|cottage-cheese-waffles)-/.test(new URL(url).pathname))) {
+    if (recipe.image.some((url) => /^\/images\/seo\/(?:lazy-dumplings|crinkle-cookies|carrot-cake|cottage-cheese-waffles|apple-fritters)-/.test(new URL(url).pathname))) {
       expectedCrops.push('1x1');
     }
     assert.equal(recipe.image.length, expectedCrops.length, path);
@@ -121,7 +119,7 @@ for (const entry of entries) {
     recipePages++;
   }
 }
-assert.equal(recipePages, 66);
+assert.equal(recipePages, 69);
 for (const [locale, slug] of Object.entries(slugs)) {
   const html = await (await request(`/${locale}/recipes/${slug}`)).text();
   assert.equal(

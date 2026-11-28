@@ -14,6 +14,12 @@
     "date": "2026-09-27",
     "commit": "eed65f7"
   },
+  "chocolate-ganache": {
+    "file": "content/recipes/chocolate-ganache.recipe.ts",
+    "date": "2026-11-28",
+    "versionId": "chocolate-ganache-v1",
+    "evidence": "Author-confirmed ganache quantities and preparation for the photographed raspberry roll."
+  },
   "chocolate-glaze": {
     "file": "content/recipes/chocolate-glaze.recipe.ts",
     "date": "2026-09-27",
@@ -62,8 +68,9 @@
   },
   "fruit-sponge-roll": {
     "file": "content/recipes/fruit-sponge-roll.recipe.ts",
-    "date": "2026-09-27",
-    "commit": "eed65f7"
+    "date": "2026-11-28",
+    "versionId": "fruit-sponge-roll-v2",
+    "evidence": "Author photographs of the 27 November bake with raspberry filling and chocolate glaze."
   },
   "banana-bread": {
     "file": "content/recipes/banana-bread.recipe.ts",
@@ -98,8 +105,9 @@
   },
   "apple-fritters": {
     "file": "content/recipes/apple-fritters.recipe.ts",
-    "date": "2026-09-27",
-    "commit": "d98e75d"
+    "date": "2026-11-28",
+    "versionId": "apple-fritters-v2",
+    "evidence": "Author photographs and corrections to ingredient quantities, frying time and serving instructions."
   },
   "banana-fritters": {
     "file": "content/recipes/banana-fritters.recipe.ts",

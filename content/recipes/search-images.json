@@ -180,7 +180,7 @@
     ]
   },
   "fruit-sponge-roll": {
-    "source": "/images/recipes/fruit-sponge-roll-card-v3.webp",
+    "source": "/images/recipes/fruit-sponge-roll-ganache-2942.webp",
     "images": [
       {
         "url": "/images/seo/fruit-sponge-roll-4x3.webp",
@@ -260,15 +260,20 @@
     ]
   },
   "apple-fritters": {
-    "source": "/images/recipes/apple-fritters-card-v1.webp",
+    "source": "/images/recipes/apple-fritters-plate-2888.webp",
     "images": [
       {
-        "url": "/images/seo/apple-fritters-4x3.webp",
+        "url": "/images/seo/apple-fritters-2888-1x1.webp",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "url": "/images/seo/apple-fritters-2888-4x3.webp",
         "width": 1200,
         "height": 900
       },
       {
-        "url": "/images/seo/apple-fritters-16x9.webp",
+        "url": "/images/seo/apple-fritters-2888-16x9.webp",
         "width": 1200,
         "height": 675
       }
@@ -344,6 +349,21 @@
       },
       {
         "url": "/images/seo/vanilla-buttercream-16x9.webp",
+        "width": 1200,
+        "height": 675
+      }
+    ]
+  },
+  "chocolate-ganache": {
+    "source": "/media/recipes/fruit-sponge-roll/author-2026-11-27/smooth-ganache-2937.webp",
+    "images": [
+      {
+        "url": "/images/seo/chocolate-ganache-4x3.webp",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "url": "/images/seo/chocolate-ganache-16x9.webp",
         "width": 1200,
         "height": 675
       }

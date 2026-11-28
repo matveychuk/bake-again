@@ -103,6 +103,9 @@ export const stepHelpCatalog: Record<
       ),
     ),
   },
+  'chocolate-ganache': {
+    'make-ganache': help(q('checkpoint', 'Як зрозуміти, що ганаш уже можна наносити?', 'How do I know when the ganache is ready to pour?', '¿Cómo sé cuándo puedo verter la ganache?')),
+  },
   'chocolate-glaze': {
     'combine-ingredients': skip(
       'Просте з’єднання перелічених інгредієнтів без оцінювання результату.',
@@ -515,9 +518,11 @@ export const stepHelpCatalog: Record<
         '¿Por qué dejo un borde del bizcocho sin crema?',
       ),
     ),
-    fill: help(
+    fill: skip('Напрям згортання й положення шва вказані в кроці.'),
+    'coat-with-ganache': skip('Нанесення ганашу показано на фото.'),
+    'serve-chilled': help(
       q(
-        'tip',
+        'body',
         'Чи можна подавати рулет одразу після наповнення?',
         'Can I serve the roll immediately after filling it?',
         '¿Puedo servir el brazo de gitano justo después de rellenarlo?',
@@ -850,33 +855,36 @@ export const stepHelpCatalog: Record<
   },
   'apple-fritters': {
     'prepare-apples': help(
-      text(
+      q(
         'body',
-        'Чому яблука для цих оладок натирають крупно?',
-        'Why coarsely grate the apples for these fritters?',
-        '¿Por qué rallo gruesas las manzanas para estas tortitas?',
-        'Дрібно натерті яблука пустять забагато соку. Для цього рецепта потрібна велика стружка.',
-        'Finely grated apples release too much juice. This recipe calls for coarse shreds.',
-        'Las manzanas ralladas finas sueltan demasiado jugo. Esta receta necesita un rallado grueso.',
+        'Що робити, якщо терті яблука пустили багато соку?',
+        'What if the grated apples release a lot of juice?',
+        '¿Qué hago si la manzana rallada suelta mucho zumo?',
       ),
     ),
-    'mix-batter': skip(
-      'Послідовність змішування вказана; вибір підсолоджувача належить до інгредієнтів.',
+    'mix-batter': help(
+      q(
+        'checkpoint',
+        'Яким має бути тісто для яблучних оладок?',
+        'What should the apple pancake batter look like?',
+        '¿Cómo debe quedar la masa de las tortitas de manzana?',
+      ),
     ),
     fry: help(
       q(
         'checkpoint',
         'Коли перевертати яблучні оладки?',
-        'When should I flip the apple fritters?',
+        'When should I flip the apple pancakes?',
         '¿Cuándo doy la vuelta a las tortitas de manzana?',
       ),
       q(
         'tip',
         'Що робити, якщо яблучні оладки темнішають надто швидко?',
-        'What if the apple fritters brown too quickly?',
+        'What if the apple pancakes brown too quickly?',
         '¿Qué hago si las tortitas de manzana se doran demasiado rápido?',
       ),
     ),
+    serve: skip('Подачу з медом описано в кроці.'),
   },
   'banana-fritters': {
     'mix-wet': skip(
@@ -1166,3 +1174,5 @@ stepHelpCatalog['celebration-sponge-cake'] = {
   ),
   decorate: skip('Оздоблення після охолодження глазурі й зберігання описані.'),
 };
+
+stepHelpCatalog['fruit-sponge-roll']['make-ganache'] = stepHelpCatalog['chocolate-ganache']['make-ganache'];

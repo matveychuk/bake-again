@@ -95,6 +95,12 @@ they are not separate statuses.
 3. Verify responsive behaviour and accessibility.
 4. Record meaningful system changes in `design-system/CHANGELOG.md`.
 
+## Recipe editing
+
+- Use `skills/bake-again-recipe-polish/SKILL.md` when polishing an existing recipe
+  page, reviewing Sasha’s Ukrainian copy, localizing culinary terms, or checking
+  recipe search presentation and indexability.
+
 ## Blog articles
 
 - Use `skills/bake-again-articles/SKILL.md` for requests to write or revise a

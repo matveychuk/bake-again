@@ -72,9 +72,9 @@ void test('fruit sponge roll recommends mascarpone cream and keeps buttercream a
     'mascarpone-whipped-cream',
   );
   const composed = composeRecipeWithCream(roll, mascarpone, selectedId);
-  assert.equal(composed.steps.at(-1)?.id, 'fill');
+  assert.equal(composed.steps.at(-1)?.id, 'serve-chilled');
   assert(
-    composed.steps.at(-4)?.id.startsWith('cream-mascarpone-whipped-cream-'),
+    composed.steps.at(-7)?.id.startsWith('cream-mascarpone-whipped-cream-'),
   );
   assert.equal(
     composed.ingredientSections.some((section) => section.id === 'cream'),
@@ -86,14 +86,15 @@ void test('the complete roll method is visible before selection and follows eith
   for (const locale of ['uk', 'en', 'es'] as const) {
     const roll = getRecipeContent('fruit-sponge-roll', locale)!;
     const baseIds = ['whip-eggs', 'fold-batter', 'bake-roll', 'roll-and-cool'];
+    const assemblyIds = ['spread-jam', 'spread-cream', 'fill', 'make-ganache', 'coat-with-ganache', 'serve-chilled'];
     assert.deepEqual(
       composeRecipeWithCream(roll, null, null).steps.map((step) => step.id),
-      [...baseIds, 'spread-jam', 'spread-cream', 'fill'],
+      [...baseIds, ...assemblyIds],
     );
     const unselected = composeRecipeWithCream(roll, null, null);
     assert.deepEqual(unselected.ingredientSections, roll.ingredientSections);
-    assert(unselected.steps.at(-1)?.tip);
-    for (const id of ['roll-and-cool', 'spread-jam', 'spread-cream', 'fill']) {
+    assert.equal(unselected.steps.at(-1)?.id, 'serve-chilled');
+    for (const id of ['spread-jam', 'spread-cream', 'fill']) {
       assert(unselected.steps.find((step) => step.id === id)?.media?.length);
     }
     for (const creamId of roll.creamOptions!.recipeIds) {
@@ -104,11 +105,15 @@ void test('the complete roll method is visible before selection and follows eith
         [
           ...baseIds,
           ...cream.steps.map((step) => `cream-${creamId}-${step.id}`),
-          'spread-jam',
-          'spread-cream',
-          'fill',
+          ...assemblyIds,
         ],
       );
+      assert.deepEqual(composed.ingredientSections.map((section) => section.id), ['sponge', 'filling', 'ganache']);
+      assert(composed.ingredientSections[1].ingredients.some((line) => line.id.startsWith('cream-' + creamId)));
+      assert.deepEqual(composed.ingredientSections[2].ingredients.map((line) => line.quantity.base), [
+        { kind: 'exact', value: 150, unit: 'g' },
+        { kind: 'exact', value: 200, unit: 'g' },
+      ]);
       const ingredientIds = new Set(
         composed.ingredientSections.flatMap((section) =>
           section.ingredients.map((ingredient) => ingredient.id),

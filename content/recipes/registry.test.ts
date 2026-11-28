@@ -197,13 +197,14 @@ void test('keeps the reviewed fruit sponge roll concise in every locale', () => 
     assert.equal(recipe.overview.timing.activeMinutes, 30);
     assert.equal(recipe.overview.timing.totalElapsedMinutes, null);
     assert.deepEqual(recipe.yield?.count, { kind: 'exact', value: 1 });
-    assert.equal(recipe.steps.length, 7);
+    assert.equal(recipe.steps.length, 10);
     assert.deepEqual(recipe.creamOptions, {
       recipeIds: ['mascarpone-whipped-cream', 'vanilla-buttercream'],
       recommendedRecipeId: 'mascarpone-whipped-cream',
     });
-    assert.equal(recipe.steps[0]?.media?.[0]?.id, 'fruit-roll-egg-foam-v1');
-    assert.equal(recipe.steps[2]?.media?.length, 1);
+    assert.deepEqual(recipe.steps.map((step) => step.media?.length ?? 0), [2, 2, 3, 3, 2, 2, 1, 2, 1, 1]);
+    assert.deepEqual(recipe.relatedRecipes, ['chocolate-ganache']);
+    assert.deepEqual(recipe.ingredientSections.map((section) => section.id), ['sponge', 'filling', 'ganache']);
     assert(recipe.steps.find((step) => step.id === 'spread-jam')?.tip);
     assert(recipe.steps.find((step) => step.id === 'spread-cream')?.tip);
     assert(
@@ -412,12 +413,19 @@ void test('keeps the tested apple-fritter quantities and Ukrainian cooking cues 
     /одне велике яблуко/i,
   );
   assert.equal(recipe?.overview.yieldLabel, '20 оладок');
-  assert.equal(recipe?.steps.length, 3);
+  assert.equal(recipe?.steps.length, 4);
   assert.deepEqual(apples?.quantity.base, {
     kind: 'exact',
     value: 3,
     unit: 'piece',
   });
+  assert.deepEqual(apples?.quantity.equivalent, { kind: 'exact', value: 600, unit: 'g' });
+  assert.match(apples?.note ?? '', /знімете шкірку й видалите серцевини/);
+  assert(!ingredients.some((item) => item.id === 'oil'));
+  for (const id of ['cinnamon', 'vanilla']) {
+    assert.equal(ingredients.find((item) => item.id === id)?.optional, true);
+  }
+  assert.equal(recipe?.steps.at(-1)?.title, 'Подавайте з медом');
   assert.deepEqual(eggs?.quantity.base, {
     kind: 'exact',
     value: 2,
@@ -430,24 +438,25 @@ void test('keeps the tested apple-fritter quantities and Ukrainian cooking cues 
   });
   assert.deepEqual(flour?.quantity.base, {
     kind: 'exact',
-    value: 100,
+    value: 120,
     unit: 'g',
   });
   assert.deepEqual(flour?.quantity.equivalent, {
     kind: 'exact',
-    value: 5,
+    value: 6,
     unit: 'tbsp',
   });
   assert.match(batter?.body ?? '', /прямо в натерті яблука/i);
   assert.match(frying?.checkpoint ?? '', /золотистий/i);
   assert.match(frying?.tip ?? '', /зменште вогонь/i);
-  assert.equal(frying?.meta, 'По 2–3 хв з кожного боку · середній вогонь');
+  assert.equal(frying?.meta, 'По 3–4 хв з кожного боку');
   assert.deepEqual(
-    recipe?.steps.flatMap((step) => step.media?.map((item) => item.id) ?? []),
+    recipe?.steps.map((step) => step.media?.map((item) => item.id) ?? []),
     [
-      'apple-fritters-coarse-grated-apples-v1',
-      'apple-fritters-mix-batter-v1',
-      'apple-fritters-fry-fritters-v1',
+      ['whole-apples', 'grated-apples'],
+      ['eggs-on-apples', 'mixed-batter'],
+      ['portioned-batter', 'browned-fritters'],
+      ['fritters-with-honey'],
     ],
   );
   assert(!recipe?.evidence?.explanation.includes('Авторка'));
@@ -612,7 +621,7 @@ void test('stores four tested reusable creams with ingredients and practical gui
   );
 
   assert.equal(
-    mascarpone.steps.at(-1)?.media?.[0]?.id,
+    mascarpone.steps.at(-1)?.media?.at(-1)?.id,
     'mascarpone-cream-final-v1',
   );
   assert.equal(

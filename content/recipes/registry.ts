@@ -35,6 +35,7 @@ import type {
 import { celebrationSpongeCakeRecipe } from './celebration-sponge-cake.recipe.ts';
 import { sourCreamRecipe } from './sour-cream.recipe.ts';
 import { lemonCreamCheeseRecipe } from './lemon-cream-cheese.recipe.ts';
+import { chocolateGanacheRecipe } from './chocolate-ganache.recipe.ts';
 import { chocolateGlazeRecipe } from './chocolate-glaze.recipe.ts';
 import { spongeCakeRecipe } from './sponge-cake.recipe.ts';
 
@@ -44,6 +45,7 @@ export const recipes: readonly Recipe[] = [
   sourCreamRecipe,
   lemonCreamCheeseRecipe,
   chocolateGlazeRecipe,
+  chocolateGanacheRecipe,
   glutenFreeNapoleonRecipe,
   crinkleCookiesRecipe,
   appleCharlotteRecipe,
