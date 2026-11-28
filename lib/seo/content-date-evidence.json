@@ -112,8 +112,9 @@
   },
   "banana-fritters": {
     "file": "content/recipes/banana-fritters.recipe.ts",
-    "date": "2026-09-27",
-    "commit": "eed65f7"
+    "date": "2026-11-28",
+    "versionId": "banana-fritters-source-v1",
+    "evidence": "Author step photos and hero composite, with UK, EN and ES editorial revisions to the method, ingredient names and search copy."
   },
   "apple-banana-fritters": {
     "file": "content/recipes/apple-banana-fritters.recipe.ts",

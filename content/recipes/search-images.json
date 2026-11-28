@@ -280,15 +280,15 @@
     ]
   },
   "banana-fritters": {
-    "source": "/images/recipes/banana-pancakes-card-v3.webp",
+    "source": "/images/recipes/banana-pancakes-plate-2460.webp",
     "images": [
       {
-        "url": "/images/seo/banana-fritters-4x3.webp",
+        "url": "/images/seo/banana-fritters-2460-4x3.webp",
         "width": 1200,
         "height": 900
       },
       {
-        "url": "/images/seo/banana-fritters-16x9.webp",
+        "url": "/images/seo/banana-fritters-2460-16x9.webp",
         "width": 1200,
         "height": 675
       }

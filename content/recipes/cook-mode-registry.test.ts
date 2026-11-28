@@ -290,6 +290,7 @@ void test('banana pancakes Cook Mode keeps Mix B ingredients, cues and photograp
   assert.equal(steps[0].media?.[0]?.id, 'banana-pancakes-mashed-bananas-v1');
   assert.equal(steps[0].media?.[1]?.id, 'banana-pancakes-wet-mixture-v1');
   assert.equal(steps[1].media?.[0]?.id, 'banana-pancakes-lumpy-batter-v1');
+  assert.equal(steps[2].media?.[0]?.id, 'banana-pancakes-portioned-batter');
   assert.deepEqual(
     steps[3].media?.map((item) => item.id),
     [

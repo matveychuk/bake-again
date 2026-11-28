@@ -21,9 +21,9 @@ export const bananaFrittersRecipe = {
     uk: 'Безглютенові бананові панкейки',
   },
   summary: {
-    en: 'Tender and fluffy, with Greek yoghurt and Schär Mix B Bread.',
-    es: 'Tiernas y esponjosas, con yogur griego y Schär Mix B Bread.',
-    uk: 'Ніжні й пухкі, з грецьким йогуртом та Schär Mix B Bread.',
+    en: 'I mash very ripe bananas with a fork, leaving little pieces of fruit in the batter. These pancakes with Greek yoghurt turn out soft and fluffy. I like them best warm with honey.',
+    es: 'Machaco los plátanos bien maduros con un tenedor y dejo algunos trocitos en la masa. Con yogur griego, las tortitas quedan tiernas y esponjosas. Me gustan especialmente recién hechas, con un poco de miel.',
+    uk: 'Дуже стиглі банани я розминаю виделкою так, щоб залишилися дрібні шматочки. З грецьким йогуртом панкейки виходять ніжні й пухкі. Особливо смакують теплими з медом.',
   },
   categoryIds: [],
   situationIds: [],
@@ -134,6 +134,22 @@ export const bananaFrittersRecipe = {
         uk: 'виделка',
       },
     },
+    {
+      id: 'bowl',
+      name: { en: 'mixing bowl', es: 'bol', uk: 'миска' },
+    },
+    {
+      id: 'tablespoon',
+      name: { en: 'tablespoon', es: 'cuchara sopera', uk: 'столова ложка' },
+    },
+    {
+      id: 'frying-pan',
+      name: { en: 'frying pan', es: 'sartén', uk: 'пательня' },
+    },
+    {
+      id: 'spatula',
+      name: { en: 'spatula', es: 'espátula', uk: 'лопатка' },
+    },
   ],
   flourConfiguration: {
     commercialMixLineId: 'flour',
@@ -162,9 +178,9 @@ export const bananaFrittersRecipe = {
             {
               ingredientId: 'bananas',
               name: {
-                en: 'Very ripe bananas, peeled',
-                es: 'Plátanos muy maduros, pelados',
-                uk: 'Дуже стиглі банани, очищені',
+                en: 'Very ripe bananas',
+                es: 'Plátanos muy maduros',
+                uk: 'Дуже стиглі банани',
               },
             },
           ],
@@ -196,9 +212,9 @@ export const bananaFrittersRecipe = {
             {
               ingredientId: 'flour',
               name: {
-                en: 'Schär Mix B Bread flour',
-                es: 'Harina Schär Mix B Bread',
-                uk: 'Борошно Schär Mix B Bread',
+                en: 'Schär Mix B Bread flour mix',
+                es: 'Mezcla de harinas Schär Mix B Bread',
+                uk: 'Борошняна суміш Schär Mix B Bread',
               },
             },
           ],
@@ -363,8 +379,8 @@ export const bananaFrittersRecipe = {
               ingredientId: 'butter',
               name: {
                 en: 'Unsalted butter, melted',
-                es: 'Mantequilla derretida',
-                uk: 'Вершкове масло, розтоплене',
+                es: 'Mantequilla sin sal, derretida',
+                uk: 'Несолоне вершкове масло, розтоплене',
               },
             },
           ],
@@ -438,14 +454,14 @@ export const bananaFrittersRecipe = {
     {
       id: 'mix-wet',
       title: {
-        en: 'Mash and mix',
-        es: 'Machaca y mezcla',
-        uk: 'Розімніть і змішайте',
+        en: 'Mash the bananas',
+        es: 'Machaca los plátanos',
+        uk: 'Розімніть банани',
       },
       instruction: {
-        en: 'Mash the bananas with a fork, leaving small soft pieces. Add the eggs, Greek yoghurt and vanilla. Add the melted butter, if using, and whisk until combined.',
-        es: 'Machaca los plátanos con un tenedor, dejando algunos trocitos blandos. Añade los huevos, el yogur griego y la vainilla. Si usas mantequilla derretida, incorpórala y mezcla.',
-        uk: 'Розімніть банани виделкою, залишаючи невеликі м’які шматочки. Додайте яйця, грецький йогурт і ваніль. За бажанням додайте розтоплене вершкове масло та перемішайте до об’єднання.',
+        en: 'Weigh the peeled bananas, then mash them in a bowl with a fork. Leave a few small, soft pieces. Add the eggs, Greek yoghurt and vanilla extract, followed by the melted butter, if using. Whisk until the white streaks of yoghurt disappear.',
+        es: 'Pesa los plátanos sin piel y machácalos en un bol con un tenedor. Deja algunos trocitos. Añade los huevos, el yogur griego y el extracto de vainilla. Si usas mantequilla, incorpórala derretida. Mezcla con unas varillas hasta que dejen de verse las vetas blancas del yogur.',
+        uk: 'Зважте банани без шкірки й розімніть їх у мисці виделкою. Залиште дрібні м’які шматочки. Додайте яйця, грецький йогурт і ванільний екстракт. За бажанням влийте розтоплене масло. Перемішайте вінчиком, доки не зникнуть білі смужки йогурту.',
       },
       ingredientLineIds: [
         'bananas',
@@ -478,19 +494,19 @@ export const bananaFrittersRecipe = {
         'banana-pancakes-mashed-bananas-v1',
         'banana-pancakes-wet-mixture-v1',
       ],
-      equipmentIds: ['whisk', 'fork'],
+      equipmentIds: ['bowl', 'fork', 'whisk'],
     },
     {
       id: 'mix-batter',
       title: {
-        en: 'Add the dry ingredients',
-        es: 'Añade los ingredientes secos',
-        uk: 'Додайте сухі інгредієнти',
+        en: 'Mix the batter',
+        es: 'Prepara la masa',
+        uk: 'Замішайте тісто',
       },
       instruction: {
-        en: 'Add the Schär Mix B Bread flour, baking powder, salt and sugar, if using. Mix with a spoon or whisk only until combined.',
-        es: 'Añade la harina Schär Mix B Bread, la levadura química, la sal y el azúcar, si lo usas. Mezcla con una cuchara o unas varillas solo hasta integrar.',
-        uk: 'Додайте борошно Schär Mix B Bread, розпушувач, сіль і цукор, якщо використовуєте. Перемішайте ложкою або вінчиком лише до об’єднання.',
+        en: 'Add the Schär Mix B Bread flour mix, baking powder and salt. If you’re using sugar, add it now. Stir with a spoon or whisk just until no dry flour remains.',
+        es: 'Añade la mezcla Schär Mix B Bread, la levadura química y la sal. Si vas a poner azúcar, añádelo ahora. Remueve con una cuchara o unas varillas hasta que no quede harina seca.',
+        uk: 'Додайте суміш Schär Mix B Bread, розпушувач і сіль. Якщо додаєте цукор, всипте його зараз. Перемішайте ложкою або вінчиком, доки в тісті не залишиться сухого борошна.',
       },
       ingredientLineIds: ['flour', 'baking-powder', 'salt', 'sugar'],
       guidance: [
@@ -498,9 +514,9 @@ export const bananaFrittersRecipe = {
           id: 'mix-batter-checkpoint',
           kind: 'checkpoint',
           text: {
-            en: 'The batter is thick and spoonable, with small lumps remaining.',
-            es: 'La masa queda espesa y se recoge fácilmente con una cuchara; pueden quedar pequeños grumos.',
-            uk: 'Тісто густе, легко набирається ложкою; невеликі грудочки залишаються.',
+            en: 'The batter should be thick enough to scoop with a spoon. Little lumps of banana are fine.',
+            es: 'La masa queda espesa y es fácil cogerla a cucharadas. Pueden quedar trocitos de plátano.',
+            uk: 'Тісто густе, легко набирається ложкою. Дрібні шматочки банана можна залишити.',
           },
         },
       ],
@@ -521,22 +537,24 @@ export const bananaFrittersRecipe = {
         ],
       },
       mediaIds: ['banana-pancakes-lumpy-batter-v1'],
-      equipmentIds: ['whisk'],
+      equipmentIds: ['bowl', 'tablespoon', 'whisk'],
     },
     {
       id: 'portion',
       title: {
-        en: 'Preheat the pan and portion',
-        es: 'Calienta la sartén y reparte la masa',
-        uk: 'Розігрійте пательню й викладіть тісто',
+        en: 'Spoon the batter into the pan',
+        es: 'Echa la masa a cucharadas',
+        uk: 'Викладіть тісто на пательню',
       },
       instruction: {
-        en: 'Heat a pan over medium heat and lightly grease it with oil. Spoon 1 tablespoon of batter per pancake, leaving a little space between them.',
-        es: 'Calienta la sartén a fuego medio y engrásala ligeramente. Añade 1 cucharada de masa por tortita, dejando algo de espacio entre ellas.',
-        uk: 'Розігрійте пательню на середньому вогні та злегка змастіть олією. Викладайте по 1 столовій ложці тіста на кожен панкейк, залишаючи між ними трохи місця.',
+        en: 'Heat a frying pan over medium heat and lightly oil it. Spoon in a tablespoon of batter for each pancake, leaving enough room to turn them.',
+        es: 'Calienta una sartén a fuego medio y úntala con un poco de aceite. Echa una cucharada de masa por tortita y deja espacio entre ellas para darles la vuelta.',
+        uk: 'Розігрійте пательню на середньому вогні й злегка змастіть олією. Викладайте по столовій ложці тіста на кожен панкейк. Залишайте між ними місце, щоб було зручно перевертати.',
       },
       ingredientLineIds: ['oil'],
       guidance: [],
+      mediaIds: ['banana-pancakes-portioned-batter'],
+      equipmentIds: ['frying-pan', 'tablespoon'],
       cook: {
         ingredients: [
           {
@@ -548,14 +566,14 @@ export const bananaFrittersRecipe = {
     {
       id: 'cook',
       title: {
-        en: 'Cook, flip and serve',
-        es: 'Cocina, da la vuelta y sirve',
-        uk: 'Підсмажте, переверніть і подавайте',
+        en: 'Flip and brown the other side',
+        es: 'Dales la vuelta y dora el otro lado',
+        uk: 'Переверніть і підрум’яньте з другого боку',
       },
       instruction: {
-        en: 'Cook until the edges look matte and the bubbles on top begin to pop. Flip and cook until the second side is golden. Add a little more oil as needed. Serve warm; these pancakes pair especially well with honey.',
-        es: 'Cocina hasta que los bordes estén mates y las burbujas de la superficie empiecen a romperse. Da la vuelta y dora el otro lado. Añade un poco de aceite si hace falta. Sirve calientes; quedan muy bien con miel.',
-        uk: 'Смажте, доки краї стануть матовими, а бульбашки на поверхні почнуть лопатися. Переверніть і готуйте до золотистої скоринки з другого боку. За потреби додавайте трохи олії. Подавайте теплими — вони особливо добре смакують із медом.',
+        en: 'When the edges lose their shine and the bubbles on top start to pop, flip the pancakes with a spatula. Cook until golden underneath. Lightly oil the pan between batches as needed. Serve warm with honey.',
+        es: 'Cuando los bordes pierdan el brillo y las burbujas de la superficie empiecen a romperse, dales la vuelta con una espátula. Dora el otro lado. Engrasa la sartén entre tandas si hace falta. Sírvelas aún calientes, con miel.',
+        uk: 'Коли краї втратять блиск, а бульбашки зверху почнуть лопатися, переверніть панкейки лопаткою. Смажте, доки другий бік підрум’яниться. Між порціями за потреби змащуйте пательню олією. Подавайте панкейки теплими з медом.',
       },
       ingredientLineIds: ['oil'],
       guidance: [
@@ -563,9 +581,9 @@ export const bananaFrittersRecipe = {
           id: 'cook-tip',
           kind: 'practicalTip',
           text: {
-            en: 'Lower the heat if the pancakes brown before the bubbles begin to pop.',
-            es: 'Baja el fuego si las tortitas se doran antes de que las burbujas empiecen a romperse.',
-            uk: 'Зменште вогонь, якщо панкейки підрум’янюються раніше, ніж починають лопатися бульбашки.',
+            en: 'If the underside is browning while the bubbles on top are still intact, turn down the heat.',
+            es: 'Si la base ya se está dorando y las burbujas de arriba aún no se han roto, baja el fuego.',
+            uk: 'Якщо низ уже рум’яниться, а бульбашки зверху ще цілі, зменште вогонь.',
           },
         },
       ],
@@ -586,6 +604,7 @@ export const bananaFrittersRecipe = {
         'banana-pancakes-flip-cue-author-v1',
         'banana-pancakes-finished-pan-author-v1',
       ],
+      equipmentIds: ['frying-pan', 'spatula'],
     },
   ],
   storage: null,
@@ -596,19 +615,21 @@ export const bananaFrittersRecipe = {
     {
       id: 'banana-fritters-hero',
       type: 'image',
-      path: '/images/recipes/banana-pancakes-card-v3.webp',
+      path: '/images/recipes/banana-pancakes-plate-2460.webp',
+      fit: 'contain',
       usage: ['hero'],
       alt: {
-        en: 'Thick irregular gluten-free banana pancakes with golden-brown tops and a tender crumb',
-        es: 'Tortitas de plátano sin gluten, gruesas e irregulares, doradas y con una miga tierna',
-        uk: 'Товсті нерівні безглютенові бананові панкейки із золотистою скоринкою та ніжною серединкою',
+        en: 'A plate of golden banana pancakes on a wooden table with sprigs of pink flowers',
+        es: 'Un plato de tortitas de plátano doradas sobre una mesa de madera con ramitas de flores rosas',
+        uk: 'Тарілка рум’яних бананових панкейків на дерев’яному столі з гілочками рожевих квітів',
       },
     },
     {
       id: 'banana-pancakes-mashed-bananas-v1',
       type: 'image',
-      path: '/media/recipes/banana-fritters/selected/mashed-bananas-v1.webp',
+      path: '/media/recipes/banana-fritters/selected/mashed-bananas-2453.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
         en: 'Very ripe bananas mashed with a fork while small soft pieces remain',
         es: 'Plátanos muy maduros machacados con un tenedor, con algunos trocitos blandos',
@@ -618,45 +639,71 @@ export const bananaFrittersRecipe = {
     {
       id: 'banana-pancakes-wet-mixture-v1',
       type: 'image',
-      path: '/media/recipes/banana-fritters/selected/wet-mixture-v1.webp',
+      path: '/media/recipes/banana-fritters/selected/yogurt-on-banana-2453.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Pale golden banana and Greek yoghurt mixture with small banana flecks',
-        es: 'Mezcla de plátano y yogur griego de color dorado claro, con pequeños trozos de fruta',
-        uk: 'Світло-золотиста бананова суміш із грецьким йогуртом і дрібними часточками банана',
+        en: 'A spoonful of Greek yoghurt on the mashed bananas and eggs before mixing',
+        es: 'Yogur griego sobre el plátano machacado y el huevo, antes de mezclar',
+        uk: 'Грецький йогурт поверх розім’ятих бананів і яєць перед перемішуванням',
       },
     },
     {
       id: 'banana-pancakes-lumpy-batter-v1',
       type: 'image',
-      path: '/media/recipes/banana-fritters/selected/lumpy-batter-v1.webp',
+      path: '/media/recipes/banana-fritters/selected/mixed-batter-2455.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Thick banana pancake batter falling from a spatula with small lumps visible',
-        es: 'Masa espesa de tortitas de plátano con pequeños grumos sobre una espátula',
-        uk: 'Густе тісто для бананових панкейків із невеликими грудочками на лопатці',
+        en: 'Thick banana batter with small lumps being stirred in a white bowl',
+        es: 'Masa espesa de plátano con pequeños grumos al removerla en un bol blanco',
+        uk: 'Густе бананове тісто з дрібними грудочками під час перемішування в білій мисці',
+      },
+      caption: {
+        en: 'The flour is mixed in, but you can still see small pieces of banana.',
+        es: 'La harina ya está incorporada y aún se distinguen los trocitos de plátano.',
+        uk: 'Борошно вже розмішане, а в тісті ще видно дрібні шматочки банана.',
+      },
+    },
+    {
+      id: 'banana-pancakes-portioned-batter',
+      type: 'image',
+      path: '/media/recipes/banana-fritters/selected/portioned-batter-2456.webp',
+      usage: ['step'],
+      fit: 'cover',
+      alt: {
+        en: 'Seven spoonfuls of banana batter spaced apart in a lightly oiled pan',
+        es: 'Siete porciones de masa de plátano separadas en una sartén ligeramente engrasada',
+        uk: 'Сім порцій бананового тіста з проміжками між ними на злегка змащеній пательні',
       },
     },
     {
       id: 'banana-pancakes-flip-cue-author-v1',
       type: 'image',
-      path: '/media/recipes/banana-fritters/selected/flip-cue-author-v1.webp',
+      path: '/media/recipes/banana-fritters/selected/bubbles-before-flipping.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Homemade banana pancakes cooking on a pan as bubbles open on the surface',
-        es: 'Tortitas caseras de plátano con burbujas abiertas en la superficie, en una sartén',
-        uk: 'Домашні бананові панкейки на пательні, на поверхні яких відкриваються бульбашки',
+        en: 'Small holes left by popped bubbles on the surface of the banana pancakes',
+        es: 'Pequeños agujeros que dejan las burbujas al romperse en la superficie de las tortitas',
+        uk: 'Дрібні дірочки на поверхні бананових панкейків там, де лопнули бульбашки',
+      },
+      caption: {
+        en: 'Look for the little holes near the edges where the bubbles have popped.',
+        es: 'Fíjate en los agujeritos que han dejado las burbujas junto al borde.',
+        uk: 'Придивіться до країв панкейків. Там, де лопнули бульбашки, вже видно маленькі дірочки.',
       },
     },
     {
       id: 'banana-pancakes-finished-pan-author-v1',
       type: 'image',
-      path: '/media/recipes/banana-fritters/selected/finished-pan-author-v1.webp',
+      path: '/media/recipes/banana-fritters/selected/browned-pancakes-2456.webp',
       usage: ['step'],
+      fit: 'cover',
       alt: {
-        en: 'Thick irregular banana pancakes cooked until golden brown on a pan',
-        es: 'Tortitas gruesas de plátano, de forma irregular y doradas en la sartén',
-        uk: 'Товсті нерівні бананові панкейки, підсмажені на пательні до золотистої скоринки',
+        en: 'Banana pancakes with their golden-brown sides facing up after flipping',
+        es: 'Tortitas de plátano en la sartén con la cara dorada hacia arriba después de darles la vuelta',
+        uk: 'Бананові панкейки на пательні після перевертання, рум’яною скоринкою догори',
       },
     },
   ],
@@ -668,6 +715,12 @@ export const bananaFrittersRecipe = {
       locator:
         'Banana Pancakes · author-tested 500 g banana and Greek-yogurt adaptation with Schär Mix B Bread',
     },
+    {
+      id: 'banana-pancakes-author-photos',
+      file: 'media/recipes/banana-pancakes/originals',
+      locator:
+        'Steps from IMG_2453, IMG_2455 and IMG_2456, plus the earlier author close-up of bubbles. Hero composite uses the plate from IMG_2460_still and the setting from apple-pancakes/originals/IMG_2888.heic.',
+    },
   ],
   contentGaps: [],
   presentation: 'concise',
@@ -678,7 +731,7 @@ export const bananaFrittersRecipe = {
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-09-27',
+    dateModified: '2026-11-28',
     cookTimeMinutes: 12,
     recipeCuisine: {
       uk: null,
@@ -709,7 +762,7 @@ export const bananaFrittersRecipe = {
     },
     collectionIds: ['breakfast', 'everyday'],
     catalogue: true,
-    imageKind: 'generated-preview',
+    imageKind: 'edited-author-photo',
     sourceTitle: 'Бананові панкейки',
     launchPriority: 'Medium',
     heroCandidate: 'No',
@@ -719,26 +772,26 @@ export const bananaFrittersRecipe = {
     needsBeforePublishing: '',
   },
   translationReview: {
-    date: '2026-11-01',
+    date: '2026-11-28',
     reviewer: 'implementation',
     scope:
-      'ID-aligned transfer and semantic comparison of existing UK/EN/ES recipe text; not separate author approval',
+      'Editorial review of UK, EN and ES introductions, ingredients, method, photo cues and search copy against the tested banana and Greek yoghurt recipe.',
   },
   seo: {
     uk: {
-      title: 'Безглютенові бананові панкейки',
+      title: 'Бананові панкейки без глютену з грецьким йогуртом',
       description:
-        'Безглютенові бананові панкейки з грецьким йогуртом і Schär Mix B Bread. Пропорції, тісто та приготування на пательні крок за кроком.',
+        'З 500 г очищених бананів, грецького йогурту та суміші Schär Mix B Bread виходить 28 пухких панкейків. Фото підкажуть, яким має бути тісто й коли перевертати.',
     },
     en: {
-      title: 'Gluten-free banana pancakes',
+      title: 'Gluten-free banana pancakes with Greek yoghurt',
       description:
-        'Gluten-free banana pancakes with Greek yoghurt and Schär Mix B Bread. Ingredient quantities, batter preparation and step-by-step cooking instructions.',
+        'Make 28 fluffy pancakes with 500 g of peeled bananas, Greek yoghurt and Schär Mix B Bread. Step photos show how thick the batter should be and when to flip.',
     },
     es: {
-      title: 'Tortitas de plátano sin gluten',
+      title: 'Tortitas de plátano sin gluten con yogur griego',
       description:
-        'Tortitas de plátano sin gluten con yogur griego y Schär Mix B Bread. Cantidades, preparación de la masa y cocción en sartén paso a paso.',
+        'Con 500 g de plátano pelado, yogur griego y Schär Mix B Bread salen 28 tortitas esponjosas. Las fotos muestran cómo queda la masa y cuándo darles la vuelta.',
     },
   },
   routeSlug: 'banana-fritters',

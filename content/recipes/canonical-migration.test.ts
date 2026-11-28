@@ -148,6 +148,7 @@ void test('all canonical records preserve the independent pre-migration identiti
       assert.deepEqual(current.creamOptions, old.creamOptions, context);
       assert.equal(current.gapNote, old.gapNote, context);
       const isWaffleRecipe = recipe.id === 'cottage-cheese-waffles';
+      const isBananaPancakeRecipe = recipe.id === 'banana-fritters';
       const revisedWaffleNames = locale === 'en'
         ? ['cottage-cheese', 'yogurt', 'flour']
         : locale === 'es' ? ['cottage-cheese'] : [];
@@ -157,7 +158,9 @@ void test('all canonical records preserve the independent pre-migration identiti
           title: section.title,
           ingredients: section.ingredients.map((i) => ({
             id: i.id,
-            name: isWaffleRecipe && revisedWaffleNames.includes(i.id) ? undefined : i.name,
+            name: (isWaffleRecipe && revisedWaffleNames.includes(i.id)) ||
+              (isBananaPancakeRecipe && ['bananas', 'flour', 'butter'].includes(i.id))
+              ? undefined : i.name,
             quantity: i.quantity,
             optional: i.optional,
             note: isWaffleRecipe && i.id === 'cottage-cheese' ? undefined : i.note,
@@ -179,15 +182,16 @@ void test('all canonical records preserve the independent pre-migration identiti
         content.steps.map((s) => {
           const revisedIngredients =
             isWaffleRecipe && (s.id === 'blend-base' || s.id === 'add-wet');
-          const revisedTitle = isWaffleRecipe && (s.id === 'add-wet' ||
-            (locale !== 'uk' && ['blend-base', 'bake'].includes(s.id)));
+          const revisedTitle = isBananaPancakeRecipe || (isWaffleRecipe && (s.id === 'add-wet' ||
+            (locale !== 'uk' && ['blend-base', 'bake'].includes(s.id))));
           return {
             id: s.id,
             title: revisedTitle ? undefined : s.title,
-            body: isWaffleRecipe ? undefined : s.body,
+            body: isWaffleRecipe || isBananaPancakeRecipe ? undefined : s.body,
             meta: isWaffleRecipe && (s.id === 'rest' || s.id === 'bake') ? undefined : s.meta,
-            checkpoint: s.checkpoint,
-            tip: content === old && isWaffleRecipe && s.id === 'mix-dry' ? undefined : s.tip,
+            checkpoint: isBananaPancakeRecipe && s.id === 'mix-batter' ? undefined : s.checkpoint,
+            tip: (isBananaPancakeRecipe && s.id === 'cook') ||
+              (content === old && isWaffleRecipe && s.id === 'mix-dry') ? undefined : s.tip,
             cookGroup: s.cookGroup,
             requiresCream: s.requiresCream,
             cookTitle: s.cookTitle,
@@ -196,9 +200,9 @@ void test('all canonical records preserve the independent pre-migration identiti
               ? undefined
               : (s.cookIngredients ?? []),
             quantityMentions: s.quantityMentions,
-            // The roll shoot also replaced the reusable mascarpone step photos.
+            // New author shoots supersede the archived step images for these recipes.
             media:
-              recipe.id === 'mascarpone-whipped-cream'
+              recipe.id === 'mascarpone-whipped-cream' || isBananaPancakeRecipe
                 ? undefined
                 : s.media
                     ?.filter((m) => !isWaffleRecipe || !revisedWaffleMedia.has(m.id))

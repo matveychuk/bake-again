@@ -375,17 +375,16 @@ void test('keeps the tested Mix B banana-pancake adaptation and step photos toge
   assert.match(recipe?.steps[0]?.body ?? '', /за бажанням.*масло/i);
   assert.match(recipe?.steps[1]?.body ?? '', /ложкою або вінчиком/i);
   assert.match(recipe?.steps[1]?.checkpoint ?? '', /густе, легко набирається/i);
-  assert.match(recipe?.steps[2]?.body ?? '', /1 столовій ложці/i);
+  assert.match(recipe?.steps[2]?.body ?? '', /по столовій ложці тіста на кожен панкейк/i);
   assert.doesNotMatch(recipe?.steps[2]?.body ?? '', /175|чавун|антипригар/i);
   assert.match(recipe?.steps[3]?.body ?? '', /медом/i);
   assert.deepEqual(
-    recipe?.steps.flatMap((step) => step.media?.map((item) => item.id) ?? []),
+    recipe?.steps.map((step) => step.media?.map((item) => item.src.split('/').pop())),
     [
-      'banana-pancakes-mashed-bananas-v1',
-      'banana-pancakes-wet-mixture-v1',
-      'banana-pancakes-lumpy-batter-v1',
-      'banana-pancakes-flip-cue-author-v1',
-      'banana-pancakes-finished-pan-author-v1',
+      ['mashed-bananas-2453.webp', 'yogurt-on-banana-2453.webp'],
+      ['mixed-batter-2455.webp'],
+      ['portioned-batter-2456.webp'],
+      ['bubbles-before-flipping.webp', 'browned-pancakes-2456.webp'],
     ],
   );
 });
