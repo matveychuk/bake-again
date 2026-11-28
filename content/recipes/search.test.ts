@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cleanRecipeQuery, searchRecipes as search } from './search.ts';
 import { getRecipeCatalog } from './catalog.ts';
+import { getRecipeContent } from './registry.ts';
 
 const searchRecipes = (
   locale: 'en' | 'es' | 'uk',
@@ -118,4 +119,21 @@ void test('bounds URL input and rejects repeated query parameters', () => {
 void test('finds the lazy varenyky recipe by localized dish names and familiar spellings', () => {
   for (const [locale, query] of [['uk', 'леніві вареники'], ['uk', 'нудлс'], ['en', 'lazy varenyky'], ['en', 'cheese dumpling'], ['en', 'dry curd cheese noodles'], ['es', 'ñoquis de queso fresco']] as const)
     assert(searchRecipes(locale, query).some(recipe => recipe.id === 'lazy-dumplings'));
+});
+
+void test('finds waffles by local cheese names and explains the cheese beside the measured ingredient', () => {
+  for (const [locale, query, name] of [
+    ['uk', 'сирні вафлі без глютену', 'Кисломолочний сир'],
+    ['uk', 'вафлі з домашнього сиру', 'Кисломолочний сир'],
+    ['en', 'farmer’s cheese waffles', 'Dry curd cottage cheese'],
+    ['es', 'gofres de requesón', 'Queso fresco granulado (tvorog)'],
+  ] as const) {
+    const [waffles] = search(locale, query);
+    assert.equal(waffles?.id, 'cottage-cheese-waffles', query);
+    const cheese = getRecipeContent(waffles.id, locale)?.ingredientSections[0].ingredients
+      .find((ingredient) => ingredient.id === 'cottage-cheese');
+    assert.equal(cheese?.name, name);
+    assert.match(cheese?.note ?? '', /tvorog/);
+    assert.deepEqual(cheese?.quantity.base, { kind: 'exact', value: 200, unit: 'g' });
+  }
 });

@@ -187,6 +187,17 @@ function scaledYield(
           min: sourceYield.count.min * factor,
           max: sourceYield.count.max * factor,
         };
+  if (sourceYield.id === 'four-waffles' && count.kind === 'exact') {
+    const value = Math.round(count.value * 100) / 100;
+    const form = new Intl.PluralRules(locale).select(value);
+    const nouns = {
+      uk: { one: 'вафля', many: 'вафель', other: 'вафлі' },
+      en: { one: 'waffle', many: 'waffles', other: 'waffles' },
+      es: { one: 'gofre', many: 'gofres', other: 'gofres' },
+    };
+    const noun = nouns[locale][form === 'one' || form === 'many' ? form : 'other'];
+    return { ...sourceYield, count, label: `${formatNumber(locale, value)} ${noun}` };
+  }
   const values =
     count.kind === 'exact' ? [count.value] : [count.min, count.max];
   let valueIndex = 0;

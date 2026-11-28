@@ -41,8 +41,9 @@
   },
   "cottage-cheese-waffles": {
     "file": "content/recipes/cottage-cheese-waffles.recipe.ts",
-    "date": "2026-09-27",
-    "commit": "3d13169"
+    "date": "2026-11-28",
+    "versionId": "cottage-cheese-waffles-source-v1",
+    "evidence": "Updated four-waffle recipe copy, cheese terminology and photo descriptions in Ukrainian, English and Spanish."
   },
   "carrot-cake": {
     "file": "content/recipes/carrot-cake.recipe.ts",

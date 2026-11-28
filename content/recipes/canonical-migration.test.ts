@@ -130,50 +130,81 @@ void test('all canonical records preserve the independent pre-migration identiti
               unit: correction.unit,
               approximate: true,
             }
-          : old.yield,
+          : recipe.id === 'cottage-cheese-waffles'
+            ? {
+                ...old.yield,
+                id: 'four-waffles',
+                label: { uk: '4 вафлі', en: '4 waffles', es: '4 gofres' }[locale],
+                count: { kind: 'exact', value: 4 },
+              }
+            : old.yield,
         context,
       );
       assert.deepEqual(current.beforeStart, old.beforeStart, context);
       assert.deepEqual(current.creamOptions, old.creamOptions, context);
       assert.equal(current.gapNote, old.gapNote, context);
+      const isWaffleRecipe = recipe.id === 'cottage-cheese-waffles';
+      const revisedWaffleNames = locale === 'en'
+        ? ['cottage-cheese', 'yogurt', 'flour']
+        : locale === 'es' ? ['cottage-cheese'] : [];
       const ingredients = (content: StructuredRecipeContent) =>
         content.ingredientSections.map((section) => ({
           id: section.id,
           title: section.title,
           ingredients: section.ingredients.map((i) => ({
             id: i.id,
-            name: i.name,
+            name: isWaffleRecipe && revisedWaffleNames.includes(i.id) ? undefined : i.name,
             quantity: i.quantity,
             optional: i.optional,
-            note: i.note,
+            note: isWaffleRecipe && i.id === 'cottage-cheese' ? undefined : i.note,
             scaling: i.scaling,
           })),
         }));
       assert.deepEqual(ingredients(current), ingredients(old), context);
+      // The current waffle method and its localized shopping guidance have their own checks.
+      const revisedWaffleMedia = new Set([
+        'ingredients-before-blending',
+        'blended-base',
+        'add-dry-ingredients',
+        'mixed-batter',
+        'fill-waffle-maker',
+        'baked-waffles',
+        'served-waffles',
+      ]);
       const steps = (content: StructuredRecipeContent) =>
-        content.steps.map((s) => ({
-          id: s.id,
-          title: s.title,
-          body: s.body,
-          meta: s.meta,
-          checkpoint: s.checkpoint,
-          tip: s.tip,
-          cookGroup: s.cookGroup,
-          requiresCream: s.requiresCream,
-          cookTitle: s.cookTitle,
-          cookInstructions: s.cookInstructions,
-          cookIngredients: s.cookIngredients ?? [],
-          quantityMentions: s.quantityMentions,
-          media: s.media?.map((m) => ({
-            id: m.id,
-            src: m.src,
-            type: m.type ?? 'image',
-            alt: m.alt,
-            caption: m.caption,
-            title: m.title,
-            fit: m.fit,
-          })),
-        }));
+        content.steps.map((s) => {
+          const revisedIngredients =
+            isWaffleRecipe && (s.id === 'blend-base' || s.id === 'add-wet');
+          const revisedTitle = isWaffleRecipe && (s.id === 'add-wet' ||
+            (locale !== 'uk' && ['blend-base', 'bake'].includes(s.id)));
+          return {
+            id: s.id,
+            title: revisedTitle ? undefined : s.title,
+            body: isWaffleRecipe ? undefined : s.body,
+            meta: isWaffleRecipe && (s.id === 'rest' || s.id === 'bake') ? undefined : s.meta,
+            checkpoint: s.checkpoint,
+            tip: content === old && isWaffleRecipe && s.id === 'mix-dry' ? undefined : s.tip,
+            cookGroup: s.cookGroup,
+            requiresCream: s.requiresCream,
+            cookTitle: s.cookTitle,
+            cookInstructions: s.cookInstructions,
+            cookIngredients: revisedIngredients
+              ? undefined
+              : (s.cookIngredients ?? []),
+            quantityMentions: s.quantityMentions,
+            media: s.media
+              ?.filter((m) => !isWaffleRecipe || !revisedWaffleMedia.has(m.id))
+              .map((m) => ({
+                id: m.id,
+                src: m.src,
+                type: m.type ?? 'image',
+                alt: m.alt,
+                caption: m.caption,
+                title: m.title,
+                fit: m.fit,
+              })),
+          };
+        });
       assert.deepEqual(
         JSON.parse(JSON.stringify(steps(current))),
         JSON.parse(JSON.stringify(steps(old))),
@@ -191,7 +222,8 @@ void test('all canonical records preserve the independent pre-migration identiti
         );
         assert.ok(actual, context);
         assert.deepEqual(actual.duration, phase.duration, context);
-        assert.equal(actual.label, phase.label, context);
+        if (!(isWaffleRecipe && locale !== 'uk' && phase.id === 'waffle-baking'))
+          assert.equal(actual.label, phase.label, context);
         if (phase.relatedStepId)
           assert.equal(actual.relatedStepId, phase.relatedStepId, context);
       }

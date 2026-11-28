@@ -157,13 +157,19 @@ void test('tested cottage-cheese waffles keep five concise steps, ingredients an
   assert.equal(steps.length, 5);
   assert.equal(content.evidence?.status, 'tested');
   assert.equal(steps[0].title, 'Збийте основу');
+  assert.match(content.steps[0].body, /йогурт, цукор, сіль і ваніль/);
   assert.deepEqual(
     steps[0].ingredients.map((ingredient) => ingredient.id),
-    ['cottage-cheese', 'eggs', 'yogurt'],
+    ['cottage-cheese', 'eggs', 'yogurt', 'sugar', 'salt', 'vanilla'],
+  );
+  assert.equal(steps[1].title, 'Додайте масло або олію');
+  assert.equal(
+    content.steps[1].body,
+    'Тонкою цівкою вливаю олію або розтоплене вершкове масло й обережно перемішую.',
   );
   assert.deepEqual(
     steps[1].ingredients.map((ingredient) => ingredient.id),
-    ['oil', 'sugar', 'salt', 'vanilla'],
+    ['oil'],
   );
   assert.deepEqual(steps[2].stepIds, ['mix-dry']);
   assert.deepEqual(
@@ -172,7 +178,7 @@ void test('tested cottage-cheese waffles keep five concise steps, ingredients an
   );
   assert.equal(steps[0].media?.length, 2);
   assert.equal(steps[2].media?.length, 2);
-  assert.equal(steps[4].media?.length, 3);
+  assert.equal(steps[4].media?.length, 1);
   assert.deepEqual(
     steps.flatMap((step) => step.media?.map((item) => item.id) ?? []),
     [
@@ -180,18 +186,27 @@ void test('tested cottage-cheese waffles keep five concise steps, ingredients an
       'blended-base',
       'add-dry-ingredients',
       'mixed-batter',
-      'fill-waffle-maker',
-      'baked-waffles',
       'served-waffles',
     ],
   );
-  assert(
-    steps
-      .flatMap((step) => step.media ?? [])
-      .every((item) => !item.src.endsWith('.png')),
+  assert.deepEqual(
+    steps.flatMap((step) => step.media?.map((item) => item.src.split('/').at(-1)) ?? []),
+    [
+      'step-01-ingredients-before-blending-2951.webp',
+      'step-01-blended-base-2954-still.webp',
+      'step-03-dry-ingredients-2952.webp',
+      'step-03-mixed-batter-2955-bright.webp',
+      'step-05-served-waffles-2965.webp',
+    ],
   );
   assert(steps.every((step) => !step.checkpoint));
+  assert.equal(content.steps[3].meta, '7–10 хв');
+  assert.equal(content.steps[3].timeBesideNumber, true);
   assert.deepEqual(steps[3].timerOptionsSeconds, [420, 600]);
+  assert.match(content.steps[2].body, /збиваю блендером.*густе й однорідне/);
+  assert.equal(steps[4].title, 'Спечіть вафлі');
+  assert.equal(content.steps[4].meta, '5–7 хв на вафлю');
+  assert.equal(content.steps[4].timeBesideNumber, true);
   assert.deepEqual(steps[4].timerOptionsSeconds, [300, 420]);
 });
 

@@ -28,11 +28,14 @@ const dishAliases: Record<string, string[]> = {
   ],
   'lazy-dumplings': ['tvorog', 'curd cheese', 'cottage cheese', 'requesón', 'vareniki', 'varenyky', 'vareniki perezosos', 'lazy pierogi', 'cheese dumpling', 'cheese noodles', 'dry curd cheese noodles', 'noodles', 'нудлс', 'ñoquis de queso', 'ñoquis de queso fresco', 'вареники', 'леніві вареники'],
   'cottage-cheese-waffles': [
-    'tvorog', 'curd cheese', 'cottage cheese', 'requesón',
+    'tvorog', 'curd cheese', 'cottage cheese', 'farmer’s cheese',
+    'requesón tipo tvorog', 'waffles de queso cottage',
     'гофре',
-    'сирні вафлі',
+    'сирні вафлі без глютену',
     'творожні вафлі',
     'вафлі з кисломолочного сиру',
+    'вафлі з домашнього сиру',
+    'вафлі у вафельниці',
   ],
   crepes: [
     'млинці',

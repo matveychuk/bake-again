@@ -96,18 +96,21 @@ void test('keeps the reviewed cottage-cheese and batter-on-hand collections prec
   ]);
 });
 
-void test('uses the edited real waffle photo across catalogue locales', () => {
+void test('uses the author’s waffle photo across catalogue locales', () => {
   for (const locale of ['en', 'es', 'uk'] as const) {
     const waffles = getRecipeCatalog(locale, 'all').find(
       (recipe) => recipe.id === 'cottage-cheese-waffles',
     );
 
-    assert.equal(waffles?.imageKind, 'edited-author-photo');
+    assert.equal(waffles?.imageKind, 'author-photo');
     assert.equal(
       waffles?.image,
-      '/images/recipes/cottage-cheese-waffles-linen-ivory-plate-v3.webp',
+      '/images/recipes/cottage-cheese-waffles-2957.webp',
     );
-    assert.match(waffles?.alt ?? '', /berries|frutos rojos|ягодами/);
+    assert.match(
+      waffles?.alt ?? '',
+      /cherry jam|mermelada de cereza|вишневого варення/,
+    );
   }
 });
 

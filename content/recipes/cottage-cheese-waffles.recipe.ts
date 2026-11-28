@@ -16,14 +16,14 @@ export const cottageCheeseWafflesRecipe = {
     uk: 'cottage-cheese-waffles',
   },
   title: {
-    en: 'Gluten-free curd cheese waffles',
-    es: 'Gofres de tvorog sin gluten',
+    en: 'Gluten-free cottage cheese waffles',
+    es: 'Gofres de queso fresco sin gluten',
     uk: 'Безглютенові сирні вафлі',
   },
   summary: {
-    en: 'Tender waffles with natural yoghurt.',
-    es: 'Gofres tiernos con yogur natural.',
-    uk: 'Ніжні вафлі з натуральним йогуртом.',
+    en: 'For these breakfast waffles, I blend dry curd cottage cheese with eggs and plain yoghurt. They come out so tender they melt in your mouth. Any jam goes well with them, but cherry is my favourite.',
+    es: 'Para estos gofres de desayuno, trituro el queso fresco con los huevos y el yogur natural. Quedan tan tiernos que se deshacen en la boca. Les va bien cualquier mermelada, aunque mi favorita es la de cereza.',
+    uk: 'Для цих вафель я збиваю кисломолочний сир з яйцями та натуральним йогуртом. Вафлі виходять такі ніжні, що тануть у роті. На сніданок люблю їх із варенням, особливо з вишневим.',
   },
   categoryIds: [],
   situationIds: [],
@@ -55,8 +55,8 @@ export const cottageCheeseWafflesRecipe = {
       {
         id: 'waffle-baking',
         label: {
-          en: 'Bake each waffle',
-          es: 'Hornear cada gofre',
+          en: 'Cooking time per waffle',
+          es: 'Cocción de cada gofre',
           uk: 'Випікання однієї вафлі',
         },
         duration: {
@@ -71,15 +71,15 @@ export const cottageCheeseWafflesRecipe = {
   },
   yield: {
     default: {
-      id: 'eight-waffles',
+      id: 'four-waffles',
       label: {
-        en: '8 waffles',
-        es: '8 gofres',
-        uk: '8 вафель',
+        en: '4 waffles',
+        es: '4 gofres',
+        uk: '4 вафлі',
       },
       count: {
         kind: 'exact',
-        value: 8,
+        value: 4,
       },
       unit: 'serving',
       provenance: {
@@ -98,7 +98,7 @@ export const cottageCheeseWafflesRecipe = {
   configuration: {
     base: {
       geometryId: 'cottage-cheese-waffles-base',
-      yieldId: 'eight-waffles',
+      yieldId: 'four-waffles',
       batchScale: 1,
     },
     geometryAdjustment: null,
@@ -128,6 +128,14 @@ export const cottageCheeseWafflesRecipe = {
         en: 'bowl',
         es: 'bol',
         uk: 'миска',
+      },
+    },
+    {
+      id: 'blender',
+      name: {
+        en: 'blender',
+        es: 'batidora',
+        uk: 'блендер',
       },
     },
     {
@@ -162,12 +170,17 @@ export const cottageCheeseWafflesRecipe = {
       lines: [
         {
           id: 'cottage-cheese',
+          qualifier: {
+            en: 'I use the firm, crumbly kind sold in blocks. Look for tvorog or farmer’s cheese on the label.',
+            es: 'En tiendas de Europa del Este se vende como «tvorog» o «requesón tipo tvorog». Se reconoce por su textura firme y granulosa.',
+            uk: 'Я беру сир у брикеті. За кордоном такий сир можна знайти під назвою «tvorog».',
+          },
           options: [
             {
               ingredientId: 'cottage-cheese',
               name: {
-                en: 'Tvorog (curd cheese)',
-                es: 'Tvorog (queso fresco de leche fermentada)',
+                en: 'Dry curd cottage cheese',
+                es: 'Queso fresco granulado (tvorog)',
                 uk: 'Кисломолочний сир',
               },
             },
@@ -214,7 +227,7 @@ export const cottageCheeseWafflesRecipe = {
             {
               ingredientId: 'yogurt',
               name: {
-                en: 'Natural yoghurt',
+                en: 'Plain yoghurt',
                 es: 'Yogur natural',
                 uk: 'Натуральний йогурт',
               },
@@ -260,7 +273,7 @@ export const cottageCheeseWafflesRecipe = {
             {
               ingredientId: 'flour',
               name: {
-                en: 'Schär Mix B Bread flour',
+                en: 'Schär Mix B Bread flour mix',
                 es: 'Mezcla de harina Schär Mix B Bread',
                 uk: 'Борошняна суміш Schär Mix B Bread',
               },
@@ -419,62 +432,41 @@ export const cottageCheeseWafflesRecipe = {
     {
       id: 'blend-base',
       title: {
-        en: 'Blend the base',
-        es: 'Tritura la base',
+        en: 'Blend the cheese mixture',
+        es: 'Tritura el queso con los huevos',
         uk: 'Збийте основу',
       },
       instruction: {
-        en: 'Blend the tvorog, eggs and yoghurt until smooth, with no noticeable lumps.',
-        es: 'Tritura el tvorog, los huevos y el yogur hasta obtener una mezcla lisa, sin grumos perceptibles.',
-        uk: 'Збийте блендером кисломолочний сир, яйця та йогурт до гладкої маси без помітних грудочок.',
+        en: 'I put the cheese, eggs, yoghurt, sugar, salt and vanilla in a bowl and blend until smooth, with no visible lumps of cheese.',
+        es: 'Pongo el queso, los huevos, el yogur, el azúcar, la sal y la vainilla en un bol y trituro todo con la batidora hasta que no se vean grumos de queso.',
+        uk: 'Кладу в миску сир, яйця, йогурт, цукор, сіль і ваніль. Збиваю блендером, доки маса не стане гладенькою, без помітних грудочок сиру.',
       },
-      ingredientLineIds: ['cottage-cheese', 'eggs', 'yogurt'],
+      ingredientLineIds: [
+        'cottage-cheese',
+        'eggs',
+        'yogurt',
+        'sugar',
+        'salt',
+        'vanilla',
+      ],
       guidance: [],
-      cook: {
-        ingredients: [
-          {
-            ingredientId: 'cottage-cheese',
-          },
-          {
-            ingredientId: 'eggs',
-          },
-          {
-            ingredientId: 'yogurt',
-          },
-        ],
-      },
       mediaIds: ['ingredients-before-blending', 'blended-base'],
+      equipmentIds: ['blender'],
     },
     {
       id: 'add-wet',
       title: {
-        en: 'Add the remaining wet ingredients',
-        es: 'Añade los demás ingredientes húmedos',
-        uk: 'Додайте решту вологих інгредієнтів',
+        en: 'Add the butter or oil',
+        es: 'Añade la mantequilla o el aceite',
+        uk: 'Додайте масло або олію',
       },
       instruction: {
-        en: 'Mix in the neutral oil or melted butter, sugar, salt and vanilla.',
-        es: 'Incorpora el aceite neutro o la mantequilla derretida, el azúcar, la sal y la vainilla.',
-        uk: 'Вмішайте олію без запаху або розтоплене вершкове масло, цукор, сіль і ваніль.',
+        en: 'I pour in the oil or melted butter in a thin stream, stirring gently.',
+        es: 'Incorporo el aceite o la mantequilla derretida en un hilo fino, removiendo con suavidad.',
+        uk: 'Тонкою цівкою вливаю олію або розтоплене вершкове масло й обережно перемішую.',
       },
-      ingredientLineIds: ['oil', 'sugar', 'salt', 'vanilla'],
+      ingredientLineIds: ['oil'],
       guidance: [],
-      cook: {
-        ingredients: [
-          {
-            ingredientId: 'oil',
-          },
-          {
-            ingredientId: 'sugar',
-          },
-          {
-            ingredientId: 'salt',
-          },
-          {
-            ingredientId: 'vanilla',
-          },
-        ],
-      },
     },
     {
       id: 'mix-dry',
@@ -484,22 +476,12 @@ export const cottageCheeseWafflesRecipe = {
         uk: 'Приготуйте тісто',
       },
       instruction: {
-        en: 'In a separate bowl, mix the flour, corn starch and baking powder. Add to the base and stir until no dry flour remains.',
-        es: 'En otro bol, mezcla la harina, el almidón de maíz y la levadura química. Incorpóralos a la base y remueve hasta que no quede harina seca.',
-        uk: 'В окремій мисці змішайте борошно, крохмаль і розпушувач. Додайте до основи й перемішайте, щоб не залишилося сухого борошна.',
+        en: 'In a separate bowl, I stir together the gluten-free flour mix, corn starch and baking powder. I add the dry ingredients to the cheese mixture and blend until the batter is thick and smooth, with no pockets of flour.',
+        es: 'En otro bol mezclo la harina sin gluten con el almidón de maíz y la levadura química. Lo añado todo a la mezcla de queso y bato hasta que la masa quede espesa y homogénea, sin restos de harina seca.',
+        uk: 'В окремій мисці змішую борошняну суміш із крохмалем і розпушувачем. Всипаю до сирної основи й збиваю блендером. Тісто виходить густе й однорідне, без слідів сухого борошна.',
       },
       ingredientLineIds: ['flour', 'corn-starch', 'baking-powder'],
-      guidance: [
-        {
-          id: 'mix-dry-tip',
-          kind: 'practicalTip',
-          text: {
-            en: 'Suggested, not bake-tested: if you like, fold in a few small pieces of cherries or other chopped fruit. Keep the amount modest so the batter does not become too wet.',
-            es: 'Cambio sugerido, aún sin probar: si quieres, añade unos pocos trocitos de cerezas u otra fruta picada. Usa poca cantidad para no aportar demasiada humedad a la masa.',
-            uk: 'Запропонована, ще не перевірена зміна: за бажанням додайте трохи вишень або дрібно нарізаних інших фруктів. Не кладіть багато, щоб тісто не стало надто вологим.',
-          },
-        },
-      ],
+      guidance: [],
       cook: {
         ingredients: [
           {
@@ -514,7 +496,7 @@ export const cottageCheeseWafflesRecipe = {
         ],
       },
       mediaIds: ['add-dry-ingredients', 'mixed-batter'],
-      equipmentIds: ['bowl'],
+      equipmentIds: ['bowl', 'blender'],
     },
     {
       id: 'rest',
@@ -524,118 +506,119 @@ export const cottageCheeseWafflesRecipe = {
         uk: 'Дайте тісту відпочити',
       },
       instruction: {
-        en: 'Leave to rest for 7–10 minutes.',
-        es: 'Deja reposar durante 7–10 minutos.',
-        uk: 'Залиште на 7–10 хвилин.',
+        en: 'I let the batter rest for 7–10 minutes.',
+        es: 'Dejo reposar la masa entre 7 y 10 minutos.',
+        uk: 'Залишаю тісто на 7–10 хвилин.',
       },
       ingredientLineIds: [],
       guidance: [],
       durationPhaseId: 'batter-rest',
+      displayMeta: {
+        en: '7–10 min',
+        es: '7–10 min',
+        uk: '7–10 хв',
+      },
+      timeBesideNumber: true,
     },
     {
       id: 'bake',
       title: {
-        en: 'Bake the waffles',
-        es: 'Hornea los gofres',
+        en: 'Cook the waffles',
+        es: 'Cocina los gofres',
         uk: 'Спечіть вафлі',
       },
       instruction: {
-        en: 'Heat the waffle maker well. Bake each waffle for 5–7 minutes until golden.',
-        es: 'Calienta bien la gofrera. Hornea cada gofre durante 5–7 minutos, hasta que esté dorado.',
-        uk: 'Добре розігрійте вафельницю. Випікайте кожну вафлю 5–7 хвилин до золотистого кольору.',
+        en: 'I preheat the waffle maker, then cook each waffle for 5–7 minutes, until the ridges turn golden.',
+        es: 'Caliento bien la gofrera y cocino cada gofre entre 5 y 7 minutos, hasta que se dore la cuadrícula.',
+        uk: 'Добре розігріваю вафельницю. Випікаю кожну вафлю 5–7 хвилин, доки реберця не стануть золотистими.',
       },
       ingredientLineIds: [],
       guidance: [],
-      mediaIds: ['fill-waffle-maker', 'baked-waffles', 'served-waffles'],
+      mediaIds: ['served-waffles'],
       equipmentIds: ['waffle-maker'],
       durationPhaseId: 'waffle-baking',
+      displayMeta: {
+        en: '5–7 min per waffle',
+        es: '5–7 min por gofre',
+        uk: '5–7 хв на вафлю',
+      },
+      timeBesideNumber: true,
     },
   ],
   storage: null,
   makeAhead: null,
   variations: [],
-  heroMediaId: 'served-waffles',
+  heroMediaId: 'golden-waffles',
   media: [
     {
       id: 'ingredients-before-blending',
       type: 'image',
-      path: '/media/recipes/cottage-cheese-waffles/selected/step-01-ingredients-before-blending-kitchen-v2.webp',
+      path: '/media/recipes/cottage-cheese-waffles/selected/step-01-ingredients-before-blending-2951.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Tvorog curd cheese, eggs and natural yoghurt together in a white bowl before blending',
-        es: 'Tvorog, huevos y yogur natural juntos en un bol blanco antes de triturarlos',
-        uk: 'Кисломолочний сир, яйця та натуральний йогурт у білій мисці перед збиванням',
+        en: 'A block of curd cheese, eggs and plain yoghurt in a bowl before blending',
+        es: 'Un bloque de queso fresco, huevos y yogur natural en un bol antes de triturar la mezcla',
+        uk: 'Брикет кисломолочного сиру, яйця та йогурт у мисці перед збиванням',
       },
     },
     {
       id: 'blended-base',
       type: 'image',
-      path: '/media/recipes/cottage-cheese-waffles/selected/step-01-blended-base-kitchen-v2.webp',
+      path: '/media/recipes/cottage-cheese-waffles/selected/step-01-blended-base-2954-still.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Smooth cottage-cheese, egg and yoghurt base with an immersion blender in the bowl',
-        es: 'Base lisa de tvorog, huevos y yogur con una batidora de mano dentro del bol',
-        uk: 'Гладка основа з кисломолочного сиру, яєць і йогурту із занурювальним блендером у мисці',
+        en: 'Hand blender in the smooth cheese mixture, with no visible curds',
+        es: 'Batidora de mano en la mezcla de queso ya triturada, sin grumos visibles',
+        uk: 'Занурювальний блендер у гладенькій сирній масі без видимих крупинок',
       },
     },
     {
       id: 'add-dry-ingredients',
       type: 'image',
-      path: '/media/recipes/cottage-cheese-waffles/selected/step-03-add-dry-kitchen-v2.webp',
+      path: '/media/recipes/cottage-cheese-waffles/selected/step-03-dry-ingredients-2952.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Gluten-free flour added to the wet waffle base before mixing',
-        es: 'Harina sin gluten añadida a la base húmeda de los gofres antes de mezclar',
-        uk: 'Безглютенове борошно, додане до вологої основи для вафель перед перемішуванням',
+        en: 'Gluten-free flour, corn starch and baking powder in three separate bowls',
+        es: 'Harina sin gluten, almidón de maíz y levadura química en tres cuencos separados',
+        uk: 'Безглютенове борошно, кукурудзяний крохмаль і розпушувач у трьох окремих мисках',
       },
     },
     {
       id: 'mixed-batter',
       type: 'image',
-      path: '/media/recipes/cottage-cheese-waffles/selected/step-03-mixed-batter-kitchen-v2.webp',
+      path: '/media/recipes/cottage-cheese-waffles/selected/step-03-mixed-batter-2955-bright.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Thick, smooth waffle batter lifted on a spoon above the bowl',
-        es: 'Masa espesa y lisa para gofres levantada con una cuchara sobre el bol',
-        uk: 'Густе гладке тісто для вафель на ложці над мискою',
-      },
-    },
-    {
-      id: 'fill-waffle-maker',
-      type: 'image',
-      path: '/media/recipes/cottage-cheese-waffles/selected/step-05-fill-waffle-maker-kitchen-v2.webp',
-      usage: ['step'],
-      alt: {
-        en: 'Berry-speckled waffle batter being spooned into a heated waffle maker',
-        es: 'Masa para gofres con frutos rojos colocada con una cuchara en la gofrera caliente',
-        uk: 'Тісто для вафель з ягодами викладають ложкою в розігріту вафельницю',
-      },
-    },
-    {
-      id: 'baked-waffles',
-      type: 'image',
-      path: '/media/recipes/cottage-cheese-waffles/selected/step-05-baked-waffles-kitchen-v2.webp',
-      usage: ['step'],
-      alt: {
-        en: 'Two golden berry cottage-cheese waffles in an open waffle maker',
-        es: 'Dos gofres dorados de tvorog con frutos rojos en una gofrera abierta',
-        uk: 'Дві золотисті сирні вафлі з ягодами у відкритій вафельниці',
+        en: 'Thick waffle batter in a white bowl with a spoon',
+        es: 'Masa espesa para gofres en un bol blanco con una cuchara',
+        uk: 'Густе тісто для вафель у білій мисці з ложкою',
       },
     },
     {
       id: 'served-waffles',
       type: 'image',
-      path: '/images/recipes/cottage-cheese-waffles-linen-ivory-plate-v3.webp',
-      usage: ['step', 'hero'],
+      path: '/media/recipes/cottage-cheese-waffles/selected/step-05-served-waffles-2965.webp',
+      fit: 'cover',
+      usage: ['step'],
       alt: {
-        en: 'Golden berry cottage-cheese waffles on an ivory ceramic plate',
-        es: 'Gofres dorados de tvorog con frutos rojos en un plato de cerámica marfil',
-        uk: 'Золотисті сирні вафлі з ягодами на світлій керамічній тарілці',
+        en: 'Two golden waffles on a ceramic plate, with cherry jam on top',
+        es: 'Dos gofres dorados con mermelada de cereza en un plato de cerámica',
+        uk: 'Дві золотисті вафлі на керамічній тарілці, верхня з вишневим варенням',
       },
-      heroAlt: {
-        en: 'Golden gluten-free curd cheese waffles with berries on an ivory ceramic plate',
-        es: 'Gofres dorados sin gluten de tvorog con frutos rojos en un plato de cerámica marfil',
-        uk: 'Золотисті безглютенові сирні вафлі з ягодами на світлій керамічній тарілці',
+    },
+    {
+      id: 'golden-waffles',
+      type: 'image',
+      path: '/images/recipes/cottage-cheese-waffles-2957.webp',
+      usage: ['hero'],
+      alt: {
+        en: 'Square cottage cheese waffles with golden ridges on a plate beside a bowl of cherry jam',
+        es: 'Gofres cuadrados de queso fresco con la cuadrícula dorada, junto a un cuenco de mermelada de cereza',
+        uk: 'Квадратні сирні вафлі із золотистою решіткою на тарілці біля мисочки вишневого варення',
       },
     },
   ],
@@ -656,7 +639,8 @@ export const cottageCheeseWafflesRecipe = {
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-09-27',
+    dateModified: '2026-11-28',
+    dateModifiedVersionId: 'cottage-cheese-waffles-source-v1',
     cookTimeMinutes: null,
     recipeCuisine: {
       uk: 'Українська кухня',
@@ -664,15 +648,15 @@ export const cottageCheeseWafflesRecipe = {
       es: 'Ucraniana',
     },
     keywords: {
-      uk: ['Безглютенові сирні вафлі'],
-      en: ['Gluten-free curd cheese waffles'],
-      es: ['Gofres de tvorog sin gluten'],
+      uk: ['вафлі з кисломолочного сиру', 'вафлі у вафельниці'],
+      en: ['dry curd cottage cheese waffles', 'tvorog waffles'],
+      es: ['gofres de queso fresco', 'gofres de tvorog'],
     },
   },
   discovery: {
     cardTitle: {
-      en: 'Curd cheese waffles',
-      es: 'Gofres de tvorog',
+      en: 'Cottage cheese waffles',
+      es: 'Gofres de queso fresco',
       uk: 'Сирні вафлі',
     },
     category: {
@@ -692,7 +676,7 @@ export const cottageCheeseWafflesRecipe = {
       'batter-on-hand',
     ],
     catalogue: true,
-    imageKind: 'edited-author-photo',
+    imageKind: 'author-photo',
     sourceTitle: 'Творожні вафлі',
     launchPriority: 'Medium',
     heroCandidate: 'No',
@@ -712,26 +696,26 @@ export const cottageCheeseWafflesRecipe = {
     needsBeforePublishing: '',
   },
   translationReview: {
-    date: '2026-11-01',
+    date: '2026-11-28',
     reviewer: 'implementation',
     scope:
-      'ID-aligned transfer and semantic comparison of existing UK/EN/ES recipe text; not separate author approval',
+      'First-person Ukrainian copy and culinary localization in English and Spanish. Cheese labels cross-checked against lazy dumplings, and photo descriptions against the waffle images.',
   },
   seo: {
     uk: {
-      title: 'Безглютенові сирні вафлі',
+      title: 'Сирні вафлі без глютену у вафельниці',
       description:
-        'Безглютенові сирні вафлі з кисломолочним сиром і натуральним йогуртом. Склад, пропорції та покрокове приготування у вафельниці.',
+        'З 200 г кисломолочного сиру виходять 4 ніжні вафлі без глютену. Показую на фото, яким має бути тісто з йогуртом. У вафельниці кожна вафля печеться 5–7 хвилин.',
     },
     en: {
-      title: 'Gluten-free curd cheese waffles',
+      title: 'Gluten-free cottage cheese waffles with yoghurt',
       description:
-        'Gluten-free curd cheese waffles made with tvorog and natural yoghurt. Ingredient quantities and step-by-step instructions for the waffle maker.',
+        'Make 4 tender gluten-free waffles with 200 g of dry curd cottage cheese and plain yoghurt. Follow the step photos and cook each waffle for 5–7 minutes.',
     },
     es: {
-      title: 'Gofres de tvorog sin gluten',
+      title: 'Gofres de queso fresco y yogur sin gluten',
       description:
-        'Gofres sin gluten con tvorog, un queso fresco de leche fermentada, y yogur natural. Ingredientes y preparación en gofrera paso a paso.',
+        'Con 200 g de queso fresco tipo tvorog y yogur natural salen 4 gofres tiernos sin gluten. Las fotos muestran la textura de la masa. Cada gofre tarda de 5 a 7 minutos.',
     },
   },
   routeSlug: 'cottage-cheese-waffles',

@@ -354,21 +354,19 @@ export const stepHelpCatalog: Record<
     'blend-base': help(
       q(
         'body',
-        'Чи мають залишатися грудочки сиру у вафельній основі?',
-        'Should curd lumps remain in the waffle base?',
-        '¿Deben quedar grumos de queso fresco en la base de los gofres?',
+        'Чи мають залишитися крупинки сиру після збивання?',
+        'Should I still see curds after blending the cheese?',
+        '¿Deben quedar grumos al triturar el queso?',
       ),
     ),
     'add-wet': skip('Просте додавання інгредієнтів.'),
-    'mix-dry': skip(
-      'Перемішування до зникнення сухого борошна однозначне; необов’язкова неперевірена фруктова зміна не потребує окремого FAQ.',
-    ),
+    'mix-dry': skip('У кроці описано, як збити тісто до однорідності.'),
     rest: skip('Чітко зазначений короткий відпочинок без додаткової дії.'),
     bake: help(
       q(
         'body',
         'Як визначити, що сирна вафля вже готова?',
-        'How do I know the cottage cheese waffle is ready?',
+        'How can I tell when the waffle is ready?',
         '¿Cómo sé si el gofre de queso fresco está listo?',
       ),
     ),

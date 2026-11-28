@@ -110,8 +110,13 @@
     ]
   },
   "cottage-cheese-waffles": {
-    "source": "/images/recipes/cottage-cheese-waffles-linen-ivory-plate-v3.webp",
+    "source": "/images/recipes/cottage-cheese-waffles-2957.webp",
     "images": [
+      {
+        "url": "/images/seo/cottage-cheese-waffles-1x1.webp",
+        "width": 1200,
+        "height": 1200
+      },
       {
         "url": "/images/seo/cottage-cheese-waffles-4x3.webp",
         "width": 1200,
