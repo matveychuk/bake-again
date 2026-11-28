@@ -1,5 +1,11 @@
 # Design system changelog
 
+## 2026-11-28 · Step photos on phones
+
+Recipe detail and Cook Mode stack step photos vertically at widths up to 560px.
+Each photo fills the screen width, with captions aligned to the step text.
+Design Lab shows a single photo and an ordered sequence in both views.
+
 ## 2026-11-25 · Timed recipe steps
 
 The Ukrainian carrot cake shows proofing and baking durations beside their step numbers at every width. The step questions example in Design Lab includes this layout.

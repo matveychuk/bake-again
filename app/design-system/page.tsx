@@ -1336,8 +1336,7 @@ export default function DesignSystemPage() {
               <div className={styles.componentLabel}>
                 <strong>Step photography</strong>
                 <span>
-                  Equal frame sizes · simple photo numbers · next-photo peek on
-                  mobile
+                  Full-width photos stacked on phones
                 </span>
               </div>
               <div className={styles.stepPhotographyExamples}>
@@ -1354,9 +1353,8 @@ export default function DesignSystemPage() {
                       the food and preparation details visible.
                     </p>
                     <p>
-                      In numbered recipe steps, photos align with the
-                      instruction text at desktop, tablet and mobile widths. See
-                      the live Napoleon recipe reference below.
+                      On phones, scroll down to see each photo in order.
+                      On tablets, swipe across the sequence.
                     </p>
                     <StepMediaSequence
                       items={

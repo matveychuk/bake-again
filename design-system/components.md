@@ -491,23 +491,19 @@ variation.
 - Keep the step number on the same baseline as the step title. Optional timing or other
   compact metadata sits in its own row above both; explanatory copy and callouts remain
   below the title. With `timeBesideNumber`, the number shares the timing row above the title at every width.
-- Recipe photos align with the instruction text: use the step-number gutter of
-  `space-16` above 900px and `space-12` at 561–900px. At 560px and below, both text
-  and photos start at the step's left edge. The live Napoleon Design Lab reference
-  uses these production breakpoints.
+- Above 560px, recipe photos align with the instruction text. Use the step-number
+  gutter of `space-16` above 900px and `space-12` on tablets.
 - Use one ordered sequence when several images explain distinct states within a single
   recipe step. Keep each image, title, caption and descriptive alternative text together.
 - Show three images in a row on wide screens. From 561–900px, use a compact horizontal
   sequence with each frame near half the available width, so almost two states remain
-  visible together. At 560px and below, enlarge each frame to roughly four-fifths of the
-  viewport and leave part of the next frame visible as a scrolling cue.
-- A single photo uses the same frame width and 4:3 aspect ratio as a photo in a sequence
-  at every breakpoint; never expand it to fill the whole step. This applies to both
-  recipe detail and Cook Mode.
+  visible together. At 560px and below, stack the frames in recipe order. Each frame
+  reaches both edges of the screen. Captions and instructions retain the mobile gutter.
+- A single photo uses the same frame width as each photo in a sequence at every
+  breakpoint in recipe detail and Cook Mode.
 - Multiple photos carry simple ordinal labels (`1`, `2`, `3`) rather than repeated
-  fractions (`1 / 3`). A single photo has no number. On small screens the next-photo peek
-  and horizontal scrolling communicate additional photos; the accessible region label
-  retains the total count. See `/design-system#step-photography` for single and multiple
+  fractions (`1 / 3`). A single photo has no number. The accessible region label
+  includes the total count. See `/design-system#step-photography` for single and multiple
   photos in both variants.
 - Localize captions, alternative text and the sequence label; image files remain shared
   across locales.
@@ -532,8 +528,8 @@ variation.
   uses a separate linen photo through `cardImage` and retains its own recipe hero.
 - `components/recipe/step-media-sequence.tsx` is the only product renderer for ordered
   step photography. Recipe detail uses the `recipe` variant and Cook Mode uses the `cook`
-  variant; route-specific copies are not allowed. Multi-image sequences expose a labelled,
-  keyboard-focusable scroll region.
+  variant. Multi-image sequences have a labelled, focusable region so tablet users
+  can scroll horizontally with a keyboard.
 
 ## Recipe ingredient rows
 

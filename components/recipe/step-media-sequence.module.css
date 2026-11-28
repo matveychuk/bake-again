@@ -69,7 +69,7 @@
   color: var(--color-text-primary);
 }
 
-@media (max-width: 900px) {
+@media (560px < width <= 900px) {
   .viewport {
     display: flex;
     gap: var(--space-3);
@@ -86,8 +86,17 @@
 }
 
 @media (max-width: 560px) {
-  .viewport figure {
-    flex-basis: 82%;
+  .viewport {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: calc(-1 * var(--layout-gutter-mobile));
+  }
+
+  .viewport:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .viewport figcaption {
+    padding-inline: var(--layout-gutter-mobile);
   }
 }
 
