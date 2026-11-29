@@ -5,13 +5,14 @@ import styles from './editorial-invitation.module.css';
 type Props = Omit<ComponentPropsWithRef<'section'>, 'title' | 'children'> & {
   titleId: string;
   title: ReactNode;
-  description: string;
+  description?: string;
   note?: ReactNode;
   action: ReactNode;
   variant?:
     | 'default'
     | 'lead-magnet'
     | 'recipe-step'
+    | 'collection'
     | 'product-banner'
     | 'product-banner-compact'
     | 'campaign'
@@ -45,6 +46,7 @@ export function EditorialInvitation({
         styles.section,
         variant === 'lead-magnet' && styles.leadMagnet,
         variant === 'recipe-step' && styles.recipeStep,
+        variant === 'collection' && styles.collection,
         (variant === 'product-banner' || variant === 'product-banner-compact') &&
           styles.productBanner,
         variant === 'product-banner-compact' && styles.productBannerCompact,
@@ -68,7 +70,7 @@ export function EditorialInvitation({
             {title}
           </SectionTitle>
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-          <p>{description}</p>
+          {description && <p>{description}</p>}
           {note && variant !== 'lead-magnet' && (
             <div className={styles.note}>{note}</div>
           )}

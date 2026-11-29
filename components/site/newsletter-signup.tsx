@@ -1,6 +1,6 @@
 import { newsletterSignupConfig } from '@/lib/newsletter/config';
 import type { AppLocale } from '@/lib/i18n/config';
-import { NewsletterInvitation, type NewsletterInvitationCopy } from './newsletter-invitation';
+import { CollectionNewsletterInvitation, NewsletterInvitation, type NewsletterInvitationCopy } from './newsletter-invitation';
 import { NewsletterForm } from './newsletter-form';
 import type { MagnetId } from '@/lib/newsletter/magnets';
 import { deliveryConfigured } from '@/lib/newsletter/delivery-runtime';
@@ -16,7 +16,7 @@ export async function NewsletterSignup({
   autoPrompt?: boolean;
   invitationCopy?: NewsletterInvitationCopy;
   magnetId?: MagnetId;
-  placement?: import('@/lib/newsletter/single-opt-in').SubscriptionPlacement;
+  placement?: import('@/lib/newsletter/single-opt-in').SubscriptionPlacement | 'collection';
 }) {
   let bindings: Record<string, unknown>;
   try {
@@ -26,6 +26,8 @@ export async function NewsletterSignup({
     bindings = typeof process !== 'undefined' ? process.env : {};
   }
   const signup = newsletterSignupConfig(bindings, locale);
+  if (placement === 'collection')
+    return signup ? <CollectionNewsletterInvitation locale={locale} signup={signup} /> : null;
   // An inert development preview never contacts Brevo or claims delivery.
   const localPreview =
     process.env.NODE_ENV === 'development' && !deliveryConfigured(bindings);

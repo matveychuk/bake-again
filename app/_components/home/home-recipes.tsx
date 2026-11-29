@@ -1,5 +1,7 @@
 /* oxlint-disable next/no-html-link-for-pages -- vinext preview currently fails when next/link is hydrated */
 import { ArrowRight } from 'lucide-react';
+import { Fragment } from 'react';
+import { NewsletterSignup } from '@/components/site/newsletter-signup';
 import { Eyebrow } from '@/components/foundations/eyebrow';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { searchRecipes } from '@/content/recipes/search';
@@ -49,15 +51,19 @@ export function HomeRecipes({
       {(query || selectedCollectionId) && <div className="results-search"><RecipeSearchForm locale={locale} query={query} collectionId={selectedCollectionId} id="results-search" action={`${drafts ? localeDraftsPath(locale) : localeHomePath(locale)}#recipes`} /></div>}
       {visibleRecipes.length === 0 && <p className="recipes-search-empty">{query || selectedCollection ? messages.searchEmpty : drafts ? getUiMessages(locale).catalog.draftsEmpty : getUiMessages(locale).catalog.publishedEmpty}</p>}
       <div className="recipe-grid recipe-grid--catalog-preview">
-        {visibleRecipes.map((recipe) => (
-          <RecipeCard
-            recipe={{
-              ...recipe,
-              locale,
-              href: getLocalizedRecipePath(recipe.id, locale) ?? `${recipesPath}/${recipe.href.split('/').at(-1)}`,
-            }}
-            key={recipe.id}
-          />
+        {visibleRecipes.map((recipe, index) => (
+          <Fragment key={recipe.id}>
+            <RecipeCard
+              recipe={{
+                ...recipe,
+                locale,
+                href: getLocalizedRecipePath(recipe.id, locale) ?? `${recipesPath}/${recipe.href.split('/').at(-1)}`,
+              }}
+            />
+            {!drafts && selectedCollectionId && index === 1 && (
+              <NewsletterSignup locale={locale} placement="collection" />
+            )}
+          </Fragment>
         ))}
       </div>
     </section>

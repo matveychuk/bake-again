@@ -48,6 +48,7 @@ import { RecipeStepContent } from '@/components/recipe/recipe-step-content';
 import { RecipePlanItem } from '@/components/recipe/recipe-plan-item';
 import { RecipeDetailTitle } from '@/components/recipe/recipe-detail-title';
 import { RecipeSearchForm } from '@/components/recipe/recipe-search-form';
+import { OtherCollections } from '@/app/_components/home/other-collections';
 import { SiteHeader } from '@/components/site/site-header';
 import { SiteFooter } from '@/components/site/site-footer';
 import { RecipeCard } from '@/components/recipe/recipe-card';
@@ -103,7 +104,7 @@ import {
 } from '@/content/lead-magnets';
 import { EditorialInvitation } from '@/components/site/editorial-invitation';
 import { RecipeDownloads } from '@/components/recipe/recipe-downloads';
-import { NewsletterInvitation } from '@/components/site/newsletter-invitation';
+import { CollectionNewsletterInvitation, NewsletterInvitation } from '@/components/site/newsletter-invitation';
 import { ProductBannerInvitation } from '@/components/site/product-banner-invitation';
 import { resolveProductBanner } from '@/content/commerce/product-banner';
 import {
@@ -651,6 +652,17 @@ export default function DesignSystemPage() {
                     />
                   );
                 })}
+              </div>
+            </div>
+
+            <div className={styles.componentBlock}>
+              <div className={styles.componentLabel}>
+                <strong>Breakfast collection</strong>
+                <span>Mobile subscription form and links to other collections</span>
+              </div>
+              <div lang="uk">
+                <CollectionNewsletterInvitation locale="uk" />
+                <OtherCollections locale="uk" current="breakfast" />
               </div>
             </div>
 

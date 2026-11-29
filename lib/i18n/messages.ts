@@ -43,6 +43,7 @@ type UiMessages = {
     featuredTitle: string;
     discoveryTitle: string;
     discoveryLinks: Array<{ id: string; label: string }>;
+    otherCollections: string;
     recipesEyebrow: string;
     recipesTitle: string;
     collectionCount: (count: number) => string;
@@ -293,6 +294,7 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
       featuredKicker: 'Start with a classic',
       featuredTitle: 'Napoleon cake',
       discoveryTitle: 'Choose a collection',
+      otherCollections: 'Other collections',
       discoveryLinks: [
         { id: 'breakfast', label: 'For breakfast' },
         { id: 'everyday', label: 'For every day' },
@@ -599,6 +601,7 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
       featuredKicker: 'Empieza con un clásico',
       featuredTitle: 'Tarta Napoleón',
       discoveryTitle: 'Elige una colección',
+      otherCollections: 'Otras colecciones',
       discoveryLinks: [
         { id: 'breakfast', label: 'Para desayunar' },
         { id: 'everyday', label: 'Para cada día' },
@@ -908,6 +911,7 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
       featuredKicker: 'Почніть із класики',
       featuredTitle: 'Наполеон',
       discoveryTitle: 'Оберіть добірку',
+      otherCollections: 'Інші добірки',
       discoveryLinks: [
         { id: 'breakfast', label: 'На сніданок' },
         { id: 'everyday', label: 'На щодень' },

@@ -31,6 +31,7 @@ const photo = {
 
 const messages = {
   uk: {
+    collectionTitle: 'Залиш email, щоб регулярно отримувати нові рецепти',
     title: 'Новий рецепт — тобі на пошту',
     body: 'Перевірені рецепти без глютену — щойно додам новий.',
     action: 'Хочу рецепти',
@@ -43,6 +44,7 @@ const messages = {
     reviewBody: 'Дякую! Хочеш отримувати нові безглютенові рецепти на пошту?',
   },
   en: {
+    collectionTitle: 'Leave your email to get new recipes regularly',
     title: 'Your next recipe, by email',
     body: 'Tested gluten-free recipes, as soon as I post a new one.',
     action: 'Send me recipes',
@@ -56,6 +58,7 @@ const messages = {
       'Thank you! Would you like to receive new gluten-free recipes by email?',
   },
   es: {
+    collectionTitle: 'Deja tu correo para recibir nuevas recetas con regularidad',
     title: 'Tu próxima receta, por correo',
     body: 'Recetas sin gluten probadas, en cuanto publique una nueva.',
     action: 'Quiero recetas',
@@ -90,6 +93,34 @@ export type NewsletterInvitationCopy = {
   description: string;
   action: string;
 };
+
+export function CollectionNewsletterInvitation({
+  locale,
+  signup,
+}: {
+  locale: AppLocale;
+  signup?: NewsletterSignup;
+}) {
+  const titleId = useId();
+  return (
+    <EditorialInvitation
+      variant="collection"
+      id="collection-newsletter"
+      lang={locale}
+      titleId={titleId}
+      title={messages[locale].collectionTitle}
+      headingLevel={3}
+      action={
+        <NewsletterForm
+          locale={locale}
+          signup={signup}
+          preview={!signup}
+          placement="collection"
+        />
+      }
+    />
+  );
+}
 
 /** No signup destination means an inert, manually opened Design Lab preview. */
 export function NewsletterInvitation({

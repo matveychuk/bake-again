@@ -165,6 +165,27 @@
   }
 }
 
+.collection {
+  display: none;
+}
+@media screen and (max-width: 620px) {
+  .collection {
+    display: block;
+    width: 100%;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-background-panel-subtle);
+  }
+  .collection .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .collection .copy h3 {
+    margin: 0;
+  }
+}
+
 /* Inline recipe invitation: same editorial type, a full-width quiet form. */
 .recipeStep {
   width: 100%;

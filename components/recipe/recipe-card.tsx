@@ -32,11 +32,15 @@ export function RecipeCard({
   recipe,
   variant = 'full',
   headingLevel,
+  discoveryLink,
 }: {
   recipe: RecipeCardData;
-  variant?: 'full' | 'compact' | 'discovery';
   headingLevel?: 'h2' | 'h3';
-}) {
+} & (
+  | { variant: 'discovery'; discoveryLink?: { href: string; title: string } }
+  | { variant?: 'full' | 'compact'; discoveryLink?: never }
+)) {
+  const { href, title } = discoveryLink ?? recipe;
   const locale = recipe.locale ?? 'en';
   const messages = getUiMessages(locale);
   const draft = recipe.publicationStatus === 'unpublished';
@@ -51,8 +55,8 @@ export function RecipeCard({
     >
       <a
         className="recipe-card-link"
-        href={recipe.href}
-        aria-label={recipe.title}
+        href={href}
+        aria-label={title}
       />
       {(recipe.cardImage || recipe.image) && (
         <div className="recipe-image">
@@ -77,8 +81,8 @@ export function RecipeCard({
       )}
       <div className="recipe-card-header">
         <Heading>
-          <a href={recipe.href} className="recipe-card-meta-link" tabIndex={-1}>
-            {recipe.title}
+          <a href={href} className="recipe-card-meta-link" tabIndex={-1}>
+            {title}
           </a>
         </Heading>
         {variant !== 'discovery' && isSaveableRecipeId(recipe.id) && (

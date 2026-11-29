@@ -1,5 +1,16 @@
 # Design system changelog
 
+## 2026-11-29 · Mobile collection signup
+
+Readers can subscribe to new recipes directly after the second recipe in a
+collection on phones. The inline form uses the existing newsletter for their language.
+The shared website form omits the generic unsubscribe note and inline privacy link.
+
+## 2026-11-29 · Browsing between collections
+
+Public collection pages end their recipe list with photo links to other collections.
+Design Lab shows the Ukrainian breakfast example using the shared discovery cards.
+
 ## 2026-11-28 · Original recipe filling
 
 Profiteroles open with the photographed condensed milk buttercream selected. Its recipe link opens the standalone buttercream card. The same cream selector offers alternatives and restores the original recipe.

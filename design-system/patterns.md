@@ -31,6 +31,12 @@ short Tested explanation. Collection links filter the catalogue by stable reader
 collection IDs; a recipe may appear in more than one collection. These links help
 decision-making and are not permanent taxonomy.
 
+After the last recipe in a selected public collection, show the other collections
+as discovery cards with a food photograph and the localized collection name.
+Each card opens that collection at the recipe list and retains the search query.
+Use its designated cover recipe when available, falling back to the first matching
+published member. Omit collections with no matches and hide the section when empty.
+
 On mobile, the first-screen search is a single row with an icon submit action so the
 food image enters view sooner. The same GET search and collection behaviour applies.
 
@@ -51,6 +57,11 @@ in source order; ordering never publishes a draft. Seasonal changes are explicit
 to the same lists. Design Lab shows the first six published cards in uk/es/en.
 
 ## Home newsletter invitation
+
+On a public collection page, place the newsletter email field directly after the
+second visible recipe in the single-column phone layout (up to 620px). A collection
+with fewer results has no in-list form. Keep the form inline with the recipes and
+use the regular language-specific subscription.
 
 The shared page shell fills the viewport. On short pages, SiteFooter follows the
 available space at the bottom; on long pages, it follows the content in normal

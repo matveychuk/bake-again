@@ -21,6 +21,9 @@
 - The `discovery` RecipeCard variant pairs a landscape food image with a linked
   h3 title. Four columns become two on narrow screens. Keep the whole title visible.
   Design Lab renders production lists at `#recipe-utilities` in each site language.
+- A discovery card can link to a collection. Its image and alternative text come
+  from a member recipe. Its visible title and accessible link name identify the
+  destination collection. Design Lab includes the cards shown after breakfast recipes.
 - `RecentRecipes` follows the lists and uses compact RecipeCards below a small h2.
   Its browser-local history is independent of signed-in Saved recipes. The homepage
   holds the Clear history action, focus management and confirmation. Empty history
@@ -29,6 +32,11 @@
   `invitationCopy` prop with the title, description and action label for a
   particular placement. The strip and its dialog share this copy.
   The psyllium story in Design Lab (`#articles`) demonstrates the article placement.
+- The collection placement pairs a compact editorial heading with the regular
+  NewsletterForm. It starts verification when the form comes into view on a phone.
+  The collection example in Design Lab uses an inert preview.
+- The general website signup ends at its submit button in the idle state.
+  Recipe campaigns use their own text explaining what readers subscribe to.
 - `NewsletterInvitation` is a compact editorial strip: 24px display heading, short
   benefit copy and one shared primary Button linking directly to the hosted form.
   Home and recipe pages use the same email-only composition before SiteFooter.

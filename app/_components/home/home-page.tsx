@@ -6,6 +6,7 @@ import { localeHomePath } from '@/lib/i18n/routes';
 import { HomeDiscovery } from './home-discovery';
 import { HomeHero } from './home-hero';
 import { HomeRecipes } from './home-recipes';
+import { OtherCollections } from './other-collections';
 import { HomeTrust } from './home-trust';
 import { RecentRecipes } from '@/components/personal-state/recent-recipes';
 import { getRecipeCatalog } from '@/content/recipes/catalog';
@@ -36,6 +37,9 @@ export function HomePage({
         selectedCollectionId={selectedCollectionId}
         query={query}
       />
+      {selectedCollectionId && (
+        <OtherCollections locale={locale} current={selectedCollectionId} query={query} />
+      )}
       {!query && !selectedCollectionId && (
         <RecentRecipes locale={locale} recipes={getRecipeCatalog(locale)} />
       )}

@@ -32,8 +32,6 @@ type Copy = {
   placeholder: string;
   sendTo: string;
   otherEmail: string;
-  footnote: string;
-  privacy: string;
   submit: Record<NewsletterScenario, string>;
   sending: string;
   doneTitle: string;
@@ -60,8 +58,6 @@ const messages: Record<AppLocale, Copy> = {
     placeholder: 'Твій email',
     sendTo: 'Надішлю на',
     otherEmail: 'Інша адреса',
-    footnote: 'Без спаму. Відписатися — одним кліком.',
-    privacy: 'Приватність',
     submit: {
       recipes: 'Хочу рецепти',
       lesson: 'Хочу урок',
@@ -90,8 +86,6 @@ const messages: Record<AppLocale, Copy> = {
     placeholder: 'Tu correo',
     sendTo: 'Te lo envío a',
     otherEmail: 'Otra dirección',
-    footnote: 'Sin spam. Te das de baja con un clic.',
-    privacy: 'Privacidad',
     submit: {
       recipes: 'Quiero recetas',
       lesson: 'Avísame',
@@ -120,8 +114,6 @@ const messages: Record<AppLocale, Copy> = {
     placeholder: 'Your email',
     sendTo: 'I’ll send it to',
     otherEmail: 'Use another address',
-    footnote: 'No spam. Unsubscribe in one click.',
-    privacy: 'Privacy',
     submit: {
       recipes: 'Send me recipes',
       lesson: 'Notify me',
@@ -169,7 +161,7 @@ export function NewsletterForm({
   /** Ignored with a magnet, which always promises its PDF. */
   scenario?: Exclude<NewsletterScenario, 'pdf'>;
   recipeSiteKey?: string;
-  placement?: import('@/lib/newsletter/single-opt-in').SubscriptionPlacement;
+  placement?: import('@/lib/newsletter/single-opt-in').SubscriptionPlacement | 'collection';
   preview?: boolean;
   /** Inert Design Lab success state; ignored outside preview mode. */
   previewSuccess?: boolean;
@@ -233,7 +225,7 @@ export function NewsletterForm({
         setVerificationFailed(true);
       }
     };
-    void (async () => {
+    const startVerification = async () => {
       try {
         api = await loadTurnstile();
         if (disposed || !challenge.current) return;
@@ -260,13 +252,27 @@ export function NewsletterForm({
       } catch {
         invalidate();
       }
-    })();
+    };
+    let observer: IntersectionObserver | undefined;
+    const form = challenge.current?.closest('form');
+    if (placement === 'collection' && form) {
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting || disposed) return;
+        observer?.disconnect();
+        void startVerification();
+      });
+      observer.observe(form);
+    } else {
+      void startVerification();
+    }
     return () => {
       disposed = true;
+      observer?.disconnect();
       if (widget !== undefined) api?.remove(widget);
     };
   }, [
     endpoint,
+    placement,
     preview,
     attempt,
     succeeded,
@@ -367,7 +373,7 @@ export function NewsletterForm({
     }
   }
 
-  const DoneHeading = campaign ? 'h3' : placement === 'recipe' ? 'h4' : 'h2';
+  const DoneHeading = campaign || placement === 'collection' ? 'h3' : placement === 'recipe' ? 'h4' : 'h2';
   if (succeeded)
     return (
       <div className={styles.done} lang={locale} data-campaign={campaign}>
@@ -397,7 +403,7 @@ export function NewsletterForm({
       </div>
     );
 
-  const footnoteId = `newsletter-footnote-${formId}`;
+  const consentId = campaignCopy ? `newsletter-consent-${formId}` : undefined;
   return (
     <form
       className={styles.form}
@@ -450,7 +456,7 @@ export function NewsletterForm({
             maxLength={254}
             disabled={status === 'sending'}
             ref={emailField}
-            aria-describedby={footnoteId}
+            aria-describedby={consentId}
           />
         </label>
       )}
@@ -479,6 +485,9 @@ export function NewsletterForm({
           >
             {copy.verifyRetry}
           </Button>
+          {placement === 'collection' && signup && (
+            <a href={signup.url}>{copy.openProvider}</a>
+          )}
         </div>
       )}
       <Button
@@ -490,10 +499,11 @@ export function NewsletterForm({
       <output aria-live="polite">
         {status === 'error' && <p>{copy.error}</p>}
       </output>
-      <p id={footnoteId} className={`${styles.small} ${styles.footnote}`}>
-        {campaignCopy?.consent ?? copy.footnote}{' '}
-        <a href={`/${locale}/privacy`}>{copy.privacy}</a>
-      </p>
+      {campaignCopy && (
+        <p id={consentId} className={`${styles.small} ${styles.footnote}`}>
+          {campaignCopy.consent}
+        </p>
+      )}
       {!preview && (
         <noscript>
           <p>

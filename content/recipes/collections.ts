@@ -15,15 +15,18 @@ export type RecipeCollectionId = (typeof recipeCollectionIds)[number];
 export type RecipeCollection = {
   id: RecipeCollectionId;
   title: LocalizedText;
+  coverRecipeId: string;
 };
 
 export const recipeCollections: readonly RecipeCollection[] = [
   {
     id: 'breakfast',
+    coverRecipeId: 'crepes',
     title: { uk: 'На сніданок', en: 'For breakfast', es: 'Para desayunar' },
   },
   {
     id: 'everyday',
+    coverRecipeId: 'plum-cake',
     title: {
       uk: 'На щодень',
       en: 'For every day',
@@ -32,14 +35,17 @@ export const recipeCollections: readonly RecipeCollection[] = [
   },
   {
     id: 'celebration',
+    coverRecipeId: 'gluten-free-napoleon',
     title: { uk: 'Для свята', en: 'For a celebration', es: 'Para una celebración' },
   },
   {
     id: 'cottage-cheese',
+    coverRecipeId: 'lazy-dumplings',
     title: { uk: 'Із сиром', en: 'With curd cheese', es: 'Con tvorog' },
   },
   {
     id: 'batter-on-hand',
+    coverRecipeId: 'crinkle-cookies',
     title: { uk: 'Тісто про запас', en: 'Batter on hand', es: 'Masa lista' },
   },
 ] as const;
