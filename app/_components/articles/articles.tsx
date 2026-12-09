@@ -6,13 +6,16 @@ import {
   psylliumArticle,
   panettoneIsActive,
 } from '@/content/articles/psyllium';
-import { PanettoneInvitation, RecipeWaitlistInvitation } from '@/components/site/panettone-invitation';
+import { pancakeCampaign } from '@/content/articles/pancake-invitation';
+import { Button } from '@/components/ui/button';
+import { EditorialInvitation } from '@/components/site/editorial-invitation';
+import { PanettoneInvitation } from '@/components/site/panettone-invitation';
 import { NewsletterInvitation } from '@/components/site/newsletter-invitation';
 import { NewsletterSignup } from '@/components/site/newsletter-signup';
 import { ProductBannerInvitation } from '@/components/site/product-banner-invitation';
 import { activeProductBanner } from '@/content/commerce/product-banner';
 import { deliveryBindings } from '@/lib/newsletter/delivery-runtime';
-import { pancakesConfigured, panettoneConfigured } from '@/lib/newsletter/panettone';
+import { panettoneConfigured } from '@/lib/newsletter/panettone';
 import styles from './articles.module.css';
 
 export function ArticleHeader({
@@ -255,16 +258,17 @@ export async function ArticlePanettoneInvitation() {
   );
 }
 
-export async function ArticlePancakesInvitation() {
-  const bindings = await deliveryBindings();
-  const configured = pancakesConfigured(bindings);
-  const preview = process.env.NODE_ENV === 'development' && !configured;
-  if (!configured && !preview) return null;
+export function ArticlePancakesInvitation() {
   return (
-    <RecipeWaitlistInvitation
-      campaign="pancakes"
-      preview={preview}
-      siteKey={bindings.TURNSTILE_SITE_KEY as string | undefined}
+    <EditorialInvitation
+      id="pancakes"
+      variant="campaign"
+      data-image-format="landscape"
+      titleId="pancakes-title"
+      title="Безглютенові панкейки на молоці"
+      description="У цьому рецепті на 240 г Schär Mix B Bread я додаю пів чайної ложки ксантану. На фото видно, яким густим стає тісто під вінчиком."
+      image={<Image src={pancakeCampaign.image} alt={pancakeCampaign.imageAlt} width={1536} height={1024} sizes="(max-width: 620px) calc(100vw - 72px), 288px" />}
+      action={<Button href={pancakeCampaign.recipePath}>Відкрити рецепт панкейків</Button>}
     />
   );
 }

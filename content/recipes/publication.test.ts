@@ -41,6 +41,7 @@ void test('reviewed recipes are published, searchable and absent from drafts', (
       'apple-fritters',
       'plum-cake',
       'banana-fritters',
+      'buttermilk-pancakes',
     ]) {
       assert(getRecipeCatalog(locale).some((recipe) => recipe.id === id));
       assert(

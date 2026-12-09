@@ -50,7 +50,7 @@ void test('published translations have unique canonical URLs, reciprocal alterna
       urls.add(canonical);
       assert.equal(Object.keys(metadata.alternates!.languages!).length, 4);
     }
-  assert.equal(urls.size, 75);
+  assert.equal(urls.size, 78);
 });
 
 void test('public pages share the localized card unless they provide their own photo', () => {
@@ -84,7 +84,7 @@ void test('public pages share the localized card unless they provide their own p
 
 void test('sitemap contains only published canonical pages and reciprocal language links', () => {
   const entries = sitemapEntries();
-  assert.equal(entries.length, 91);
+  assert.equal(entries.length, 94);
   const articleUrls = [
     'https://bakeagain.com/uk/blog',
     'https://bakeagain.com/uk/blog/psyllium',

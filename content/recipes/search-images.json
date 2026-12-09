@@ -1,4 +1,24 @@
 {
+  "buttermilk-pancakes": {
+    "source": "/images/recipes/milk-pancakes-powder-linen-v1.webp",
+    "images": [
+      {
+        "url": "/images/seo/milk-pancakes-4x3.webp",
+        "width": 720,
+        "height": 540
+      },
+      {
+        "url": "/images/seo/milk-pancakes-16x9.webp",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "/images/seo/milk-pancakes-1x1.webp",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
   "celebration-sponge-cake": {
     "source": "/media/recipes/celebration-sponge-cake/selected/author-cake-tea-editorial-v2.webp",
     "images": [

@@ -67,7 +67,12 @@ const sitemap = await sitemapResponse.text();
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
-assert.equal(entries.length, 91);
+assert.equal(entries.length, 94);
+const pancakePaths = [
+  '/uk/recipes/bezghliutenovi-pankeiky-na-molotsi',
+  '/en/recipes/fluffy-gluten-free-pancakes',
+  '/es/recipes/tortitas-americanas-sin-gluten',
+];
 const cookiePaths = [
   '/uk/recipes/rizdviane-imbyrne-pechyvo-bez-hliutenu',
   '/en/recipes/christmas-ginger-cookies',
@@ -140,7 +145,13 @@ for (const entry of entries) {
     assert.equal(recipe.suitableForDiet, 'https://schema.org/GlutenFreeDiet');
     assert.ok(recipe.author.name && recipe.author.url);
     assert.ok(recipe.dateModified, path);
-    assert.ok(!('datePublished' in recipe));
+    if (pancakePaths.includes(path)) {
+      assert.equal(recipe.datePublished, '2026-12-10');
+      assert.equal(recipe.totalTime, 'PT50M');
+      assert.match(recipe.recipeYield, /15/);
+    } else {
+      assert.ok(!('datePublished' in recipe));
+    }
     for (const forbidden of ['aggregateRating', 'review', 'nutrition'])
       assert.ok(!(forbidden in recipe));
     if (cookiePaths.includes(path)) {
@@ -150,7 +161,7 @@ for (const entry of entries) {
       continue;
     }
     const expectedCrops = ['4x3', '16x9'];
-    if (recipe.image.some((url) => /^\/images\/seo\/(?:lazy-dumplings|crinkle-cookies|carrot-cake|cottage-cheese-waffles|apple-fritters)-/.test(new URL(url).pathname))) {
+    if (recipe.image.some((url) => /^\/images\/seo\/(?:milk-pancakes|lazy-dumplings|crinkle-cookies|carrot-cake|cottage-cheese-waffles|apple-fritters)-/.test(new URL(url).pathname))) {
       expectedCrops.push('1x1');
     }
     assert.equal(recipe.image.length, expectedCrops.length, path);
@@ -159,7 +170,7 @@ for (const entry of entries) {
     recipePages++;
   }
 }
-assert.equal(recipePages, 75);
+assert.equal(recipePages, 78);
 for (const [locale, slug] of Object.entries(slugs)) {
   const html = await (await request(`/${locale}/recipes/${slug}`)).text();
   assert.equal(

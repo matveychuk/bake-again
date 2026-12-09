@@ -1,4 +1,10 @@
 {
+  "buttermilk-pancakes": {
+    "file": "content/recipes/buttermilk-pancakes.recipe.ts",
+    "date": "2026-12-10",
+    "versionId": "milk-pancakes-tested-v1",
+    "evidence": "First publication of the photographed milk pancakes tested on 21 November, with reviewed Ukrainian, English and Spanish copy."
+  },
   "celebration-sponge-cake": {
     "file": "content/recipes/celebration-sponge-cake.recipe.ts",
     "date": "2026-09-27",

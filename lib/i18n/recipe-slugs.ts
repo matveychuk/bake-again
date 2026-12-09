@@ -14,8 +14,8 @@ export const recipeSlugs: Record<string, Record<AppLocale, string>> = {
   },
   'buttermilk-pancakes': {
     uk: 'bezghliutenovi-pankeiky-na-molotsi',
-    en: 'buttermilk-pancakes',
-    es: 'buttermilk-pancakes',
+    en: 'fluffy-gluten-free-pancakes',
+    es: 'tortitas-americanas-sin-gluten',
   },
   'celebration-sponge-cake': {
     uk: 'bezghliutenovyi-sviatkovyi-tort',

@@ -14,6 +14,11 @@ const dishAliases: Record<string, string[]> = {
     'Christmas ginger cookies',
     'galletas de jengibre de Navidad',
   ],
+  'buttermilk-pancakes': [
+    'панкейки на молоці', 'панкейк', 'панкейки без глютену',
+    'fluffy gluten-free pancakes', 'pancakes with milk',
+    'tortitas americanas', 'panqueques sin gluten',
+  ],
   'crinkle-cookies': [
     'мармурове печиво',
     'печиво з тріщинами',

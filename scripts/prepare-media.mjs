@@ -83,6 +83,12 @@ async function prepareAsset(sourceFilename, outputFilename) {
     bounds = paired ? { width: 720, height: 720, fit: 'inside' } : { width: 720 };
   } else if (relative.startsWith('media/recipes/christmas-ginger-cookies/steps/')) {
     bounds = { width: 720, height: 720, fit: 'inside' };
+  } else if (relative === 'images/recipes/milk-pancakes-powder-linen-v1.webp') {
+    bounds = { width: 1200 };
+  } else if (relative.startsWith('media/recipes/pancakes/steps/')) {
+    // In the portrait dry-ingredient photo the bowl sits below the centre.
+    const position = relative.endsWith('/dry-3075.webp') ? 'south' : 'centre';
+    bounds = { width: 640, height: 480, fit: 'cover', position };
   }
   await sharp(sourceFilename)
     .rotate()
