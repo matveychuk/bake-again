@@ -41,15 +41,16 @@ const checkVerification = (html) => {
   else assert.equal(value, undefined);
 };
 
-for (const [language, target] of [
+for (const [language, target, cookie] of [
   [null, 'en'],
   ['uk-UA,uk;q=0.9,en;q=0.5', 'uk'],
   ['es-ES,es;q=0.9', 'es'],
   ['en-GB', 'en'],
   ['de-DE', 'en'],
+  ['en-GB', 'es', 'ba_locale=es'],
 ]) {
   const response = await request('/?campaign=seo', {
-    headers: language ? { 'Accept-Language': language } : {},
+    headers: { ...(language && { 'Accept-Language': language }), ...(cookie && { Cookie: cookie }) },
   });
   assert.equal(response.status, 307);
   const location = new URL(response.headers.get('location'), origin);
@@ -91,6 +92,34 @@ const slugs = {
   en: 'gluten-free-napoleon-cake',
   es: 'tarta-napoleon-sin-gluten',
 };
+const homeCopy = {
+  uk: ['Перевірені рецепти без глютену — Bake Again', 'Показую, на якій суміші печу, яким має бути тісто й як зрозуміти, що випічка готова.'],
+  es: ['Recetas sin gluten que he probado en casa — Bake Again', 'Te enseño qué mezcla de harinas uso, qué textura debe tener la masa y cómo reconocer el punto de cocción.'],
+  en: ['Tried-and-tested gluten-free recipes — Bake Again', 'I show you which flour blend I use, what the dough or batter should look like, and how to tell when your bake is ready.'],
+};
+const cleanPhoto = '/images/seo/bake-again-napoleon-cut-v1.webp';
+const site = 'https://bakeagain.com';
+const content = (head, name) => decode(attr(meta(head, name) ?? '', 'content') ?? '');
+function checkSharePhoto(head, path) {
+  assert.equal(content(head, 'og:image'), site + path);
+  assert.equal(content(head, 'twitter:image'), site + path);
+  assert.ok(content(head, 'og:image:alt'));
+  assert.equal(content(head, 'twitter:image:alt'), content(head, 'og:image:alt'));
+  assert.equal(content(head, 'twitter:card'), 'summary_large_image');
+}
+async function checkWebp(path, captioned) {
+  for (const method of ['GET', 'HEAD']) {
+    const response = await request(path, { method, headers: { 'User-Agent': 'Googlebot' } });
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get('content-type'), 'image/webp', path);
+    assert.equal(response.headers.get('x-robots-tag'), captioned ? 'googlebot: noindex' : null, path);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (method === 'GET') {
+      assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', path);
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', path);
+    } else assert.equal(bytes.length, 0, path);
+  }
+}
 let recipePages = 0;
 for (const entry of entries) {
   const path = new URL(entry.match(/<loc>(.*?)<\/loc>/)[1]).pathname;
@@ -150,10 +179,33 @@ for (const [locale, slug] of Object.entries(slugs)) {
     assert.equal(result.status, 200, image);
     assert.match(result.headers.get('content-type'), /image\/webp/);
   }
-  const home = await (await request(`/${locale}`)).text();
+  checkSharePhoto(html, '/media/recipes/gluten-free-napoleon/hero-img-2359-crop-v1.webp');
+  const response = await request(`/${locale}`, { headers: { Cookie: 'ba_locale=en', 'Accept-Language': 'es' } });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('x-robots-tag'), null);
+  const home = await response.text();
+  const head = home.split('</head>')[0];
+  const [title, description] = homeCopy[locale];
+  assert.equal(attr(home.match(/<html\b[^>]*>/i)[0], 'lang'), locale);
+  assert.equal(decode(head.match(/<title>(.*?)<\/title>/s)[1]), title);
+  for (const name of ['og:title', 'twitter:title']) assert.equal(content(head, name), title);
+  for (const name of ['description', 'og:description', 'twitter:description']) assert.equal(content(head, name), description);
+  const card = `/social/bake-again-home-${locale}-v5.webp`;
+  checkSharePhoto(head, card);
+  assert.equal(content(head, 'og:image:width'), '1200');
+  assert.equal(content(head, 'og:image:height'), '630');
+  assert.equal(content(head, 'og:image:type'), 'image/webp');
+  assert.equal(content(head, 'robots'), 'index, follow');
+  await checkWebp(card, true);
   const graph = schemas(home).find((schema) => schema['@graph'])?.['@graph'];
-  assert.equal(graph?.length, 2);
+  assert.equal(graph?.length, 3);
   assert.ok(!JSON.stringify(graph).includes('SearchAction'));
+  const page = graph.find((node) => node['@type'] === 'WebPage');
+  assert.equal(page.url, site + '/' + locale);
+  assert.equal(page.isPartOf['@id'], graph.find((node) => node['@type'] === 'WebSite')['@id']);
+  assert.deepEqual(page.primaryImageOfPage, { '@type': 'ImageObject', url: site + cleanPhoto, width: 1200, height: 630 });
+  const image = [...home.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => tag).find((tag) => attr(tag, 'src') === cleanPhoto);
+  assert.ok(image && attr(image, 'alt'), `visible primary image in ${locale}`);
   for (const path of ['saved', 'shopping-list', 'account']) {
     const response = await request(`/${locale}/${path}`);
     assert.equal(response.status, 200);
@@ -162,6 +214,11 @@ for (const [locale, slug] of Object.entries(slugs)) {
     checkVerification(html);
   }
 }
+const lesson = await request('/uk/urok/napoleon');
+assert.equal(lesson.status, 200);
+checkSharePhoto(await lesson.text(), '/media/recipes/gluten-free-napoleon/lesson-page-krok8/napoleon-rozriz-1080x1350.webp');
+await checkWebp(cleanPhoto, false);
+for (const path of ['/social/bake-again-share-v4.webp', '/share-image.webp', '/share-image-v4.webp']) await checkWebp(path, true);
 console.log(
-  `SEO render checks passed: ${recipePages} recipe pages, ${entries.length} sitemap URLs with lastmod/x-default, home graphs, 9 noindex pages, 5 language redirects, images and verification ${expectedVerification ? 'present' : 'absent'}.`,
+  `SEO render checks passed: ${recipePages} recipe pages, ${entries.length} sitemap URLs with lastmod/x-default, home graphs, 9 noindex pages, 6 language redirects, localized previews, lesson image and image indexing headers and verification ${expectedVerification ? 'present' : 'absent'}.`,
 );

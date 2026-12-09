@@ -12,17 +12,17 @@ change the recipe's evidence; mathematical adjustments still show Calculated.
 
 ## Shared link preview
 
-- The homepage and other non-recipe public pages share the 1200 × 630 image at
-  `media/web-source/social/bake-again-share-v4.png`, published as the generated
-  `/social/bake-again-share-v4.webp`. The card uses the approved surface, text and
-  terracotta colours with the author’s Napoleon photograph with tea and ivory linen; food remains dominant.
-- Open Graph and Twitter metadata include an absolute image URL, dimensions and
-  descriptive alt text. Titles and descriptions remain localized in HTML metadata.
-  Recipe pages continue to use their own recipe photographs.
-- `/share-image-v4.webp` (and the retained `/share-image.webp` alias) serves the prepared WebP from the generated
-  `/social/bake-again-share-v4.webp` asset through a Worker route. This adds the
-  `image/webp` response type required by link-preview crawlers on Sites.
-- The Design Lab colour section displays the production sharing image.
+- The localized homepages and pages without their own artwork use the matching
+  1200 × 630 Napoleon card at `/social/bake-again-home-{uk,es,en}-v5.webp`.
+  Open Graph and Twitter share the page title, description, absolute image URL
+  and localized alt. Recipes and lessons with their own photographs use those images.
+- The homepage hero links to the localized Napoleon recipe and displays the clean
+  photograph at `/images/seo/bake-again-napoleon-cut-v1.webp`. Each homepage’s
+  WebPage JSON-LD identifies that photograph as its primary image.
+- The three captioned cards, the old `/social/bake-again-share-v4.webp` and its
+  `/share-image.webp` and `/share-image-v4.webp` aliases serve WebP and a
+  Googlebot-specific noindex header. All six URLs allow crawling.
+- The Design Lab colour section displays the production English sharing card.
 
 ## Home discovery
 

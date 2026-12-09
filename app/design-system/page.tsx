@@ -72,6 +72,7 @@ import {
   RecipeSectionNavigation,
 } from '@/components/recipe/recipe-reading-actions';
 import { recipeReaderCopy } from '@/content/recipes/reader-copy';
+import { defaultShareCards } from '@/lib/seo/metadata';
 import { getUiMessages } from '@/lib/i18n/messages';
 import { localeMetadata } from '@/lib/i18n/config';
 import { RecipeCreamSelector } from '@/components/recipe/recipe-cream-selector';
@@ -326,13 +327,13 @@ export default function DesignSystemPage() {
             <figure className={styles.sharingPreview}>
               {/* oxlint-disable-next-line next/no-img-element -- Display the exact generated sharing asset. */}
               <img
-                src="/social/bake-again-share-v4.webp"
+                src={defaultShareCards.en.path}
                 width="600"
                 height="315"
-                alt="Bake Again link preview with Napoleon cake, a teacup and teapot"
+                alt={defaultShareCards.en.alt}
               />
               <figcaption>
-                Homepage link preview · food leads, brand stays quiet.
+                English homepage link preview.
               </figcaption>
             </figure>
           </section>

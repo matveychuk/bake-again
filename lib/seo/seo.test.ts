@@ -53,37 +53,33 @@ void test('published translations have unique canonical URLs, reciprocal alterna
   assert.equal(urls.size, 75);
 });
 
-void test('localized public pages expose a sharing image while recipes keep their own photo', () => {
+void test('public pages share the localized card unless they provide their own photo', () => {
   for (const locale of supportedLocales) {
-    const metadata = pageMetadata({
-      title: 'Bake Again',
-      description: 'Baking recipes',
-      path: `/${locale}`,
-      locale,
-    });
-    const images = metadata.openGraph?.images;
-    assert.ok(Array.isArray(images));
-    const image = images[0];
-    assert.equal(typeof image, 'object');
-    if (typeof image === 'string' || image instanceof URL)
-      throw new Error('Expected image metadata');
-    assert.equal(image.url, 'https://bakeagain.com/share-image-v4.webp');
-    assert.equal(image.width, 1200);
-    assert.equal(image.height, 630);
-    assert.equal(
-      (metadata.twitter as { card?: string })?.card,
-      'summary_large_image',
-    );
+    const options = { title: 'Bake Again', description: 'Baking recipes', locale };
+    for (const path of [`/${locale}`, `/${locale}/about`]) {
+      const metadata = pageMetadata({ ...options, path });
+      const images = metadata.openGraph?.images;
+      assert.ok(Array.isArray(images));
+      const image = images[0];
+      assert.deepEqual(image, {
+        url: `https://bakeagain.com/social/bake-again-home-${locale}-v5.webp`,
+        width: 1200, height: 630, type: 'image/webp',
+        alt: {
+          uk: 'Домашній «Наполеон» у розрізі. Унизу напис «Випічка без глютену» і назва Bake Again.',
+          es: 'Tarta Napoleón casera con una porción cortada. Debajo se lee «Repostería sin gluten» junto al nombre de Bake Again.',
+          en: 'Homemade Napoleon cake with a wedge cut out. The strip below reads “Gluten-free baking” and “Bake Again.”',
+        }[locale],
+      });
+      assert.deepEqual(metadata.twitter, {
+        card: 'summary_large_image', title: options.title, description: options.description, images,
+      });
+    }
+    const recipe = recipeMetadata('gluten-free-napoleon', locale);
+    const page = recipePresentation('gluten-free-napoleon', locale)!;
+    const expected = [{ url: `https://bakeagain.com${page.image}`, alt: page.alt }];
+    assert.deepEqual(recipe.openGraph?.images, expected);
+    assert.deepEqual(recipe.twitter?.images, expected);
   }
-
-  const recipe = recipeMetadata('gluten-free-napoleon', 'uk');
-  const recipeImages = recipe.openGraph?.images;
-  assert.ok(Array.isArray(recipeImages));
-  const recipeImage = recipeImages[0];
-  assert.equal(typeof recipeImage, 'object');
-  if (typeof recipeImage === 'string' || recipeImage instanceof URL)
-    throw new Error('Expected recipe image metadata');
-  assert.notEqual(recipeImage.url, 'https://bakeagain.com/share-image-v4.webp');
 });
 
 void test('sitemap contains only published canonical pages and reciprocal language links', () => {
@@ -336,14 +332,23 @@ void test('unmeasured ingredient notes appear once and meaningful notes are reta
   }
 });
 
-void test('home graph identifies the website and publisher without SearchAction', () => {
+void test('home graph links the canonical page, its clean photograph, the website and the publisher', () => {
   for (const locale of supportedLocales) {
     const graph = websiteStructuredData(locale)['@graph'];
-    assert.equal(graph.length, 2);
+    assert.equal(graph.length, 3);
+    const page = graph.find((n) => n['@type'] === 'WebPage')!;
+    assert.equal(page.url, `https://bakeagain.com/${locale}`);
+    assert.equal(page.inLanguage, locale);
+    assert.deepEqual(page.primaryImageOfPage, {
+      '@type': 'ImageObject',
+      url: 'https://bakeagain.com/images/seo/bake-again-napoleon-cut-v1.webp',
+      width: 1200, height: 630,
+    });
     const website = graph.find((n) => n['@type'] === 'WebSite')!;
     const organization = graph.find((n) => n['@type'] === 'Organization')!;
     assert.equal(website.url, `https://bakeagain.com/${locale}`);
     assert.equal(website.inLanguage, locale);
+    assert.deepEqual(page.isPartOf, { '@id': website['@id'] });
     assert.equal(organization['@id'], 'https://bakeagain.com/#organization');
     assert.deepEqual(organization.sameAs, [
       'https://www.instagram.com/bakeagain.glutenfree/',

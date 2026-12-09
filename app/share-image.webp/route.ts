@@ -11,6 +11,7 @@ async function shareImage(request: Request, head = false): Promise<Response> {
   if (!asset.ok) return asset;
   const headers = new Headers(asset.headers);
   headers.set('Content-Type', 'image/webp');
+  headers.set('X-Robots-Tag', 'googlebot: noindex');
   return new Response(head ? null : asset.body, {
     status: asset.status,
     headers,

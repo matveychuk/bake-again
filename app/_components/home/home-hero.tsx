@@ -1,5 +1,6 @@
 /* oxlint-disable next/no-html-link-for-pages -- vinext preview currently fails when next/link is hydrated */
 import Image from 'next/image';
+import { homePhoto } from '@/lib/seo/website';
 import { getRecipeCatalog } from '@/content/recipes/catalog';
 import { RecipeSearchForm } from '@/components/recipe/recipe-search-form';
 import type { RecipeCollectionId } from '@/content/recipes/collections';
@@ -12,7 +13,7 @@ import { getUiMessages } from '@/lib/i18n/messages';
 export function HomeHero({ locale, query = '', selectedCollectionId }: { locale: AppLocale; query?: string; selectedCollectionId?: RecipeCollectionId | null }) {
   const recipesPath = localeRecipesPath(locale);
   const catalog = getRecipeCatalog(locale);
-  const featured = catalog.find((recipe) => recipe.id === 'gluten-free-napoleon') ?? catalog[0];
+  const featured = catalog.find((recipe) => recipe.id === 'gluten-free-napoleon');
   const featuredPath = featured ? getLocalizedRecipePath(featured.id, locale) ?? recipesPath : null;
   const messages = getUiMessages(locale).home;
 
@@ -44,8 +45,9 @@ export function HomeHero({ locale, query = '', selectedCollectionId }: { locale:
       <div className="hero-visual">
         <div className="hero-image-frame">
           <Image
-            src={featured?.image ?? "/media/recipes/gluten-free-napoleon/hero-img-2359-crop-v1.webp"}
-            alt={featured?.alt ?? (locale === 'uk' ? 'Безглютеновий Наполеон із багатьма тонкими коржами та відрізаним шматком' : locale === 'es' ? 'Tarta Napoleón sin gluten con muchas capas finas y una porción cortada' : 'Gluten-free Napoleon cake with many thin layers and a cut slice')}
+            src={homePhoto.path}
+            alt={messages.featuredImageAlt}
+            unoptimized
             fill
             priority
             sizes="(min-width: 960px) 48vw, 100vw"

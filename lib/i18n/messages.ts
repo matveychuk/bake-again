@@ -40,6 +40,7 @@ type UiMessages = {
     searchEmpty: string;
     inventoryHint: (count: number) => string;
     featuredKicker: string;
+    featuredImageAlt: string;
     featuredTitle: string;
     discoveryTitle: string;
     discoveryLinks: Array<{ id: string; label: string }>;
@@ -292,6 +293,7 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
       inventoryHint: (count) =>
         `Browse all ${count} working recipes in the current inventory.`,
       featuredKicker: 'Start with a classic',
+      featuredImageAlt: 'Gluten-free Napoleon cake with a wedge cut out, showing thin pastry layers and custard.',
       featuredTitle: 'Napoleon cake',
       discoveryTitle: 'Choose a collection',
       otherCollections: 'Other collections',
@@ -476,9 +478,9 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
     },
     metadata: {
       home: {
-        title: 'Bake Again — Tested gluten-free baking',
+        title: 'Tried-and-tested gluten-free recipes — Bake Again',
         description:
-          'A small collection of carefully tested gluten-free recipes.',
+          'I show you which flour blend I use, what the dough or batter should look like, and how to tell when your bake is ready.',
       },
       recipes: {
         title: 'Recipes — Bake Again',
@@ -599,6 +601,7 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
       inventoryHint: (count) =>
         `Explora las ${count} recetas disponibles ahora.`,
       featuredKicker: 'Empieza con un clásico',
+      featuredImageAlt: 'Tarta Napoleón sin gluten con una porción cortada que deja ver las capas finas y la crema pastelera.',
       featuredTitle: 'Tarta Napoleón',
       discoveryTitle: 'Elige una colección',
       otherCollections: 'Otras colecciones',
@@ -785,9 +788,9 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
     },
     metadata: {
       home: {
-        title: 'Bake Again — Repostería sin gluten probada',
+        title: 'Recetas sin gluten que he probado en casa — Bake Again',
         description:
-          'Una pequeña colección de recetas sin gluten cuidadosamente probadas.',
+          'Te enseño qué mezcla de harinas uso, qué textura debe tener la masa y cómo reconocer el punto de cocción.',
       },
       recipes: {
         title: 'Recetas — Bake Again',
@@ -909,6 +912,7 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
       inventoryHint: (count) =>
         `Перегляньте всі ${count} рецептів, доступних зараз.`,
       featuredKicker: 'Почніть із класики',
+      featuredImageAlt: 'Безглютеновий «Наполеон» із вирізаним шматком. На зрізі видно тонкі коржі й заварний крем.',
       featuredTitle: 'Наполеон',
       discoveryTitle: 'Оберіть добірку',
       otherCollections: 'Інші добірки',
@@ -1107,9 +1111,9 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
     },
     metadata: {
       home: {
-        title: 'Bake Again — Перевірена безглютенова випічка',
+        title: 'Перевірені рецепти без глютену — Bake Again',
         description:
-          'Невелика колекція ретельно перевірених безглютенових рецептів.',
+          'Показую, на якій суміші печу, яким має бути тісто й як зрозуміти, що випічка готова.',
       },
       recipes: {
         title: 'Рецепти — Bake Again',

@@ -6,31 +6,60 @@ import { getLocalizedRecipePath } from '../i18n/routes.ts';
 import { recipePresentation } from './recipes.ts';
 import { absoluteUrl, siteName } from './site.ts';
 
-export function pageMetadata({
-  title,
-  description,
-  path,
-  locale,
-  locales = supportedLocales,
-  indexable = true,
-  image,
-  imageAlt,
-}: {
+export const defaultShareCards = {
+  uk: {
+    path: '/social/bake-again-home-uk-v5.webp',
+    alt: 'Домашній «Наполеон» у розрізі. Унизу напис «Випічка без глютену» і назва Bake Again.',
+  },
+  es: {
+    path: '/social/bake-again-home-es-v5.webp',
+    alt: 'Tarta Napoleón casera con una porción cortada. Debajo se lee «Repostería sin gluten» junto al nombre de Bake Again.',
+  },
+  en: {
+    path: '/social/bake-again-home-en-v5.webp',
+    alt: 'Homemade Napoleon cake with a wedge cut out. The strip below reads “Gluten-free baking” and “Bake Again.”',
+  },
+} satisfies Record<AppLocale, { path: string; alt: string }>;
+
+type SharingOptions = {
   title: string;
   description: string;
-  path: string;
   locale: AppLocale;
-  locales?: readonly AppLocale[];
-  indexable?: boolean;
+  path?: string;
   image?: string;
   imageAlt?: string;
-}): Metadata {
-  const defaultShareImage = '/share-image-v4.webp';
-  const defaultShareImageAlt: Record<AppLocale, string> = {
-    uk: 'Наполеон із чашкою та чайником поруч із назвою Bake Again',
-    en: 'Napoleon cake with a teacup and teapot beside the Bake Again name',
-    es: 'Tarta Napoleón con taza y tetera junto al nombre Bake Again',
+};
+
+export function sharingMetadata({
+  title, description, locale, path, image, imageAlt,
+}: SharingOptions): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const card = defaultShareCards[locale];
+  const images = [{
+    url: absoluteUrl(image ?? card.path),
+    alt: image ? imageAlt ?? title : card.alt,
+    ...(!image && { width: 1200, height: 630, type: 'image/webp' }),
+  }];
+  return {
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      siteName,
+      locale: { uk: 'uk_UA', en: 'en_GB', es: 'es_ES' }[locale],
+      ...(path && { url: absoluteUrl(path) }),
+      images,
+    },
+    twitter: { card: 'summary_large_image', title, description, images },
   };
+}
+
+export function pageMetadata({
+  title, description, path, locale, locales = supportedLocales, indexable = true, image, imageAlt,
+}: SharingOptions & {
+  path: string;
+  locales?: readonly AppLocale[];
+  indexable?: boolean;
+}): Metadata {
   const ready = indexable && isUiLocalePublishable(locale);
   const languages = Object.fromEntries(
     locales
@@ -41,14 +70,6 @@ export function pageMetadata({
       ]),
   );
   if (languages.en) languages['x-default'] = languages.en;
-  const shareImage = image ?? defaultShareImage;
-  const images = [
-    {
-      url: absoluteUrl(shareImage),
-      alt: imageAlt ?? (image ? title : defaultShareImageAlt[locale]),
-      ...(!image && { width: 1200, height: 630, type: 'image/webp' }),
-    },
-  ];
   return {
     title,
     description,
@@ -56,21 +77,7 @@ export function pageMetadata({
       ? { index: true, follow: true }
       : { index: false, follow: false },
     ...(ready && { alternates: { canonical: absoluteUrl(path), languages } }),
-    openGraph: {
-      type: 'website',
-      title,
-      description,
-      siteName,
-      locale: { uk: 'uk_UA', en: 'en_GB', es: 'es_ES' }[locale],
-      url: absoluteUrl(path),
-      images,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [absoluteUrl(shareImage)],
-    },
+    ...sharingMetadata({ title, description, locale, path, image, imageAlt }),
   };
 }
 

@@ -1,10 +1,29 @@
 import type { AppLocale } from '../i18n/config.ts';
 import { absoluteUrl, siteName, siteOrigin } from './site.ts';
 
+export const homePhoto = {
+  path: '/images/seo/bake-again-napoleon-cut-v1.webp',
+  width: 1200,
+  height: 630,
+};
+
 export function websiteStructuredData(locale: AppLocale) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': absoluteUrl(`/${locale}#webpage`),
+        url: absoluteUrl(`/${locale}`),
+        inLanguage: locale,
+        isPartOf: { '@id': absoluteUrl('/#website') },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: absoluteUrl(homePhoto.path),
+          width: homePhoto.width,
+          height: homePhoto.height,
+        },
+      },
       {
         '@type': 'WebSite',
         '@id': absoluteUrl('/#website'),

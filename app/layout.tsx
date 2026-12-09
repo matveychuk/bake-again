@@ -6,6 +6,8 @@ import { CookieConsent } from '@/components/site/cookie-consent';
 import { metaConfig } from '@/lib/analytics/meta-policy';
 import { getPersonalBindings } from '@/lib/personal/server/runtime';
 import { defaultLocale, isAppLocale, localeMetadata } from '@/lib/i18n/config';
+import { getUiMessages } from '@/lib/i18n/messages';
+import { sharingMetadata } from '@/lib/seo/metadata';
 import { siteOrigin } from '@/lib/seo/site';
 import './globals.css';
 
@@ -31,40 +33,26 @@ const baseMetadata: Metadata = {
   ...(process.env.GOOGLE_SITE_VERIFICATION?.trim() && {
     verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() },
   }),
-  title: 'Bake Again — Перевірена безглютенова випічка',
-  description:
-    'Безглютенові рецепти з точними кількостями, покроковими інструкціями та зрозумілим статусом перевірки.',
-  openGraph: {
-    type: 'website',
-    title: 'Bake Again — Перевірена безглютенова випічка',
-    description:
-      'Невелика колекція ретельно перевірених безглютенових рецептів.',
-    siteName: 'Bake Again',
-    images: [
-      {
-        url: '/share-image-v4.webp',
-        width: 1200,
-        height: 630,
-        type: 'image/webp',
-        alt: 'Наполеон із чашкою та чайником поруч із назвою Bake Again',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/share-image-v4.webp'],
-  },
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' }],
     shortcut: '/favicon.svg',
   },
 };
 
+async function requestLocale() {
+  const locale = (await headers()).get('x-bake-again-locale');
+  return isAppLocale(locale) ? locale : defaultLocale;
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const bindings = await getPersonalBindings();
+  const locale = await requestLocale();
+  const copy = getUiMessages(locale).metadata.home;
   const { domainVerification: verification } = metaConfig(bindings);
   return {
     ...baseMetadata,
+    ...copy,
+    ...sharingMetadata({ ...copy, locale }),
     ...(verification
       ? { other: { 'facebook-domain-verification': verification } }
       : {}),
@@ -76,9 +64,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const requestHeaders = await headers();
-  const requestLocale = requestHeaders.get('x-bake-again-locale');
-  const locale = isAppLocale(requestLocale) ? requestLocale : defaultLocale;
+  const locale = await requestLocale();
   const bindings = await getPersonalBindings();
   const { pixelId } = metaConfig(bindings);
 

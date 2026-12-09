@@ -1,5 +1,10 @@
 # Design system changelog
 
+## 2026-12-10 · Localized homepage previews
+
+The homepage uses Sasha’s clean Napoleon photograph. Shared links show the card
+in the page language, with a matching text alternative on Open Graph and Twitter.
+
 ## 2026-12-09 · Ingredient guides
 
 Recipe overviews and ingredient lists can link a flour option directly to its preparation guide.

@@ -1,4 +1,5 @@
 /* oxlint-disable next/no-html-link-for-pages -- native navigation matches the shared site shell */
+import { sharingMetadata } from '@/lib/seo/metadata';
 import { LessonArrival } from '@/components/lessons/lesson-arrival';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
@@ -47,10 +48,20 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   if ((await params).locale !== 'uk') return {};
-  return {
+  const copy = {
     title: 'Відеоурок «Наполеон без глютену» — 13 кроків | Bake Again',
     description:
       '13 коротких кроків: від масляної крихти й тіста до тонких шаруватих коржів і заварного крему. Крок 8 можна подивитися безкоштовно.',
+  };
+  return {
+    ...copy,
+    ...sharingMetadata({
+      ...copy,
+      locale: 'uk',
+      path: napoleonLesson.deliveryUrl,
+      image: '/media/recipes/gluten-free-napoleon/lesson-page-krok8/napoleon-rozriz-1080x1350.webp',
+      imageAlt: 'Наполеон без глютену на розрізі: тонкі коржі й заварний крем',
+    }),
     alternates: { canonical: 'https://bakeagain.com/uk/urok/napoleon' },
     referrer: 'strict-origin-when-cross-origin',
     robots: { index: true, follow: true },

@@ -76,12 +76,11 @@ async function prepareAsset(sourceFilename, outputFilename) {
 
   const relative = publishRelativePath(sourceFilename);
   let bounds = { width: maximumWidth };
-  if (relative.startsWith('images/articles/flour-blend/')) {
-    // Paired photos share the 720 px article column.
-    const paired = ['rice-flour', 'corn-flour', 'potato-starch', 'flour-layers']
-      .includes(path.basename(relative, '.webp'));
-    const limit = paired ? 720 : 960;
-    bounds = { width: limit, height: limit, fit: 'inside' };
+  if (relative.startsWith('images/articles/')) {
+    // The blog column is at most 720px. Paired flour photographs share that column.
+    const paired = relative.startsWith('images/articles/flour-blend/') &&
+      ['rice-flour', 'corn-flour', 'potato-starch', 'flour-layers'].includes(path.basename(relative, '.webp'));
+    bounds = paired ? { width: 720, height: 720, fit: 'inside' } : { width: 720 };
   } else if (relative.startsWith('media/recipes/christmas-ginger-cookies/steps/')) {
     bounds = { width: 720, height: 720, fit: 'inside' };
   }

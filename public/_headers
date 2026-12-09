@@ -16,3 +16,19 @@
 /downloads/Bake-Again-shokoladnyi-tort-z-vyshnyamy.pdf
   Content-Type: application/pdf
   X-Robots-Tag: noindex
+
+/social/bake-again-share-v4.webp
+  Content-Type: image/webp
+  X-Robots-Tag: googlebot: noindex
+
+/social/bake-again-home-uk-v5.webp
+  Content-Type: image/webp
+  X-Robots-Tag: googlebot: noindex
+
+/social/bake-again-home-es-v5.webp
+  Content-Type: image/webp
+  X-Robots-Tag: googlebot: noindex
+
+/social/bake-again-home-en-v5.webp
+  Content-Type: image/webp
+  X-Robots-Tag: googlebot: noindex
