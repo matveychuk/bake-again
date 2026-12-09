@@ -97,6 +97,7 @@ function cookIngredient(
   return {
     id: ingredient.id,
     name: ingredient.name,
+    guide: ingredient.guide,
     primary: showQuantity
       ? formatQuantity(
           locale,

@@ -47,7 +47,7 @@ export type Unit =
   | 'pinch';
 
 export type Quantity =
-  | { kind: 'exact'; value: number; unit: Unit }
+  | { kind: 'exact'; value: number; unit: Unit; display?: 'fraction' | 'unitOnly' }
   | { kind: 'range'; min: number; max: number; unit: Unit };
 
 /**
@@ -80,6 +80,7 @@ export type Duration =
   | { kind: 'minimum'; min: number; unit: 'minute' | 'hour' };
 
 export interface IngredientOption {
+  article?: { locale: RecipeLocale; path: string };
   ingredientId: string;
   name: LocalizedText;
 }

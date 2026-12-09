@@ -916,6 +916,7 @@ export const uiMessages: Record<AppLocale, UiMessages> = {
         { id: 'breakfast', label: 'На сніданок' },
         { id: 'everyday', label: 'На щодень' },
         { id: 'celebration', label: 'Для свята' },
+        { id: 'christmas', label: 'До Різдва' },
         { id: 'cottage-cheese', label: 'Із сиром' },
         { id: 'batter-on-hand', label: 'Тісто про запас' },
       ],

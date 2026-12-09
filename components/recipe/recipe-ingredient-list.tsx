@@ -1,3 +1,5 @@
+import { IngredientGuideText } from './ingredient-guide-text';
+import type { IngredientGuide } from '@/content/recipes/localized-recipe.types';
 import { cn } from '@/lib/utils';
 import type { AppLocale } from '@/lib/i18n/config';
 import { getUiMessages } from '@/lib/i18n/messages';
@@ -6,6 +8,7 @@ import styles from './recipe-ingredient-list.module.css';
 export type RecipeIngredientListItem = {
   id: string;
   name: string;
+  guide?: IngredientGuide;
   primary?: string;
   secondary?: string;
   note?: string;
@@ -76,7 +79,7 @@ export function RecipeIngredientList({
           <li key={item.id}>
             <div className={styles.copy}>
               <span>
-                {item.name}
+                <IngredientGuideText text={item.name} guide={item.guide} />
                 {item.optional ? ` (${optionalLabel})` : ''}
               </span>
               {notes.map((note) => (

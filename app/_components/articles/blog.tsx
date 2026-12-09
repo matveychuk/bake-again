@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { aboutFamilyImages, aboutPageContent } from '@/content/about';
 import { psylliumArticle } from '@/content/articles/psyllium';
+import { flourBlendArticle } from '@/content/articles/flour-blend';
 import { xanthanArticle } from '@/content/articles/xanthan-gum';
 import { localeAboutPath } from '@/lib/i18n/routes';
 import styles from './blog.module.css';
@@ -23,6 +24,12 @@ const cards = [
     description: psylliumArticle.description,
     images: [{ src: psylliumArticle.cardImage, alt: psylliumArticle.cardAlt }],
     imageCredit: 'Згенерована ілюстрація',
+  },
+  {
+    path: flourBlendArticle.path,
+    title: flourBlendArticle.title,
+    description: flourBlendArticle.description,
+    images: [{ src: flourBlendArticle.cover, alt: flourBlendArticle.coverAlt }],
   },
   {
     path: xanthanArticle.path,

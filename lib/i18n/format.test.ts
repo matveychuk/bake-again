@@ -12,6 +12,7 @@ void test('formats decimal quantities and units for every supported locale', () 
   assert.equal(formatQuantity('en', quantity), '1.5 tsp');
   assert.equal(formatQuantity('es', quantity), '1,5 cdtas.');
   assert.equal(formatQuantity('uk', quantity), '1,5 ч. л.');
+  assert.equal(formatQuantity('uk', { ...quantity, value: 0.125 }), '⅛ ч. л.');
 });
 
 void test('keeps Ukrainian cup amounts grammatical when a recipe is scaled', () => {

@@ -3,6 +3,7 @@ import type { AppLocale } from '../../lib/i18n/config.ts';
 /** Approved editorial discovery order, not measured popularity. */
 export const catalogOrder: Record<AppLocale, readonly string[]> = {
   uk: [
+    'christmas-ginger-cookies',
     'crepes',
     'gluten-free-napoleon',
     'cottage-cheese-waffles',

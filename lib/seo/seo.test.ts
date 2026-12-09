@@ -50,7 +50,7 @@ void test('published translations have unique canonical URLs, reciprocal alterna
       urls.add(canonical);
       assert.equal(Object.keys(metadata.alternates!.languages!).length, 4);
     }
-  assert.equal(urls.size, 72);
+  assert.equal(urls.size, 75);
 });
 
 void test('localized public pages expose a sharing image while recipes keep their own photo', () => {
@@ -88,11 +88,12 @@ void test('localized public pages expose a sharing image while recipes keep thei
 
 void test('sitemap contains only published canonical pages and reciprocal language links', () => {
   const entries = sitemapEntries();
-  assert.equal(entries.length, 87);
+  assert.equal(entries.length, 91);
   const articleUrls = [
     'https://bakeagain.com/uk/blog',
     'https://bakeagain.com/uk/blog/psyllium',
     'https://bakeagain.com/uk/blog/xanthan-gum',
+    'https://bakeagain.com/uk/blog/bezghliutenova-sumish-svoimy-rukamy',
   ];
   for (const url of articleUrls) {
     assert.deepEqual(entries.find((entry) => entry.url === url)?.alternatives, [

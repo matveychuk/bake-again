@@ -1,3 +1,9 @@
+.guide {
+  color: var(--color-action-primary-strong);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
 .list {
   margin: 0;
   padding: 0;

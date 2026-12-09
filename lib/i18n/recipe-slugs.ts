@@ -7,6 +7,11 @@ export const recipeSlugs: Record<string, Record<AppLocale, string>> = {
     en: 'apple-cottage-cheese-cookies',
     es: 'apple-cottage-cheese-cookies',
   },
+  'christmas-ginger-cookies': {
+    uk: 'rizdviane-imbyrne-pechyvo-bez-hliutenu',
+    en: 'christmas-ginger-cookies',
+    es: 'galletas-navidenas-de-jengibre-sin-gluten',
+  },
   'buttermilk-pancakes': {
     uk: 'bezghliutenovi-pankeiky-na-molotsi',
     en: 'buttermilk-pancakes',

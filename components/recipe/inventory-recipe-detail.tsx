@@ -304,6 +304,7 @@ export function InventoryRecipeDetail({
               title={detailTitle}
               plain={
                 isStandaloneComponent || !personalRecipe?.flourConfiguration ||
+                (locale === 'uk' && detailTitle.endsWith(' без глютену')) ||
                 (recipe.id === 'lazy-dumplings' && locale === 'es')
               }
             />

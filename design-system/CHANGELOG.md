@@ -1,5 +1,9 @@
 # Design system changelog
 
+## 2026-12-09 · Ingredient guides
+
+Recipe overviews and ingredient lists can link a flour option directly to its preparation guide.
+
 ## 2026-11-29 · Mobile collection signup
 
 Readers can subscribe to new recipes directly after the second recipe in a

@@ -188,7 +188,7 @@ void test('keeps catalogue names concise and makes gluten-free explicit on recip
       assert.doesNotMatch(detailTitle.uk, /безглютен/i);
       continue;
     }
-    assert.match(detailTitle.uk, /безглютен/i);
+    assert.match(detailTitle.uk, /безглютен|без глютену/i);
     const translationState = getRecipe(recipe.id)!.translationState;
     if (translationState.en !== 'sourceDraft')
       assert.match(detailTitle.en, /gluten-free/i);

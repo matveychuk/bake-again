@@ -66,7 +66,12 @@ const sitemap = await sitemapResponse.text();
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
-assert.equal(entries.length, 87);
+assert.equal(entries.length, 91);
+const cookiePaths = [
+  '/uk/recipes/rizdviane-imbyrne-pechyvo-bez-hliutenu',
+  '/en/recipes/christmas-ginger-cookies',
+  '/es/recipes/galletas-navidenas-de-jengibre-sin-gluten',
+];
 const isUkBlogPath = (path) => path === '/uk/blog' || path.startsWith('/uk/blog/');
 for (const entry of entries) {
   if (entry.includes('<loc>https://bakeagain.com/uk/blog')) {
@@ -109,6 +114,12 @@ for (const entry of entries) {
     assert.ok(!('datePublished' in recipe));
     for (const forbidden of ['aggregateRating', 'review', 'nutrition'])
       assert.ok(!(forbidden in recipe));
+    if (cookiePaths.includes(path)) {
+      assert.equal(recipe.prepTime, 'PT40M');
+      assert.deepEqual(recipe.image, ['https://bakeagain.com/images/recipes/christmas-ginger-cookies-3236-iced.webp']);
+      recipePages++;
+      continue;
+    }
     const expectedCrops = ['4x3', '16x9'];
     if (recipe.image.some((url) => /^\/images\/seo\/(?:lazy-dumplings|crinkle-cookies|carrot-cake|cottage-cheese-waffles|apple-fritters)-/.test(new URL(url).pathname))) {
       expectedCrops.push('1x1');
@@ -119,7 +130,7 @@ for (const entry of entries) {
     recipePages++;
   }
 }
-assert.equal(recipePages, 72);
+assert.equal(recipePages, 75);
 for (const [locale, slug] of Object.entries(slugs)) {
   const html = await (await request(`/${locale}/recipes/${slug}`)).text();
   assert.equal(

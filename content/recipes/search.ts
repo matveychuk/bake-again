@@ -8,6 +8,12 @@ export const recipeSearchMaxLength = 200;
 
 /** Editorial discovery vocabulary, never recipe facts or substitutions. */
 const dishAliases: Record<string, string[]> = {
+  'christmas-ginger-cookies': [
+    'імбирне печиво без глютену',
+    'безглютенове імбирне печиво',
+    'Christmas ginger cookies',
+    'galletas de jengibre de Navidad',
+  ],
   'crinkle-cookies': [
     'мармурове печиво',
     'печиво з тріщинами',

@@ -10,6 +10,8 @@ import type {
   YieldOption,
 } from './recipe.types.ts';
 
+export type IngredientGuide = { label: string; href: string };
+
 export type StructuredRecipeOverview = {
   difficulty: RecipeDifficulty | null;
   timing: {
@@ -19,6 +21,7 @@ export type StructuredRecipeOverview = {
   };
   yieldLabel: string | null;
   flour: string;
+  flourGuide?: IngredientGuide;
 };
 
 export type StructuredRecipeYield = {
@@ -56,6 +59,7 @@ export type StructuredRecipeTiming = {
 };
 
 export type StructuredIngredient = {
+  guide?: IngredientGuide;
   noteQuantityMentions?: StructuredRecipeStep["quantityMentions"];
   id: string;
   name: string;

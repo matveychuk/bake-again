@@ -4,6 +4,7 @@ import type { StepMediaItem } from '@/components/recipe/step-media-sequence';
 export type CookMediaItem = StepMediaItem;
 
 export type CookIngredient = {
+  guide?: import('../../content/recipes/localized-recipe.types.ts').IngredientGuide;
   id: string;
   name: string;
   primary?: string;

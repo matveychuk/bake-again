@@ -49,6 +49,7 @@ export function RecipeIngredientChecklist({
             items={section.ingredients.map((ingredient) => ({
               id: ingredient.id,
               name: ingredient.name,
+              guide: ingredient.guide,
               note: ingredient.note,
               optional: ingredient.optional,
               ...amountFor(ingredient),

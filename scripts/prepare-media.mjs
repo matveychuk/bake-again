@@ -59,11 +59,11 @@ function publishRelativePath(sourceFilename) {
     : relative;
 }
 
-function isReferenced(relative, productSource) {
+function isReferenced(relative, productSource, referencedFilenames) {
   const normalized = relative.split(path.sep).join('/');
   return (
     productSource.includes(`/${normalized}`) ||
-    productSource.includes(path.basename(normalized))
+    referencedFilenames.has(path.basename(normalized))
   );
 }
 
@@ -74,9 +74,20 @@ async function prepareAsset(sourceFilename, outputFilename) {
     return;
   }
 
+  const relative = publishRelativePath(sourceFilename);
+  let bounds = { width: maximumWidth };
+  if (relative.startsWith('images/articles/flour-blend/')) {
+    // Paired photos share the 720 px article column.
+    const paired = ['rice-flour', 'corn-flour', 'potato-starch', 'flour-layers']
+      .includes(path.basename(relative, '.webp'));
+    const limit = paired ? 720 : 960;
+    bounds = { width: limit, height: limit, fit: 'inside' };
+  } else if (relative.startsWith('media/recipes/christmas-ginger-cookies/steps/')) {
+    bounds = { width: 720, height: 720, fit: 'inside' };
+  }
   await sharp(sourceFilename)
     .rotate()
-    .resize({ width: maximumWidth, withoutEnlargement: true })
+    .resize({ ...bounds, withoutEnlargement: true })
     .webp({ quality: webpQuality, effort: 6, smartSubsample: true })
     .toFile(outputFilename);
 }
@@ -86,6 +97,15 @@ function formatMiB(bytes) {
 }
 
 const productSource = await readProductSource();
+// Helpers may build a path from a filename. Match the whole filename so that
+// apple-banana-fritters-card-v1.webp cannot select banana-fritters-card-v1.webp.
+// Fully qualified URLs identify one asset. Only relative references may need
+// the basename fallback when a helper supplies the directory.
+const relativeSource = productSource.replace(
+  /(['"`])\/(?:images|media|social)\/[\w./-]+\.(?:webp|mp4)\1/g,
+  '',
+);
+const referencedFilenames = new Set(relativeSource.match(/[\w.-]+\.(?:webp|mp4)\b/g) ?? []);
 const oldRasterReferences =
   productSource.match(
     /\/(?:images|media|social)\/[^'"`\s)]+\.(?:png|jpe?g)/gi,
@@ -107,7 +127,7 @@ if (process.argv.includes('--audit')) {
     sourceFiles.map(async (filename) => ({
       source: path.relative(projectRoot, filename),
       publicPath: `/${publishRelativePath(filename)}`,
-      referenced: isReferenced(publishRelativePath(filename), productSource),
+      referenced: isReferenced(publishRelativePath(filename), productSource, referencedFilenames),
       bytes: (await fs.stat(filename)).size,
     })),
   );
@@ -135,7 +155,7 @@ let generatedCount = 0;
 let skippedCount = 0;
 for (const sourceFilename of sourceFiles) {
   const relative = publishRelativePath(sourceFilename);
-  if (!isReferenced(relative, productSource)) {
+  if (!isReferenced(relative, productSource, referencedFilenames)) {
     skippedCount += 1;
     continue;
   }

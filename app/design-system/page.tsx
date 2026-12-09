@@ -765,6 +765,10 @@ export default function DesignSystemPage() {
                   locale="en"
                 />
                 <RecipeOverview
+                  content={getRecipeContent('christmas-ginger-cookies', 'uk')}
+                  locale="uk"
+                />
+                <RecipeOverview
                   content={getRecipeContent('apple-charlotte', 'es')}
                   locale="es"
                 />

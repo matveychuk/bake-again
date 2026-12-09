@@ -6,6 +6,7 @@ export const recipeCollectionIds = [
   'breakfast',
   'everyday',
   'celebration',
+  'christmas',
   'cottage-cheese',
   'batter-on-hand',
 ] as const;
@@ -37,6 +38,11 @@ export const recipeCollections: readonly RecipeCollection[] = [
     id: 'celebration',
     coverRecipeId: 'gluten-free-napoleon',
     title: { uk: 'Для свята', en: 'For a celebration', es: 'Para una celebración' },
+  },
+  {
+    id: 'christmas',
+    coverRecipeId: 'christmas-ginger-cookies',
+    title: { uk: 'До Різдва', en: 'For Christmas', es: 'Para Navidad' },
   },
   {
     id: 'cottage-cheese',

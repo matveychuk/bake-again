@@ -63,12 +63,24 @@ function usesSpoonWeightTable(name: string) {
 }
 
 void test('keeps managed dry ingredients gram-first across every recipe', () => {
+  const cookieMeasures = {
+    'xanthan-gum': { value: 0.5, unit: 'tsp', display: 'fraction', grams: 1.5 },
+    'baking-soda': { value: 1, unit: 'tsp', grams: 6 },
+    salt: { value: 1, unit: 'pinch', display: 'unitOnly', grams: 2 },
+  };
   for (const document of recipeDocuments) {
     const recipe = getRecipeContent(document.recipe.id, 'en');
     assert(recipe);
     for (const ingredient of recipe.ingredientSections.flatMap(
       (section) => section.ingredients,
     )) {
+      // These cookie measurements are written spoon-first, with grams alongside.
+      if (document.recipe.id === 'christmas-ginger-cookies' && Object.hasOwn(cookieMeasures, ingredient.id)) {
+        const { grams, ...base } = cookieMeasures[ingredient.id as keyof typeof cookieMeasures];
+        assert.deepEqual(ingredient.quantity.base, { kind: 'exact', ...base });
+        assert.deepEqual(ingredient.quantity.equivalent, { kind: 'exact', value: grams, unit: 'g' });
+        continue;
+      }
       // Sasha measures this spoonful directly and keeps it in teaspoons throughout.
       if (document.recipe.id === 'eclairs' && ingredient.id === 'powdered-sugar') {
         assert.deepEqual(ingredient.quantity.base, { kind: 'exact', value: 1, unit: 'tsp' });

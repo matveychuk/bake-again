@@ -10,6 +10,7 @@ import {
 import { getLocalizedRecipePath } from '../i18n/routes.ts';
 import { absoluteUrl } from './site.ts';
 import { blogPath, psylliumArticle } from '../../content/articles/psyllium.ts';
+import { flourBlendArticle } from '../../content/articles/flour-blend.ts';
 import { xanthanArticle } from '../../content/articles/xanthan-gum.ts';
 
 const xmlEscape = (value: string) =>
@@ -27,7 +28,7 @@ function withDefaultLanguage(alternatives: { locale: string; url: string }[]) {
 export function sitemapEntries() {
   const locales = supportedLocales.filter(isUiLocalePublishable);
   return [
-    ...[blogPath, psylliumArticle.path, xanthanArticle.path].map((path) => ({
+    ...[blogPath, psylliumArticle.path, xanthanArticle.path, flourBlendArticle.path].map((path) => ({
       url: absoluteUrl(path),
       lastmod: null,
       alternatives: [{ locale: 'uk', url: absoluteUrl(path) }],

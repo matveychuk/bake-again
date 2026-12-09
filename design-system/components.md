@@ -558,6 +558,9 @@ variation.
 
 - `RecipeIngredientList` owns the read-only name, amount, equivalent and note layout used
   by recipe detail, per-step Cook quantities and the Cook ingredients drawer.
+- An ingredient option may link its name to a guide in the same language. The flour
+  overview and the ingredient list use the same underlined link, while the quantity and
+  the other option stay plain text. The ginger-cookie overview demonstrates this pattern.
 - Use `full` for recipe/drawer lists and `compact` inside a Cook step. Interactive shopping
   selection remains in the shared drawer and composes its own controls around canonical
   ingredient data.

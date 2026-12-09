@@ -98,9 +98,11 @@ export function formatUnit(
   unit: Unit,
   value: number,
 ): string {
-  if (locale === 'uk' && unit === 'cup') {
+  if (locale === 'uk' && (unit === 'cup' || unit === 'pinch')) {
     const form = new Intl.PluralRules('uk').select(value);
-    return form === 'one' ? 'склянка' : form === 'many' ? 'склянок' : 'склянки';
+    if (form === 'one') return unitLabels.uk[unit].one;
+    if (form === 'many') return unitLabels.uk[unit].other;
+    return unit === 'cup' ? 'склянки' : 'дрібки';
   }
   return unitLabels[locale][unit][pluralForm(locale, value)];
 }
@@ -117,7 +119,16 @@ export function formatQuantity(
     }
     return `${formatNumber(locale, quantity.min)}–${formatNumber(locale, quantity.max)} ${formatUnit(locale, quantity.unit, quantity.max)}`;
   }
-  return `${formatNumber(locale, quantity.value)} ${formatUnit(locale, quantity.unit, quantity.value)}`;
+  const unit = formatUnit(locale, quantity.unit, quantity.value);
+  if (quantity.display === 'unitOnly' && quantity.value === 1) return unit;
+  const fractions: Partial<Record<number, string>> = { 0.25: '¼', 0.5: '½' };
+  if (quantity.display === 'fraction' && fractions[quantity.value]) {
+    return `${fractions[quantity.value]} ${unit}`;
+  }
+  const amount = quantity.unit === 'tsp' && quantity.value === 0.125
+    ? '⅛'
+    : formatNumber(locale, quantity.value);
+  return `${amount} ${unit}`;
 }
 
 export function formatDuration(locale: AppLocale, duration: Duration): string {

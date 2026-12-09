@@ -8,6 +8,7 @@ import { bananaBreadRecipe } from './banana-bread.recipe.ts';
 import { bananaFrittersRecipe } from './banana-fritters.recipe.ts';
 import { buttermilkPancakesRecipe } from './buttermilk-pancakes.recipe.ts';
 import { carrotCakeRecipe } from './carrot-cake.recipe.ts';
+import { christmasGingerCookiesRecipe } from './christmas-ginger-cookies.recipe.ts';
 import { cinnamonRollsRecipe } from './cinnamon-rolls.recipe.ts';
 import { cottageCheeseWafflesRecipe } from './cottage-cheese-waffles.recipe.ts';
 import { crepesRecipe } from './crepes.recipe.ts';
@@ -26,7 +27,7 @@ import { glutenFreeNapoleonRecipe } from './gluten-free-napoleon.recipe.ts';
 import { lazyDumplingsRecipe } from './lazy-dumplings.recipe.ts';
 import { plumCakeRecipe } from './plum-cake.recipe.ts';
 import { pruneCakeRecipe } from './prune-cake.recipe.ts';
-import type { Recipe } from './recipe.types.ts';
+import type { IngredientLine, Recipe } from './recipe.types.ts';
 import type { AppLocale } from '../../lib/i18n/config.ts';
 import { formatDuration } from '../../lib/i18n/format.ts';
 import type {
@@ -73,6 +74,7 @@ export const recipes: readonly Recipe[] = [
   vanillaButtercreamRecipe,
   appleCottageCheeseCookiesRecipe,
   buttermilkPancakesRecipe,
+  christmasGingerCookiesRecipe,
 ];
 
 export function getRecipe(recipeId: string, _locale?: AppLocale): Recipe | null {
@@ -106,11 +108,20 @@ function planningNote(
     : null;
 }
 
+function ingredientGuide(line: IngredientLine | undefined, locale: AppLocale) {
+  const option = line?.options.find((item) => item.article?.locale === locale);
+  const href = option?.article?.path;
+  return option && href ? { label: option.name[locale], href } : undefined;
+}
+
 /** Pure localized projection. IDs, amounts, phases and media are read from Recipe once. */
 export function projectRecipeContent(
   recipe: Recipe,
   locale: AppLocale,
 ): StructuredRecipeContent {
+  const flourLine = recipe.ingredientSections
+    .flatMap((section) => section.lines)
+    .find((line) => line.id === recipe.flourConfiguration?.commercialMixLineId);
   const y = recipe.yield.default;
   const geometry = recipe.geometry.default;
   const timing: StructuredRecipeTiming = {
@@ -158,6 +169,7 @@ export function projectRecipeContent(
         planningNote: planningNote(timing, locale),
       },
       yieldLabel: y.count.kind === 'unknown' ? null : y.label[locale],
+      flourGuide: ingredientGuide(flourLine, locale),
       flour: recipe.discovery.flourSummary?.[locale] ?? '',
     },
     yield:
@@ -197,6 +209,7 @@ export function projectRecipeContent(
           ingredientId: option.ingredientId,
           name: option.name[locale],
         })),
+        guide: ingredientGuide(line, locale),
         choose: line.choose,
         quantity: line.quantity,
         optional: line.optional,

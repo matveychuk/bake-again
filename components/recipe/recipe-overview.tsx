@@ -3,6 +3,7 @@ import type { AppLocale } from '@/lib/i18n/config';
 import { formatElapsedMinutes } from '@/lib/i18n/format';
 import { getUiMessages } from '@/lib/i18n/messages';
 import { EvidenceBadge } from './evidence-badge';
+import { IngredientGuideText } from './ingredient-guide-text';
 import { RecipeFacts } from './recipe-facts';
 import styles from './recipe-overview.module.css';
 
@@ -105,7 +106,7 @@ export function RecipeOverview({
         <dl className={styles.flour}>
           <div>
             <dt>{messages.flour}</dt>
-            <dd>{overview?.flour || messages.toConfirm}</dd>
+            <dd><IngredientGuideText text={overview?.flour || messages.toConfirm} guide={overview?.flourGuide} /></dd>
           </div>
         </dl>
       ) : null}
