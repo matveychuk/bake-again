@@ -156,7 +156,7 @@ for (const entry of entries) {
       assert.ok(!(forbidden in recipe));
     if (cookiePaths.includes(path)) {
       assert.equal(recipe.prepTime, 'PT40M');
-      assert.deepEqual(recipe.image, ['https://bakeagain.com/images/recipes/christmas-ginger-cookies-3236-iced.webp']);
+      assert.deepEqual(recipe.image, ['https://bakeagain.com/images/recipes/christmas-ginger-cookies-hero-v2.webp']);
       recipePages++;
       continue;
     }

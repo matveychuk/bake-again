@@ -42,11 +42,6 @@ function ingredient(
 
 const sourceId = 'author-recipe-2026-12-08';
 const tested: Provenance = { state: 'tested', sourceIds: [sourceId] };
-const fullBatch: Provenance = {
-  state: 'calculated',
-  sourceIds: [sourceId],
-  note: 'Кількості подвоєно з авторського запису на пів порції. Вихід 50 штук зазначила Саша.',
-};
 const title = localized(
   'Різдвяне імбирне печиво без глютену',
   'Gluten-free Christmas gingerbread cookies',
@@ -90,7 +85,7 @@ export const christmasGingerCookiesRecipe = {
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-12-09',
+    dateModified: '2026-12-10',
     dateModifiedVersionId: 'christmas-ginger-cookies-v4',
     cookTimeMinutes: null,
     recipeCuisine: { uk: null, en: null, es: null },
@@ -108,11 +103,11 @@ export const christmasGingerCookiesRecipe = {
   categoryIds: [],
   situationIds: [],
   difficulty: 'easy',
-  baseProvenance: fullBatch,
+  baseProvenance: tested,
   evidenceExplanation: localized(
-    'Кількості перераховано на одне ціле яйце. Я пекла це печиво і на Schär Mix B, і на домашній суміші. Різниці в готовому печиві не помітила.',
-    'I’ve scaled the quantities to use one whole egg. I’ve baked these cookies with both Schär Mix B and my homemade flour blend. I couldn’t tell the finished cookies apart.',
-    'He ajustado las cantidades para usar un huevo entero. He hecho estas galletas tanto con Schär Mix B como con mi mezcla casera de harinas. Una vez horneadas, no he notado diferencia.',
+    'Я пекла це печиво і на Schär Mix B, і на домашній суміші. Різниці в готовому печиві не помітила.',
+    'I’ve baked these cookies with both Schär Mix B and my homemade flour blend. I couldn’t tell the finished cookies apart.',
+    'He hecho estas galletas tanto con Schär Mix B como con mi mezcla casera de harinas. Una vez horneadas, no he notado diferencia.',
   ),
   translationReview: {
     date: '2026-12-09',
@@ -188,7 +183,7 @@ export const christmasGingerCookiesRecipe = {
       label: localized('50 штук', '50 cookies', '50 galletas'),
       count: { kind: 'exact', value: 50 },
       unit: 'cookie',
-      provenance: { state: 'authorGuidance', sourceIds: [sourceId] },
+      provenance: tested,
       availability: 'default',
     },
     alternatives: [],
@@ -584,12 +579,13 @@ export const christmasGingerCookiesRecipe = {
   storage: null,
   makeAhead: null,
   heroMediaId: 'cookies-plate',
+  cardMediaId: 'cookies-plate',
   media: [
     {
       id: 'cookies-plate',
       type: 'image',
       usage: ['hero', 'card'],
-      path: '/images/recipes/christmas-ginger-cookies-3236-iced.webp',
+      path: '/images/recipes/christmas-ginger-cookies-hero-v2.webp',
       alt: localized(
         'Тарілка імбирного печива. Попереду — ялинка, дзвіночок і чоловічок із кольоровою глазур’ю.',
         'A plate of gingerbread cookies. At the front, a tree, a bell and a gingerbread figure are decorated with coloured icing.',
@@ -703,7 +699,7 @@ export const christmasGingerCookiesRecipe = {
       id: sourceId,
       file: 'content/recipes/christmas-ginger-cookies.recipe.ts',
       locator:
-        '08.12.2026 Саша підтвердила початковий запис на пів порції та 30 хвилин активної роботи для нього. 09.12.2026 вона уточнила повну порцію з одним яйцем, вихід 50 штук, товщину розкачування, заміс руками й додавання води за потреби. Саша підтвердила 40 хвилин активної роботи, випікання за 200 °C протягом 8–10 хвилин, 1–2 столові ложки води за потреби та повторне розкачування обрізків без додаткового борошна. Пекла на Schär Mix B і на домашній суміші та не помітила різниці в готовому печиві. Авторське фото IMG_3236 від 06.12.2026. Глазур на трьох передніх фігурках додано цифровим редагуванням, погодженим Сашею.',
+        '08.12.2026 Саша підтвердила початковий запис на пів порції та 30 хвилин активної роботи для нього. 09.12.2026 вона уточнила повну порцію з одним яйцем, вихід 50 штук, товщину розкачування, заміс руками й додавання води за потреби. Саша підтвердила 40 хвилин активної роботи, випікання за 200 °C протягом 8–10 хвилин, 1–2 столові ложки води за потреби та повторне розкачування обрізків без додаткового борошна. Пекла на Schär Mix B і на домашній суміші та не помітила різниці в готовому печиві. 10.12.2026 Саша підтвердила, що спекла останню партію за пропорціями цієї повної порції. Авторське фото IMG_3236 від 06.12.2026. Для обкладинки й картки Саша надала оновлене фото Rizdviane-pechyvo-hero.png 10.12.2026. Глазур на трьох передніх фігурках додано цифровим редагуванням, погодженим Сашею.',
     },
   ],
   contentGaps: [
