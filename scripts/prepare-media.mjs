@@ -83,6 +83,9 @@ async function prepareAsset(sourceFilename, outputFilename) {
     bounds = paired ? { width: 720, height: 720, fit: 'inside' } : { width: 720 };
   } else if (relative.startsWith('media/recipes/christmas-ginger-cookies/steps/')) {
     bounds = { width: 720, height: 720, fit: 'inside' };
+  } else if (relative.startsWith('media/recipes/banana-bread/author/')) {
+    // Keep detail and Cook Mode photos sharp at twice their display width.
+    bounds = { width: 960, height: 720, fit: 'cover' };
   } else if (relative === 'images/recipes/milk-pancakes-powder-linen-v1.webp') {
     bounds = { width: 1200 };
   } else if (relative.startsWith('media/recipes/pancakes/steps/')) {

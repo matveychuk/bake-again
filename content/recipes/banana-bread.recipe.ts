@@ -21,9 +21,9 @@ export const bananaBreadRecipe = {
     uk: 'Безглютеновий банановий хліб',
   },
   summary: {
-    en: 'Banana bread with walnuts and raisins.',
-    es: 'Pan de plátano con nueces y pasas.',
-    uk: 'Банановий хліб із горіхами й родзинками.',
+    en: 'I use three very ripe, dark-speckled bananas for this loaf. Walnuts and raisins go into the batter, made with Schär Mix B Bread.',
+    es: 'Para este bizcocho uso tres plátanos muy maduros, con manchas oscuras en la piel. Preparo la masa con la mezcla Schär Mix B Bread y le añado nueces y pasas.',
+    uk: 'Для цього кексу беру три дуже стиглі банани з темними плямами на шкірці. До тіста на суміші Schär Mix B Bread додаю волоські горіхи й родзинки.',
   },
   categoryIds: [],
   situationIds: [],
@@ -293,9 +293,9 @@ export const bananaBreadRecipe = {
             {
               ingredientId: 'flour',
               name: {
-                en: 'Schär Mix B Bread flour',
-                es: 'Harina Schär Mix B Bread',
-                uk: 'Борошно Schär Mix B Bread',
+                en: 'Schär Mix B Bread flour blend',
+                es: 'Mezcla de harina Schär Mix B Bread',
+                uk: 'Борошняна суміш Schär Mix B Bread',
               },
             },
           ],
@@ -454,7 +454,7 @@ export const bananaBreadRecipe = {
       instruction: {
         en: 'Preheat the oven to 200°C. Grease a loaf tin or line it with parchment. Beat the softened butter and sugar until pale and fluffy.',
         es: 'Precalienta el horno a 200°C. Engrasa un molde alargado o fórralo con papel de horno. Bate la mantequilla blanda con el azúcar hasta obtener una mezcla clara y esponjosa.',
-        uk: 'Увімкніть духовку на 200°C. Форму для кексу змастіть маслом або застеліть пергаментом. Збийте м’яке масло з цукром до світлої пишної маси.',
+        uk: 'Розігрійте духовку до 200 °C. Прямокутну форму для кексу змастіть маслом або застеліть пергаментом. Збивайте м’яке масло з цукром, доки маса не посвітлішає і не стане пишною.',
       },
       ingredientLineIds: ['butter', 'sugar'],
       technique: {
@@ -471,7 +471,6 @@ export const bananaBreadRecipe = {
           },
         ],
       },
-      mediaIds: ['butter-and-sugar'],
       equipmentIds: ['parchment'],
       temperature: {
         value: 200,
@@ -484,12 +483,12 @@ export const bananaBreadRecipe = {
       title: {
         en: 'Add the bananas and eggs',
         es: 'Añade los plátanos y los huevos',
-        uk: 'Додайте банани й яйця',
+        uk: 'Розімніть банани й додайте до масла',
       },
       instruction: {
         en: 'Mash the bananas with a fork, leaving small pieces. Add to the butter mixture with the eggs and vanilla and mix.',
         es: 'Machaca los plátanos con un tenedor, dejando trozos pequeños. Añádelos a la mezcla de mantequilla con los huevos y la vainilla y mezcla.',
-        uk: 'Розімніть банани виделкою, залишаючи невеликі шматочки. Додайте до масляної основи разом із яйцями та ваніллю й перемішайте.',
+        uk: 'Зніміть шкірку й розімніть банани виделкою. Дрібні шматочки можна залишити. Додайте банани, яйця й ваніль до збитого масла та перемішайте.',
       },
       ingredientLineIds: ['bananas', 'eggs', 'vanilla'],
       guidance: [],
@@ -506,20 +505,20 @@ export const bananaBreadRecipe = {
           },
         ],
       },
-      mediaIds: ['mashed-bananas'],
+      mediaIds: ['ripe-bananas', 'mashed-bananas'],
       equipmentIds: ['fork'],
     },
     {
       id: 'combine-dry-ingredients',
       title: {
-        en: 'Mix the batter',
-        es: 'Mezcla la masa',
-        uk: 'Замісіть тісто',
+        en: 'Fold in the flour, walnuts and raisins',
+        es: 'Incorpora la harina, las nueces y las pasas',
+        uk: 'Вмішайте борошно, горіхи й родзинки',
       },
       instruction: {
         en: 'Mix the flour, baking powder and salt separately. Fold into the banana mixture just until no dry patches remain. Add the walnuts and raisins. Transfer to the tin, filling it no more than three quarters full, and level the top.',
         es: 'Mezcla aparte la harina, la levadura química y la sal. Incorpóralas con una espátula a la mezcla de plátano solo hasta que no queden zonas secas. Añade las nueces y las pasas. Llena el molde como máximo hasta tres cuartos de su capacidad y alisa la superficie.',
-        uk: 'Окремо змішайте борошно, розпушувач і сіль. Вмішайте лопаткою в бананову масу лише до зникнення сухих ділянок. Додайте горіхи й родзинки. Перекладіть у форму, заповнивши її не більш ніж на три чверті, та розрівняйте.',
+        uk: 'Змішайте борошняну суміш із розпушувачем і сіллю. Лопаткою вмішайте її в бананову масу. Щойно зникне сухе борошно, додайте горіхи й родзинки. Викладіть тісто у форму не більш ніж на три чверті її висоти й розрівняйте верх.',
       },
       ingredientLineIds: [
         'flour',
@@ -535,7 +534,7 @@ export const bananaBreadRecipe = {
           text: {
             en: 'For more flavour, toast the walnuts in a dry pan and let them cool before adding.',
             es: 'Para dar más aroma, tuesta las nueces en una sartén seca y deja que se enfríen antes de añadirlas.',
-            uk: 'Для виразнішого аромату горіхи можна підсушити на сухій пательні й остудити перед додаванням.',
+            uk: 'Для виразнішого аромату горіхи можна підсушити на сухій пательні. Дайте їм охолонути, перш ніж додавати в тісто.',
           },
         },
       ],
@@ -570,14 +569,14 @@ export const bananaBreadRecipe = {
       instruction: {
         en: 'Bake at 200°C for 40 minutes. Test the centre with a skewer: moist crumbs are fine, but there should be no wet batter.',
         es: 'Hornea a 200°C durante 40 minutos. Comprueba el centro con una brocheta: puede salir con migas húmedas, pero no con masa cruda.',
-        uk: 'Випікайте при 200°C протягом 40 хвилин. Перевірте центр шпажкою: вологі крихти допустимі, сирого тіста бути не повинно.',
+        uk: 'Випікайте 40 хвилин за температури 200 °C. Устроміть шпажку в середину хлібини. Кілька вологих крихт на ній — це нормально. Якщо є сліди сирого тіста, хліб ще не готовий.',
       },
       ingredientLineIds: [],
       guidance: [],
       cook: {
         ingredients: [],
       },
-      mediaIds: ['doneness-skewer'],
+      mediaIds: ['baked-loaf'],
       temperature: {
         value: 200,
         unit: 'C',
@@ -595,7 +594,7 @@ export const bananaBreadRecipe = {
       instruction: {
         en: 'Leave in the tin for 10 minutes, then remove and cool completely on a rack so the crumb does not compress when sliced.',
         es: 'Deja reposar en el molde durante 10 minutos, desmolda y enfría por completo sobre una rejilla para que la miga no se aplaste al cortar.',
-        uk: 'Залиште у формі на 10 хвилин, потім вийміть і повністю остудіть на решітці. Так хліб не зминатиметься під час нарізання.',
+        uk: 'Залиште хліб у формі на 10 хвилин. Потім перекладіть на решітку й дайте повністю охолонути, щоб м’якуш не зім’явся під ножем.',
       },
       ingredientLineIds: [],
       guidance: [],
@@ -615,29 +614,31 @@ export const bananaBreadRecipe = {
     {
       id: 'banana-bread-hero',
       type: 'image',
-      path: '/images/recipes/banana-bread-card-v1.webp',
-      usage: ['hero'],
+      path: '/images/recipes/banana-bread-slices-3144.webp',
+      usage: ['hero', 'card'],
       alt: {
-        en: 'Gluten-free banana bread with walnuts and raisins, sliced on a warm neutral surface',
-        es: 'Pan de plátano sin gluten con nueces y pasas, cortado sobre una superficie neutra cálida',
-        uk: 'Безглютеновий банановий хліб із горіхами та родзинками, нарізаний на теплому нейтральному тлі',
+        en: 'Two slices of banana bread on a plate with banana rounds',
+        es: 'Dos rebanadas de pan de plátano en un plato con rodajas de plátano',
+        uk: 'Дві скибки бананового хліба на тарілці поруч із кружальцями банана',
       },
     },
     {
-      id: 'butter-and-sugar',
+      id: 'ripe-bananas',
       type: 'image',
-      path: '/media/recipes/banana-bread/selected/step-02-butter-sugar-v1.webp',
+      path: '/media/recipes/banana-bread/author/ripe-bananas-3110.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Pale fluffy butter and sugar mixture in a bowl',
-        es: 'Mezcla clara y esponjosa de mantequilla y azúcar en un bol',
-        uk: 'Світла пишна маса з масла й цукру в мисці',
+        en: 'Ripe bananas with large dark patches on the yellow skins',
+        es: 'Plátanos maduros con manchas oscuras en la piel amarilla',
+        uk: 'Стиглі банани з великими темними плямами на жовтій шкірці',
       },
     },
     {
       id: 'mashed-bananas',
       type: 'image',
-      path: '/media/recipes/banana-bread/selected/step-03-mashed-bananas-v1.webp',
+      path: '/media/recipes/banana-bread/author/mashed-bananas-3112.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
         en: 'Mashed bananas with small soft pieces',
@@ -648,34 +649,37 @@ export const bananaBreadRecipe = {
     {
       id: 'batter-in-tin',
       type: 'image',
-      path: '/media/recipes/banana-bread/selected/step-05-batter-in-tin-v1.webp',
+      path: '/media/recipes/banana-bread/author/batter-in-tin-3119.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Banana batter with walnuts and raisins in a parchment-lined tin',
-        es: 'Masa de plátano con nueces y pasas en un molde forrado con papel',
-        uk: 'Бананове тісто з горіхами й родзинками у формі, вистеленій пергаментом',
+        en: 'Banana batter spread evenly in a rectangular tin lined with baking parchment',
+        es: 'Masa de plátano repartida en un molde rectangular forrado con papel de horno',
+        uk: 'Бананове тісто, розрівняне у прямокутній формі з пергаментом',
       },
     },
     {
-      id: 'doneness-skewer',
+      id: 'baked-loaf',
       type: 'image',
-      path: '/media/recipes/banana-bread/selected/step-06-doneness-skewer-v1.webp',
+      path: '/media/recipes/banana-bread/author/baked-loaf-3127.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Golden banana loaf with a skewer in the centre',
-        es: 'Pan de plátano dorado con una brocheta en el centro',
-        uk: 'Рум’яний банановий хліб зі шпажкою в центрі',
+        en: 'Banana loaf in the oven with a browned crust and a crack along the top',
+        es: 'Pan de plátano en el horno, con la corteza dorada y una grieta a lo largo',
+        uk: 'Банановий хліб у духовці з рум’яною скоринкою і поздовжньою тріщиною',
       },
     },
     {
       id: 'cooled-sliced-loaf',
       type: 'image',
-      path: '/media/recipes/banana-bread/selected/step-07-cooled-sliced-loaf-v1.webp',
+      path: '/media/recipes/banana-bread/author/sliced-loaf-3143.webp',
+      fit: 'cover',
       usage: ['step'],
       alt: {
-        en: 'Cooled banana bread with a cut slice showing walnuts and raisins',
-        es: 'Pan de plátano frío con una rebanada que muestra nueces y pasas',
-        uk: 'Остиглий банановий хліб із відрізаною скибкою, горіхами й родзинками у м’якуші',
+        en: 'Banana loaf cut open on a wooden board, with a slice in front',
+        es: 'Pan de plátano cortado sobre una tabla de madera, con una rebanada delante',
+        uk: 'Розрізана хлібина на дерев’яній дошці, перед нею відрізана скибка',
       },
     },
   ],
@@ -687,6 +691,11 @@ export const bananaBreadRecipe = {
       locator:
         'Recipe Archive · Банановий хліб; author-reviewed timing and method',
     },
+    {
+      id: 'banana-bread-author-photos',
+      file: 'media/recipes/banana-bread/originals/',
+      locator: 'Hero and card: IMG_3144. Process photos: IMG_3110, IMG_3112, IMG_3119, IMG_3127 and IMG_3143.',
+    },
   ],
   contentGaps: [],
   presentation: 'concise',
@@ -697,7 +706,7 @@ export const bananaBreadRecipe = {
   },
   searchMetadata: {
     datePublished: null,
-    dateModified: '2026-09-27',
+    dateModified: '2026-12-10',
     cookTimeMinutes: 40,
     recipeCuisine: {
       uk: null,
@@ -728,7 +737,7 @@ export const bananaBreadRecipe = {
     },
     collectionIds: ['everyday'],
     catalogue: true,
-    imageKind: 'generated-preview',
+    imageKind: 'edited-author-photo',
     sourceTitle: 'Банановий хліб',
     launchPriority: 'Medium',
     heroCandidate: 'Possible',
@@ -740,30 +749,29 @@ export const bananaBreadRecipe = {
           '3 дуже спілих банана\n1/2 чашки масла кімнатної температури\n3/4 чашки цукру\n2 великих яйця\n1,5 чашки борошна\n1 ч. л. розпушувача\n1/2 ч. л. солі\n1/2 ч. л. ванілі\n1 чашка горіхів\n1 чашка ізюму',
       },
     ],
-    needsBeforePublishing:
-      'Record difficulty and timing; add the preparation method; approve or replace the generated photo.',
+    needsBeforePublishing: '',
   },
   translationReview: {
-    date: '2026-11-01',
+    date: '2026-12-10',
     reviewer: 'implementation',
     scope:
-      'ID-aligned transfer and semantic comparison of existing UK/EN/ES recipe text; not separate author approval',
+      'Reviewed existing UK/EN/ES copy, photo descriptions and search presentation against the recorded recipe and author photographs.',
   },
   seo: {
     uk: {
-      title: 'Безглютеновий банановий хліб',
+      title: 'Банановий хліб без глютену з горіхами й родзинками',
       description:
-        'Безглютеновий банановий хліб із волоськими горіхами й родзинками. Інгредієнти, пропорції та покрокове приготування домашньої випічки.',
+        'Спечіть банановий хліб із трьох стиглих бананів, 180 г суміші Schär Mix B Bread, волоських горіхів і родзинок. Випікання займає 40 хвилин за температури 200 °C.',
     },
     en: {
-      title: 'Gluten-free banana bread',
+      title: 'Gluten-free banana bread with walnuts and raisins',
       description:
-        'Gluten-free banana bread with walnuts and raisins. Ingredient quantities and step-by-step instructions for a homemade banana loaf.',
+        'Bake one loaf with three very ripe bananas, 180 g of Schär Mix B Bread, walnuts and raisins. It takes 40 minutes in the oven at 200°C.',
     },
     es: {
-      title: 'Pan de plátano sin gluten',
+      title: 'Pan de plátano sin gluten con nueces y pasas',
       description:
-        'Pan de plátano sin gluten con nueces y pasas. Ingredientes, cantidades y preparación paso a paso de este bizcocho casero.',
+        'Prepara un bizcocho con tres plátanos muy maduros, 180 g de mezcla Schär Mix B Bread, nueces y pasas. Se hornea en 40 minutos a 200 °C.',
     },
   },
   routeSlug: 'banana-bread',

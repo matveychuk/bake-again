@@ -80,8 +80,9 @@
   },
   "banana-bread": {
     "file": "content/recipes/banana-bread.recipe.ts",
-    "date": "2026-09-27",
-    "commit": "eed65f7"
+    "date": "2026-12-10",
+    "versionId": "banana-bread-source-v1",
+    "evidence": "Replaced the generated hero and step illustrations with photographs from the author's bake and revised the recipe and search copy."
   },
   "lazy-dumplings": {
     "file": "content/recipes/lazy-dumplings.recipe.ts",

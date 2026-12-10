@@ -161,7 +161,7 @@ for (const entry of entries) {
       continue;
     }
     const expectedCrops = ['4x3', '16x9'];
-    if (recipe.image.some((url) => /^\/images\/seo\/(?:milk-pancakes|lazy-dumplings|crinkle-cookies|carrot-cake|cottage-cheese-waffles|apple-fritters)-/.test(new URL(url).pathname))) {
+    if (recipe.image.some((url) => /^\/images\/seo\/(?:milk-pancakes|banana-bread|lazy-dumplings|crinkle-cookies|carrot-cake|cottage-cheese-waffles|apple-fritters)-/.test(new URL(url).pathname))) {
       expectedCrops.push('1x1');
     }
     assert.equal(recipe.image.length, expectedCrops.length, path);

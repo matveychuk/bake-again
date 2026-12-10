@@ -99,6 +99,14 @@ const dishAliases: Record<string, string[]> = {
     'fritters',
     'tortitas',
   ],
+  'banana-bread': [
+    'банановий хліб без глютену',
+    'банановий кекс зі стиглих бананів',
+    'безглютеновий банановий кекс',
+    'banana loaf',
+    'bizcocho de plátano sin gluten',
+    'pan de banana',
+  ],
   'apple-banana-fritters': [
     'оладки',
     'оладка',

@@ -12,8 +12,8 @@ Keep only website source assets under `media/web-source/`, mirroring their publi
 paths. Reference the generated `.webp` URL from product code. For example:
 
 ```text
-media/web-source/images/recipes/banana-bread-card-v1.png
-  -> /images/recipes/banana-bread-card-v1.webp
+media/web-source/images/recipes/banana-bread-slices-3144.jpg
+  -> /images/recipes/banana-bread-slices-3144.webp
 ```
 
 `npm run media:prepare` generates referenced assets in `public/`, caps raster width

@@ -215,17 +215,22 @@
     ]
   },
   "banana-bread": {
-    "source": "/images/recipes/banana-bread-card-v1.webp",
+    "source": "/images/recipes/banana-bread-slices-3144.webp",
     "images": [
       {
-        "url": "/images/seo/banana-bread-4x3.webp",
+        "url": "/images/seo/banana-bread-3144-4x3.webp",
         "width": 1200,
         "height": 900
       },
       {
-        "url": "/images/seo/banana-bread-16x9.webp",
+        "url": "/images/seo/banana-bread-3144-16x9.webp",
         "width": 1200,
         "height": 675
+      },
+      {
+        "url": "/images/seo/banana-bread-3144-1x1.webp",
+        "width": 1200,
+        "height": 1200
       }
     ]
   },
