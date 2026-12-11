@@ -111,7 +111,9 @@ void test('every recipe has unique localized canonical slugs and old aliases ret
             `/${locale}/recipes/${slug}/cook?mode=scale&scale=2#step`,
             target,
           ),
-          `${getLocalizedRecipePath(recipe.id, target, '/cook')}?mode=scale&scale=2#step`,
+          recipe.publicationStatus === 'published' && recipe.translationState[target] !== 'reviewed'
+            ? `/${target}`
+            : `${getLocalizedRecipePath(recipe.id, target, '/cook')}?mode=scale&scale=2#step`,
         );
     }
   }

@@ -159,5 +159,23 @@
     "date": "2026-11-28",
     "versionId": "condensed-milk-cream-v1",
     "evidence": "Author-confirmed buttercream method and amounts for the photographed profiteroles."
+  },
+  "crepes-nalysnyky": {
+    "file": "content/recipes/crepes-nalysnyky.recipe.ts",
+    "date": "2026-12-12",
+    "versionId": "crepes-nalysnyky-v2",
+    "evidence": "Author-approved publication of the reviewed recipe on 12 December 2026."
+  },
+  "crepes-sushi": {
+    "file": "content/recipes/crepes-sushi.recipe.ts",
+    "date": "2026-12-12",
+    "versionId": "crepes-sushi-v2",
+    "evidence": "Author-approved publication of the reviewed recipe on 12 December 2026."
+  },
+  "salted-salmon": {
+    "file": "content/recipes/salted-salmon.recipe.ts",
+    "date": "2026-12-12",
+    "versionId": "salted-salmon-v1",
+    "evidence": "Author-approved publication of the reviewed recipe on 12 December 2026."
   }
 }

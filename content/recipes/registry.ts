@@ -1,3 +1,5 @@
+import { recipeSlugs } from '../../lib/i18n/recipe-slugs.ts';
+import { isRecipeLocalePublishable } from '../../lib/i18n/publication.ts';
 import { appleCottageCheeseCookiesRecipe } from './apple-cottage-cheese-cookies.recipe.ts';
 import { getStepHelpDefinitions } from './step-help.ts';
 import { appleBananaFrittersRecipe } from './apple-banana-fritters.recipe.ts';
@@ -12,6 +14,9 @@ import { christmasGingerCookiesRecipe } from './christmas-ginger-cookies.recipe.
 import { cinnamonRollsRecipe } from './cinnamon-rolls.recipe.ts';
 import { cottageCheeseWafflesRecipe } from './cottage-cheese-waffles.recipe.ts';
 import { crepesRecipe } from './crepes.recipe.ts';
+import { nalysnykyRecipe } from './crepes-nalysnyky.recipe.ts';
+import { crepeRollsRecipe } from './crepes-sushi.recipe.ts';
+import { saltedSalmonRecipe } from './salted-salmon.recipe.ts';
 import { crinkleCookiesRecipe } from './crinkle-cookies.recipe.ts';
 import {
   egglessVanillaCustardRecipe,
@@ -56,6 +61,9 @@ export const recipes: readonly Recipe[] = [
   carrotCakeRecipe,
   spongeCakeRecipe,
   crepesRecipe,
+  nalysnykyRecipe,
+  crepeRollsRecipe,
+  saltedSalmonRecipe,
   fruitSpongeRollRecipe,
   bananaBreadRecipe,
   lazyDumplingsRecipe,
@@ -108,7 +116,18 @@ function planningNote(
     : null;
 }
 
-function ingredientGuide(line: IngredientLine | undefined, locale: AppLocale) {
+function ingredientGuide(line: IngredientLine | undefined, locale: AppLocale, draft = false) {
+  const linked = line?.options.find((option) => option.recipeId);
+  if (linked?.recipeId) {
+    const target = getRecipe(linked.recipeId);
+    const slug = recipeSlugs[linked.recipeId]?.[locale];
+    if (!target || !slug) return undefined;
+    const draftTranslation = draft && target.publicationStatus === 'unpublished' &&
+      (locale === 'uk' || target.translationState[locale] !== 'sourceDraft');
+    return isRecipeLocalePublishable(target, locale) || draftTranslation
+      ? { label: linked.name[locale], href: `/${locale}/recipes/${slug}` }
+      : undefined;
+  }
   const option = line?.options.find((item) => item.article?.locale === locale);
   const href = option?.article?.path;
   return option && href ? { label: option.name[locale], href } : undefined;
@@ -209,7 +228,7 @@ export function projectRecipeContent(
           ingredientId: option.ingredientId,
           name: option.name[locale],
         })),
-        guide: ingredientGuide(line, locale),
+        guide: ingredientGuide(line, locale, recipe.publicationStatus === 'unpublished'),
         choose: line.choose,
         quantity: line.quantity,
         optional: line.optional,

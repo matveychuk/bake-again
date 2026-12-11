@@ -1,5 +1,11 @@
 # Design system changelog
 
+## 2026-12-12 · Recipe ideas with photographs
+
+Thin crepes, both filled crepes and lightly cured salmon show the same localized
+recipe cards before cooking and after the last step. General recommendations
+continue below with dishes from other collections.
+
 ## 2026-12-10 · Localized homepage previews
 
 The homepage uses Sasha’s clean Napoleon photograph. Shared links show the card

@@ -61,6 +61,11 @@ const dishAliases: Record<string, string[]> = {
     'brazo de reina de frambuesas',
     'rollo de frutas',
   ],
+  'crepes-nalysnyky': [
+    'налисники з сиром на сковороді', 'млинці з сиром та родзинками', 'налисники без глютену',
+    'nalysnyky', 'Ukrainian cheese crepes', 'gluten-free sweet cheese crepes',
+    'crepes sin gluten', 'crepes de requesón', 'crepas rellenas de requesón',
+  ],
   crepes: [
     'млинці',
     'млинець',
@@ -70,6 +75,11 @@ const dishAliases: Record<string, string[]> = {
     'налисники',
     'crepe',
     'crepes',
+  ],
+  'crepes-sushi': [
+    'суші з млинців', 'роли з млинців', 'млинець з лососем', 'млинці з рибою і авокадо', 'млинці з рибою та крем сиром',
+    'crepe sushi roll', 'savory crepe rolls', 'savoury crepe rolls', 'salmon crepe rollups',
+    'rollitos de crepes salados', 'crepes salados rellenos', 'crepas saladas con salmón',
   ],
   'apple-fritters': [
     'оладки',

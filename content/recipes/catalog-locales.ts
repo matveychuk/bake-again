@@ -30,10 +30,7 @@ export function getRecipeDetailTitleParts(
     };
   }
   if (locale === 'es') {
-    const suffix = ' sin gluten';
-    const recipeName = title.toLocaleLowerCase('es').endsWith(suffix)
-      ? title.slice(0, -suffix.length)
-      : title;
+    const recipeName = title.replace(/\s+sin gluten\b/i, '').trim();
 
     return { glutenFreeLabel: 'Sin gluten', recipeName };
   }

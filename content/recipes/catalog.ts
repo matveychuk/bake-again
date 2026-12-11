@@ -52,7 +52,7 @@ export function getRecipeCatalog(
   scope: CatalogScope = 'published',
 ): RecipeCatalogEntry[] {
   const entries: RecipeCatalogEntry[] = recipeInventory.flatMap((recipe) => {
-    const publicationStatus = getRecipePublicationStatus(recipe.id);
+    const publicationStatus = getRecipePublicationStatus(recipe.id, locale);
     if (
       !publicationStatus ||
       publicationStatus === 'archived' ||

@@ -20,14 +20,36 @@ void test('blank queries retain catalogue order; punctuation and unknown queries
 });
 
 void test('finds curated crepe aliases and keeps fritters a separate dish family', () => {
-  for (const query of [
-    'млинці',
-    'млинки',
-    'млинчики',
-    'налисники',
-    'млинець',
-  ]) {
+  for (const query of ['млинки', 'млинчики']) {
     assert.deepEqual(ids(query), ['crepes'], query);
+  }
+  assert.deepEqual(ids('млинці'), ['crepes', 'crepes-nalysnyky', 'crepes-sushi']);
+  assert.deepEqual(ids('млинець'), ['crepes', 'crepes-sushi']);
+  for (const query of ['млинці', 'млинець']) {
+    assert.deepEqual(search('uk', query).map(recipe => recipe.id), ids(query));
+  }
+  assert.deepEqual(ids('суші'), ['crepes-sushi']);
+  for (const [locale, query] of [
+    ['uk', 'млинці з рибою і авокадо'],
+    ['es', 'rollitos de crepes salados'],
+    ['es', 'crepas saladas con salmón'],
+    ['en', 'crepe sushi roll'],
+    ['en', 'savoury crepe rolls'],
+  ] as const) {
+    assert.equal(searchRecipes(locale, query)[0]?.id, 'crepes-sushi', query);
+  }
+  assert.equal(search('uk', 'суші')[0]?.id, 'crepes-sushi');
+  assert.deepEqual(ids('налисники'), ['crepes-nalysnyky', 'crepes']);
+  assert.deepEqual(search('uk', 'налисники').map(recipe => recipe.id), ids('налисники'));
+  for (const [locale, query] of [
+    ['uk', 'налисники з сиром на сковороді'],
+    ['uk', 'млинці з сиром та родзинками'],
+    ['es', 'crepes sin gluten rellenos de queso y pasas'],
+    ['es', 'crepas de requesón'],
+    ['en', 'Ukrainian crepes with cheese'],
+    ['en', 'sweet cheese crepes'],
+  ] as const) {
+    assert.equal(searchRecipes(locale, query)[0]?.id, 'crepes-nalysnyky', query);
   }
   assert.deepEqual(
     new Set(ids('оладки')),

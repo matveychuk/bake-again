@@ -441,6 +441,9 @@ variation.
 
 ## Cook Mode entry
 
+- A recipe with a curated “What to make” heading shows localized discovery photo cards
+  before the ingredients and again immediately after the final step. Keep the two groups
+  in the same order and reserve the later discovery section for other recipes.
 - `RecipeRelatedLink` keeps related-recipe and reusable-component URLs canonical while
   recording a short-lived, same-tab return marker. `RecipeBackLink` consumes that marker,
   or a same-site recipe referrer, and then uses native history to return to the exact

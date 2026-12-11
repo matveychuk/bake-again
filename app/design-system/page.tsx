@@ -93,6 +93,8 @@ import { glutenFreeNapoleonRecipe } from '@/content/recipes/gluten-free-napoleon
 import { recipeDetailTitles } from '@/content/recipes/catalog-locales';
 import { getRecipeCreamOptions } from '@/content/recipes/cream-option-copy';
 import styles from './design-system.module.css';
+import { RelatedRecipeNavigation } from '@/components/recipe/related-recipe-navigation';
+import { crepesRecipe } from '@/content/recipes/crepes.recipe';
 import { RecipeUtilityActions } from '@/components/recipe/recipe-utility-actions';
 import { recipePublicLink } from '@/content/recipes/recipe-public-link';
 import { RecipeDiscovery } from '@/components/recipe/recipe-discovery';
@@ -1107,6 +1109,11 @@ export default function DesignSystemPage() {
                       lang={locale}
                       id={`recipe-utilities-${locale}`}
                     >
+                      <RelatedRecipeNavigation
+                        recipeIds={crepesRecipe.relatedRecipeIds}
+                        heading={crepesRecipe.relatedRecipeHeading[locale]}
+                        locale={locale}
+                      />
                       <RecipeUtilityActions
                         locale={locale}
                         title={recipeDetailTitles['plum-cake'][locale]}

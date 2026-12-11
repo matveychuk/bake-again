@@ -81,6 +81,10 @@ async function prepareAsset(sourceFilename, outputFilename) {
     const paired = relative.startsWith('images/articles/flour-blend/') &&
       ['rice-flour', 'corn-flour', 'potato-starch', 'flour-layers'].includes(path.basename(relative, '.webp'));
     bounds = paired ? { width: 720, height: 720, fit: 'inside' } : { width: 720 };
+  } else if (relative.startsWith('media/recipes/crepes-nalysnyky/')) {
+    bounds = { width: relative.endsWith('/plated-3397.webp') ? 1200 : 720 };
+  } else if (relative.startsWith('media/recipes/crepes-sushi/')) {
+    bounds = { width: relative.endsWith('/rolls-closeup-3364.webp') ? 1200 : 480 };
   } else if (relative.startsWith('media/recipes/christmas-ginger-cookies/steps/')) {
     bounds = { width: 720, height: 720, fit: 'inside' };
   } else if (relative.startsWith('media/recipes/banana-bread/author/')) {

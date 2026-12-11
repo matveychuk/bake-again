@@ -77,6 +77,7 @@ export function recipeStructuredData(
   const recipe = getRecipeDocument(id, locale)!.recipe;
   const facts = recipe.searchMetadata;
   const dateModified = recipeLastModified(recipe);
+  const images = (recipeSearchImages[`${id}-${locale}`] ?? recipeSearchImages[id])?.images.map((image) => image.url) ?? (page.image ? [page.image] : []);
   const totalMinutes = content.timing?.totalElapsedMinutes;
   const activeMinutes = content.timing?.activeMinutes;
   return {
@@ -88,9 +89,7 @@ export function recipeStructuredData(
     name: page.title,
     description: page.seoDescription,
     inLanguage: locale,
-    image: (
-      (recipeSearchImages[`${id}-${locale}`] ?? recipeSearchImages[id])?.images.map((image) => image.url) ?? [page.image]
-    ).map(absoluteUrl),
+    ...(images.length > 0 && { image: images.map(absoluteUrl) }),
     author: {
       '@type': 'Person',
       name: locale === 'uk' ? 'Саша' : 'Sasha',

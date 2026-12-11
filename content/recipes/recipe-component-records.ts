@@ -9,6 +9,7 @@ export const reusableComponentRecipeIds = [
   ...reusableCreamRecipeIds,
   'chocolate-glaze',
   'chocolate-ganache',
+  'salted-salmon',
 ] as const;
 export function isReusableComponentRecipeId(id: string) {
   return reusableComponentRecipeIds.some((candidate) => candidate === id);

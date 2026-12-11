@@ -27,8 +27,8 @@ import { RecipeDetailTitle } from '@/components/recipe/recipe-detail-title';
 import { RecipeBakeMemory } from '@/components/recipe/recipe-bake-memory';
 import { RecipeBackLink } from '@/components/recipe/recipe-back-link';
 import { RecipeStepContent } from '@/components/recipe/recipe-step-content';
-import { RecipePlanItem } from '@/components/recipe/recipe-plan-item';
-import { RecipeRelatedLink } from '@/components/recipe/recipe-related-link';
+import { RecipePlanItem, RecipePlanNote } from '@/components/recipe/recipe-plan-item';
+import { RelatedRecipeNavigation } from './related-recipe-navigation';
 import { TechniqueHelp } from '@/components/techniques/technique-help';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
@@ -95,7 +95,7 @@ export function InventoryRecipeDetail({
   isStandaloneComponent?: boolean;
   configurationSearch?: string;
 }) {
-  const isDraft = getRecipePublicationStatus(recipe.id) === 'unpublished';
+  const isDraft = getRecipePublicationStatus(recipe.id, locale) === 'unpublished';
   const baseStructured = getRecipeContent(recipe.id, locale);
   const selectedCreamRecipeId = resolveSelectedCreamRecipeId(
     baseStructured,
@@ -191,6 +191,9 @@ export function InventoryRecipeDetail({
       : `/recipes/${recipeId}`;
   };
   const host = document?.recipe;
+  const relatedLinks = structured?.relatedRecipes;
+  const shortcutStep = host?.steps.find(step => step.jumpLinkLabel?.[locale]);
+  const shortcutLabel = shortcutStep?.jumpLinkLabel?.[locale];
   const includedCreamId = host?.creamOptions?.includedCreamId;
   const needsCream = Boolean(host?.creamOptions && !includedCreamId && !selectedCreamRecipeId);
   const creamOptions = getRecipeCreamOptions(host, locale, linkedRecipePath);
@@ -228,6 +231,7 @@ export function InventoryRecipeDetail({
     return (
       <RecipePrintView
         content={configuredStructured}
+        planningNotes={document?.recipe.beforeStart}
         locale={locale}
         title={detailTitle}
         href={publicLink.href}
@@ -311,7 +315,12 @@ export function InventoryRecipeDetail({
             <p className={styles.summary}>
               {document?.recipe.summary[locale] ?? copy?.summary[locale] ?? recipe.summary}
             </p>
-            <RecipeSectionNavigation locale={locale} />
+            <RecipeSectionNavigation
+              locale={locale}
+              stepLink={shortcutStep && shortcutLabel
+                ? { href: `#recipe-step-${shortcutStep.id}`, label: shortcutLabel }
+                : undefined}
+            />
           </div>
           {(heroMedia?.path ?? recipe.image) && (
             <div className={styles.heroImage} data-fit={heroMedia?.fit}>
@@ -355,19 +364,12 @@ export function InventoryRecipeDetail({
           />
         ) : null}
 
-        {structured?.relatedRecipes?.length ? (
-          <nav
-            className={styles.sectionNavigation}
-            aria-label={readerCopy.recipeParts}
-          >
-            {structured.relatedRecipes.map((id) => (
-              <RecipeRelatedLink key={id} href={linkedRecipePath(id)}>
-                {catalogLocaleCopy[id]?.title[locale] ??
-                  recipeDetailTitles[id]?.[locale] ??
-                  id}
-              </RecipeRelatedLink>
-            ))}
-          </nav>
+        {relatedLinks?.length ? (
+          <RelatedRecipeNavigation
+            locale={locale}
+            recipeIds={relatedLinks}
+            heading={host?.relatedRecipeHeading?.[locale]}
+          />
         ) : null}
 
         {structured?.beforeStart?.length || techniques.length > 0 ? (
@@ -385,7 +387,7 @@ export function InventoryRecipeDetail({
             <div className={styles.planGrid}>
               {(structured?.beforeStart ?? []).map((item) => (
                 <RecipePlanItem key={item} label={messages.keepInMind}>
-                  {item}
+                  <RecipePlanNote text={item} items={host?.beforeStart} locale={locale} />
                 </RecipePlanItem>
               ))}
               {techniques.map((reference) => (
@@ -500,7 +502,7 @@ export function InventoryRecipeDetail({
             {methodSteps.length > 0 ? (
               <ol className={styles.steps}>
                 {methodSteps.map((step, index) => (
-                  <li key={step.id} id={step.id === includedCreamId ? `recipe-step-${step.id}` : undefined}>
+                  <li key={step.id} id={`recipe-step-${step.id}`} tabIndex={step.id === shortcutStep?.id ? -1 : undefined}>
                     <RecipeStepContent
                       stepNumber={String(index + 1).padStart(2, '0')}
                       meta={step.meta}
@@ -591,6 +593,13 @@ export function InventoryRecipeDetail({
             )}
           </section>
         </RecipeQuantityNavigation>
+        {host?.relatedRecipeHeading && relatedLinks?.length ? (
+          <RelatedRecipeNavigation
+            locale={locale}
+            recipeIds={relatedLinks}
+            heading={host.relatedRecipeHeading[locale]}
+          />
+        ) : null}
         {showEditorialNotes &&
           !concise &&
           (copy?.publicationNote?.[locale] || structured?.gapNote) && (
@@ -613,6 +622,7 @@ export function InventoryRecipeDetail({
         )}
         {!isDraft && (
           <RecipeDiscovery
+            excludeRecipeIds={host?.relatedRecipeHeading ? relatedLinks : undefined}
             locale={locale}
             currentRecipeId={recipe.id}
           />

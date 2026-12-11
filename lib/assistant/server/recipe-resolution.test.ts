@@ -4,6 +4,7 @@ import {
   recipeDocuments,
   getRecipeContent,
 } from '../../../content/recipes/registry.ts';
+import { getPublishableRecipeLocales } from '../../i18n/publication.ts';
 import { getAssistantRecipeDocument } from './recipe-resolution.ts';
 import { createAssistantService } from './service.ts';
 import { buildAssistantContext } from './context.ts';
@@ -41,7 +42,7 @@ void test('every published recipe reaches the provider with its own recorded con
   for (const document of recipeDocuments.filter(
     (document) => document.recipe.publicationStatus === 'published',
   )) {
-    for (const locale of ['en', 'es', 'uk'] as const) {
+    for (const locale of getPublishableRecipeLocales(document.recipe)) {
       const request = requestFor(document.recipe.id, locale);
       const previousCalls = calls;
       const service = createAssistantService({
@@ -90,9 +91,7 @@ void test('every published recipe reaches the provider with its own recorded con
   }
   assert.equal(
     calls,
-    recipeDocuments.filter(
-      (document) => document.recipe.publicationStatus === 'published',
-    ).length * 3,
+    recipeDocuments.flatMap(({ recipe }) => getPublishableRecipeLocales(recipe)).length,
   );
 });
 

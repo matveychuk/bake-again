@@ -721,14 +721,19 @@ export const crepesRecipe = {
       },
     },
   ],
-  relatedRecipeIds: [],
+  relatedRecipeHeading: {
+    uk: 'Що приготувати з цих млинців',
+    en: 'What to make with these crepes',
+    es: 'Qué preparar con estos crepes',
+  },
+  relatedRecipeIds: ['crepes-nalysnyky', 'crepes-sushi'],
   sources: [
     {
       id: 'crepes-recorded-source',
       file: 'Bake-Again-Bezghliutenovi-mlyntsi-v6.pdf',
       locator:
         'Final PDF, pages 1–5; author confirmed final quantities and steps on 2026-11-18',
-      note: 'Master: /Users/sasha/Bake Again Media/pdf/Bake-Again-Bezghliutenovi-mlyntsi-v6.pdf. Supersedes archived notebook quantities. Step images extracted unchanged from this PDF; camera originals are not available here.',
+      note: 'Master: media/recipes/crepes/PDF/UK/Bake-Again-Bezghliutenovi-mlyntsi-v6.pdf. Supersedes archived notebook quantities. Step images extracted unchanged from this PDF; camera originals are not available here.',
     },
   ],
   contentGaps: [],

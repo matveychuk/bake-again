@@ -34,11 +34,10 @@ export function RecipeCard({
   headingLevel,
   discoveryLink,
 }: {
-  recipe: RecipeCardData;
   headingLevel?: 'h2' | 'h3';
 } & (
-  | { variant: 'discovery'; discoveryLink?: { href: string; title: string } }
-  | { variant?: 'full' | 'compact'; discoveryLink?: never }
+  | { recipe: Pick<RecipeCardData, 'id' | 'href' | 'title' | 'image' | 'alt'> & Partial<RecipeCardData>; variant: 'discovery'; discoveryLink?: { href: string; title: string } }
+  | { recipe: RecipeCardData; variant?: 'full' | 'compact'; discoveryLink?: never }
 )) {
   const { href, title } = discoveryLink ?? recipe;
   const locale = recipe.locale ?? 'en';
@@ -132,7 +131,7 @@ export function RecipeCard({
             className="recipe-collections"
             aria-label={messages.catalog.collectionsLabel}
           >
-            {recipe.collections.map((collection) => (
+            {recipe.collections?.map((collection) => (
               <li key={collection.id}>
                 <a
                   href={`${collectionPath}?collection=${collection.id}#recipes`}

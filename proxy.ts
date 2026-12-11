@@ -72,7 +72,7 @@ export function proxy(request: NextRequest) {
         : null) ??
       getRecipeIdFromLegacySlug(parts[1]) ??
       getInventoryRecipe(parts[1])?.id;
-    if (!id || !canReadRecipe(id, local))
+    if (!id || !canReadRecipe(id, local, pathLocale ?? defaultLocale))
       return localizedNotFound(request, pathLocale ?? defaultLocale);
   }
 

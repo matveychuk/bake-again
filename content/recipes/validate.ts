@@ -18,6 +18,14 @@ export function validateRecipe(
   const mediaIds = new Set(recipe.media.map((item) => item.id));
   const equipmentIds = new Set(recipe.equipment.map((item) => item.id));
   const sourceIds = new Set(recipe.sources.map((item) => item.id));
+  for (const item of recipe.beforeStart) {
+    if (!item.recipeLink) continue;
+    if (registeredIds) check(registeredIds.has(item.recipeLink.recipeId), 'unknown planning recipe link');
+    for (const locale of recipeLocales) {
+      const label = item.recipeLink.label[locale];
+      check(label && item.text[locale].includes(label), `${item.id}: missing ${locale} planning link text`);
+    }
+  }
   unique(
     lines.map((line) => line.id),
     'ingredient',

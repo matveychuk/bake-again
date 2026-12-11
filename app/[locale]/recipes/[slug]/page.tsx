@@ -11,6 +11,7 @@ import {
   getLocalizedRecipePath,
   getRecipeIdFromLocalizedSlug,
 } from '@/lib/i18n/routes';
+import { isRecipeLocalePublishable } from '@/lib/i18n/publication';
 import { recipeDocuments } from '@/content/recipes/registry';
 
 type LocalizedRecipePageProps = {
@@ -21,7 +22,7 @@ type LocalizedRecipePageProps = {
 export function generateStaticParams() {
   return supportedLocales.flatMap((locale) =>
     recipeDocuments
-      .filter((document) => document.recipe.publicationStatus === 'published')
+      .filter((document) => isRecipeLocalePublishable(document.recipe, locale))
       .map((document) => ({
         locale,
         slug: getLocalizedRecipePath(document.recipe.id, locale)!

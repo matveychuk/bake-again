@@ -36,19 +36,21 @@ export function RecipeDiscovery({
   locale,
   currentRecipeId,
   preview = false,
+  excludeRecipeIds = [],
   placement = 'recipe',
   catalogLinkVariant = 'default',
 }: {
   locale: AppLocale;
   currentRecipeId: string;
   preview?: boolean;
+  excludeRecipeIds?: string[];
   placement?: 'recipe' | 'cook-completion';
   catalogLinkVariant?: 'link' | 'default';
 }) {
   const catalog = getRecipeCatalog(locale);
   const { related, commonCollection, more } = getRecipeRecommendations(
     currentRecipeId,
-    catalog,
+    catalog.filter((entry) => !excludeRecipeIds.includes(entry.id)),
   );
   const copy = headings[locale];
   const completion = placement === 'cook-completion';

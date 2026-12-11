@@ -85,6 +85,21 @@ export const recipeSlugs: Record<string, Record<AppLocale, string>> = {
     en: 'gluten-free-crepes',
     es: 'crepes-sin-gluten',
   },
+  'crepes-nalysnyky': {
+    uk: 'nalysnyky-z-syrom-i-rodzynkamy',
+    en: 'gluten-free-ukrainian-cheese-crepes',
+    es: 'crepes-sin-gluten-rellenos-de-queso-y-pasas',
+  },
+  'crepes-sushi': {
+    uk: 'mlyntsevi-roly-z-ryboiu-ta-manho',
+    en: 'gluten-free-sushi-crepe-rolls-with-salmon',
+    es: 'rollitos-de-crepes-sin-gluten-con-salmon',
+  },
+  'salted-salmon': {
+    uk: 'malosolnyi-losos',
+    en: 'salted-salmon',
+    es: 'salted-salmon',
+  },
   'fruit-sponge-roll': {
     uk: 'bezghliutenovyi-biskvitnyi-rulet-z-fruktamy',
     en: 'gluten-free-fruit-sponge-roll',

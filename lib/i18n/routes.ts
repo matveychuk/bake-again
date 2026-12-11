@@ -1,3 +1,4 @@
+import { getRecipePublicationStatus } from '../../content/recipes/publication.ts';
 import { recipeSlugs } from './recipe-slugs.ts';
 import { personalStateRecipes } from '../../content/recipes/registry.ts';
 import { recipeInventory } from '../../content/recipes/inventory.ts';
@@ -93,7 +94,9 @@ export function getLocaleSwitchPath(
   const suffixIndex = location.search(/[?#]/);
   const pathname = suffixIndex < 0 ? location : location.slice(0, suffixIndex);
   const suffix = suffixIndex < 0 ? '' : location.slice(suffixIndex);
-  return `${getLocaleSwitchPathname(pathname, targetLocale)}${suffix}`;
+  const target = getLocaleSwitchPathname(pathname, targetLocale);
+  if (target === localeHomePath(targetLocale) && stripLocalePrefix(pathname).startsWith('/recipes/')) return target;
+  return `${target}${suffix}`;
 }
 
 function getLocaleSwitchPathname(
@@ -113,6 +116,8 @@ function getLocaleSwitchPathname(
       getRecipeIdFromLegacySlug(slug) ??
       recipeInventory.find((recipe) => recipe.slug === slug)?.id ??
       null;
+    if (recipeId && getRecipePublicationStatus(recipeId) === 'published' &&
+        getRecipePublicationStatus(recipeId, targetLocale) !== 'published') return localeHomePath(targetLocale);
     const localizedPath = recipeId
       ? getLocalizedRecipePath(recipeId, targetLocale, cookSuffix)
       : null;

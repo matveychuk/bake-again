@@ -12,6 +12,7 @@ import {
 } from '../../content/recipes/search-metadata.ts';
 import { publishedTechniques } from '../../content/techniques/registry.ts';
 import { websiteStructuredData } from './website.ts';
+import { getPublishableRecipeLocales, isRecipeLocalePublishable } from '../i18n/publication.ts';
 import { supportedLocales } from '../i18n/config.ts';
 import {
   recipeIdForSlug,
@@ -37,9 +38,9 @@ void test('published translations have unique canonical URLs, reciprocal alterna
       const metadata = recipeMetadata(recipe.id, locale);
       assert.equal(
         (metadata.robots as { index: boolean }).index,
-        recipe.publicationStatus === 'published',
+        isRecipeLocalePublishable(recipe, locale),
       );
-      if (recipe.publicationStatus !== 'published') continue;
+      if (!isRecipeLocalePublishable(recipe, locale)) continue;
       assert.ok(recipeSeo[recipe.id]?.[locale]?.description);
       const canonical = metadata.alternates?.canonical;
       assert.equal(typeof canonical, 'string');
@@ -48,9 +49,10 @@ void test('published translations have unique canonical URLs, reciprocal alterna
       assert.ok(canonical.startsWith('https://bakeagain.com/'));
       assert.ok(!urls.has(canonical));
       urls.add(canonical);
-      assert.equal(Object.keys(metadata.alternates!.languages!).length, 4);
+      const languages = getPublishableRecipeLocales(recipe);
+      assert.deepEqual(Object.keys(metadata.alternates!.languages!).sort(), [...languages, ...(languages.includes('en') ? ['x-default'] : [])].sort());
     }
-  assert.equal(urls.size, 78);
+  assert.equal(urls.size, 85);
 });
 
 void test('public pages share the localized card unless they provide their own photo', () => {
@@ -84,14 +86,15 @@ void test('public pages share the localized card unless they provide their own p
 
 void test('sitemap contains only published canonical pages and reciprocal language links', () => {
   const entries = sitemapEntries();
-  assert.equal(entries.length, 94);
-  const articleUrls = [
+  assert.equal(entries.length, 101);
+  const ukrainianOnlyUrls = [
+    'https://bakeagain.com/uk/recipes/malosolnyi-losos',
     'https://bakeagain.com/uk/blog',
     'https://bakeagain.com/uk/blog/psyllium',
     'https://bakeagain.com/uk/blog/xanthan-gum',
     'https://bakeagain.com/uk/blog/bezghliutenova-sumish-svoimy-rukamy',
   ];
-  for (const url of articleUrls) {
+  for (const url of ukrainianOnlyUrls) {
     assert.deepEqual(entries.find((entry) => entry.url === url)?.alternatives, [
       { locale: 'uk', url },
     ]);
@@ -100,7 +103,7 @@ void test('sitemap contains only published canonical pages and reciprocal langua
   for (const entry of entries) {
     assert.ok(!/\/cook|\/saved|\/drafts|shopping-list|[?]/.test(entry.url));
     assert.ok(entry.alternatives.some((alt) => alt.url === entry.url));
-    if (!articleUrls.includes(entry.url)) assert.equal(entry.alternatives.length, 4);
+    if (!ukrainianOnlyUrls.includes(entry.url)) assert.equal(entry.alternatives.length, 4);
   }
   for (const { recipe } of recipeDocuments.filter(
     (d) => d.recipe.publicationStatus !== 'published',
@@ -121,7 +124,7 @@ void test('Recipe data follows visible quantities and instructions without inven
     for (const locale of supportedLocales) {
       const content = getRecipeContent(recipe.id, locale)!;
       const data = recipeStructuredData(recipe.id, locale, content);
-      if (recipe.publicationStatus !== 'published') {
+      if (!isRecipeLocalePublishable(recipe, locale)) {
         assert.equal(data, null);
         continue;
       }
@@ -145,7 +148,8 @@ void test('Recipe data follows visible quantities and instructions without inven
       assert.ok(!('review' in data));
       assert.ok(!('aggregateRating' in data));
       assert.ok(!('nutrition' in data));
-      assert.ok(data.image[0].endsWith('.webp'));
+      if (recipe.heroMediaId) assert.ok(data.image?.[0].endsWith('.webp'));
+      else assert.equal(data.image, undefined);
       if (content.timing?.totalElapsedMinutes == null)
         assert.ok(!('totalTime' in data));
     }
@@ -162,8 +166,8 @@ void test('x-default always targets the canonical English translation, including
   for (const { recipe } of recipeDocuments.filter(
     (d) => d.recipe.publicationStatus === 'published',
   )) {
-    const english = recipeMetadata(recipe.id, 'en').alternates!.canonical;
-    for (const locale of supportedLocales) {
+    const english = recipeMetadata(recipe.id, 'en').alternates?.canonical;
+    for (const locale of getPublishableRecipeLocales(recipe)) {
       const metadata = recipeMetadata(recipe.id, locale);
       assert.equal(metadata.alternates!.languages!['x-default'], english);
       assert.equal((metadata.openGraph as { type: string }).type, 'article');
@@ -216,6 +220,7 @@ void test('x-default always targets the canonical English translation, including
 
 void test('dates, durations, cuisine and keywords are conditional source facts shared across languages', () => {
   const cuisineIds = [
+    'crepes-nalysnyky',
     'gluten-free-napoleon',
     'crepes',
     'lazy-dumplings',
@@ -226,7 +231,7 @@ void test('dates, durations, cuisine and keywords are conditional source facts s
     (d) => d.recipe.publicationStatus === 'published',
   )) {
     assert.equal(recipe.searchMetadata, recipeSearchMetadata[recipe.id]);
-    for (const locale of supportedLocales) {
+    for (const locale of getPublishableRecipeLocales(recipe)) {
       const content = getRecipeContent(recipe.id, locale)!;
       const data = recipeStructuredData(recipe.id, locale, content)!;
       const facts = getRecipeDocument(recipe.id, locale)!.recipe.searchMetadata!;

@@ -67,7 +67,7 @@ const sitemap = await sitemapResponse.text();
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
-assert.equal(entries.length, 94);
+assert.equal(entries.length, 101);
 const pancakePaths = [
   '/uk/recipes/bezghliutenovi-pankeiky-na-molotsi',
   '/en/recipes/fluffy-gluten-free-pancakes',
@@ -78,10 +78,19 @@ const cookiePaths = [
   '/en/recipes/christmas-ginger-cookies',
   '/es/recipes/galletas-navidenas-de-jengibre-sin-gluten',
 ];
+const salmonPath = '/uk/recipes/malosolnyi-losos';
+const filledCrepeImages = new Map([
+  ...['/uk/recipes/nalysnyky-z-syrom-i-rodzynkamy', '/en/recipes/gluten-free-ukrainian-cheese-crepes', '/es/recipes/crepes-sin-gluten-rellenos-de-queso-y-pasas']
+    .map(path => [path, '/media/recipes/crepes-nalysnyky/plated-3397.webp']),
+  ...['/uk/recipes/mlyntsevi-roly-z-ryboiu-ta-manho', '/en/recipes/gluten-free-sushi-crepe-rolls-with-salmon', '/es/recipes/rollitos-de-crepes-sin-gluten-con-salmon']
+    .map(path => [path, '/media/recipes/crepes-sushi/rolls-closeup-3364.webp']),
+]);
 const isUkBlogPath = (path) => path === '/uk/blog' || path.startsWith('/uk/blog/');
 for (const entry of entries) {
-  if (entry.includes('<loc>https://bakeagain.com/uk/blog')) {
-    assert.doesNotMatch(entry, /<lastmod>/);
+  const path = new URL(entry.match(/<loc>(.*?)<\/loc>/)[1]).pathname;
+  if (isUkBlogPath(path) || path === salmonPath) {
+    if (path === salmonPath) assert.match(entry, /<lastmod>2026-12-12/);
+    else assert.doesNotMatch(entry, /<lastmod>/);
     assert.match(entry, /hreflang="uk"/);
     assert.doesNotMatch(entry, /hreflang="(?:en|es|x-default)"/);
   } else {
@@ -132,7 +141,7 @@ for (const entry of entries) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   const head = html.slice(0, html.indexOf('</head>'));
-  assert.ok(head.toLowerCase().includes(isUkBlogPath(path) ? 'hreflang="uk"' : 'hreflang="x-default"'), path);
+  assert.ok(head.toLowerCase().includes(isUkBlogPath(path) || path === salmonPath ? 'hreflang="uk"' : 'hreflang="x-default"'), path);
   checkVerification(head);
   if (path.includes('/recipes/')) {
     const recipe = schemas(html).find((schema) => schema['@type'] === 'Recipe');
@@ -149,6 +158,8 @@ for (const entry of entries) {
       assert.equal(recipe.datePublished, '2026-12-10');
       assert.equal(recipe.totalTime, 'PT50M');
       assert.match(recipe.recipeYield, /15/);
+    } else if (filledCrepeImages.has(path) || path === salmonPath) {
+      assert.equal(recipe.datePublished, '2026-12-12');
     } else {
       assert.ok(!('datePublished' in recipe));
     }
@@ -157,6 +168,11 @@ for (const entry of entries) {
     if (cookiePaths.includes(path)) {
       assert.equal(recipe.prepTime, 'PT40M');
       assert.deepEqual(recipe.image, ['https://bakeagain.com/images/recipes/christmas-ginger-cookies-hero-v2.webp']);
+      recipePages++;
+      continue;
+    }
+    if (filledCrepeImages.has(path) || path === salmonPath) {
+      assert.deepEqual(recipe.image, path === salmonPath ? undefined : [site + filledCrepeImages.get(path)]);
       recipePages++;
       continue;
     }
@@ -170,7 +186,7 @@ for (const entry of entries) {
     recipePages++;
   }
 }
-assert.equal(recipePages, 78);
+assert.equal(recipePages, 85);
 for (const [locale, slug] of Object.entries(slugs)) {
   const html = await (await request(`/${locale}/recipes/${slug}`)).text();
   assert.equal(

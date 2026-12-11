@@ -5,6 +5,8 @@ import type { AppLocale } from '@/lib/i18n/config';
 import { formatNumber } from '@/lib/i18n/format';
 import { getUiMessages } from '@/lib/i18n/messages';
 import { Button } from '@/components/ui/button';
+import { RecipePlanNote } from './recipe-plan-item';
+import type { BeforeStartItem } from '@/content/recipes/recipe.types';
 import { RecipeOverview } from './recipe-overview';
 import { RecipeIngredientChecklist } from './recipe-ingredient-checklist';
 import { RecipeStepContent } from './recipe-step-content';
@@ -18,6 +20,7 @@ import styles from './recipe-print-view.module.css';
 /** Receives the same resolved/scaled content as recipe detail, with no personal state. */
 export function RecipePrintView({
   content,
+  planningNotes,
   locale,
   title,
   href,
@@ -28,6 +31,7 @@ export function RecipePrintView({
   needsCream,
 }: {
   content: StructuredRecipeContent;
+  planningNotes?: BeforeStartItem[];
   locale: AppLocale;
   title: string;
   href: string;
@@ -85,7 +89,7 @@ export function RecipePrintView({
             <h2>{messages.beforeStart}</h2>
             <ul>
               {content.beforeStart.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}><RecipePlanNote text={item} items={planningNotes} locale={locale} /></li>
               ))}
             </ul>
           </section>

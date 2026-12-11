@@ -13,10 +13,12 @@ export function RecipeSectionNavigation({
   locale,
   ingredientsHref = '#ingredients',
   methodHref = '#recipe-method',
+  stepLink,
 }: {
   locale: AppLocale;
   ingredientsHref?: string;
   methodHref?: string | null;
+  stepLink?: { href: string; label: string };
 }) {
   const copy = recipeReaderCopy[locale];
   return (
@@ -28,6 +30,12 @@ export function RecipeSectionNavigation({
       {methodHref && (
         <a href={methodHref}>
           <span>{copy.toSteps}</span>
+          <ArrowDown size={16} aria-hidden="true" />
+        </a>
+      )}
+      {stepLink && (
+        <a href={stepLink.href}>
+          <span>{stepLink.label}</span>
           <ArrowDown size={16} aria-hidden="true" />
         </a>
       )}

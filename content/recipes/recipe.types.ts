@@ -80,6 +80,7 @@ export type Duration =
   | { kind: 'minimum'; min: number; unit: 'minute' | 'hour' };
 
 export interface IngredientOption {
+  recipeId?: string;
   article?: { locale: RecipeLocale; path: string };
   ingredientId: string;
   name: LocalizedText;
@@ -292,6 +293,8 @@ export interface StepGuidance {
 }
 
 export interface RecipeStep {
+  /** A reader who already has the base prepared can start at this step. */
+  jumpLinkLabel?: LocalizedText;
   lessonLink?: { lessonId: string; lessonStepId: string };
   lessonLinkText?: LocalizedText;
   helpReference?: { recipeId: string; stepId: string };
@@ -335,6 +338,7 @@ export interface BeforeStartItem {
   id: string;
   text: LocalizedText;
   relatedStepId?: string;
+  recipeLink?: { recipeId: string; label: LocalizedText };
 }
 
 export interface VariationIngredientChange {
@@ -505,6 +509,7 @@ export interface Recipe {
   variations: RecipeVariation[];
   heroMediaId: string | null;
   media: RecipeMedia[];
+  relatedRecipeHeading?: LocalizedText;
   relatedRecipeIds: string[];
   sources: SourceRef[];
   contentGaps: ContentGap[];

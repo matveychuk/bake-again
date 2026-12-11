@@ -29,6 +29,8 @@ void test('reviewed recipes are published, searchable and absent from drafts', (
     for (const id of [
       'cottage-cheese-waffles',
       'crepes',
+      'crepes-nalysnyky',
+      'crepes-sushi',
       'lazy-dumplings',
       'carrot-cake',
       'crinkle-cookies',
@@ -68,6 +70,13 @@ void test('keeps Easter bread and apple charlotte in local drafts', () => {
     );
     assert.equal(canReadRecipe(id, false), false);
     assert.equal(canReadRecipe(id, true), true);
+  }
+});
+
+void test('only the reviewed Ukrainian version of the salmon recipe is public', () => {
+  assert.equal(canReadRecipe('salted-salmon', false, 'uk'), true);
+  for (const locale of ['en', 'es'] as const) {
+    assert.equal(canReadRecipe('salted-salmon', false, locale), false);
   }
 });
 

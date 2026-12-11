@@ -1203,3 +1203,27 @@ stepHelpCatalog['celebration-sponge-cake'] = {
 };
 
 stepHelpCatalog['fruit-sponge-roll']['make-ganache'] = stepHelpCatalog['chocolate-ganache']['make-ganache'];
+
+stepHelpCatalog['crepes-nalysnyky'] = {
+  ...stepHelpCatalog.crepes,
+  ...stepHelpCatalog['chocolate-glaze'],
+  'mix-filling': skip('Склад і порядок змішування є в кроці.'),
+  'roll-nalysnyky': skip('Розподіл начинки та згортання описані в кроці.'),
+  'brown-nalysnyky': skip('Час для кожного боку й ознаки готовності наведені поруч.'),
+  serve: skip('Вишневе варення позначене як необов’язкове, обидва варіанти показані на фото.'),
+};
+
+stepHelpCatalog['crepes-sushi'] = {
+  'cook-rice': skip('Ознака готовності зерна й спосіб охолодження описані в кроці.'),
+  'slice-filling': skip('Форму нарізання риби, фруктів і огірка вказано в кроці.'),
+  'spread-cheese-and-rice': skip('Порядок шарів і місце для смужки начинки описані в кроці.'),
+  'add-filling': skip('Склад і черговість видно в кроці та на авторському фото.'),
+  'roll-and-slice': skip('Напрямок нарізання показано на авторському кадрі.'),
+  dip: skip('Подачу із соєвим соусом описано в кроці.'),
+};
+
+stepHelpCatalog['salted-salmon'] = {
+  'coat-fish': skip('Пропорції наведені в інгредієнтах, а нанесення суміші описано в кроці.'),
+  'chill-fish': skip('Температура та тривалість засолювання в холодильнику зазначені разом.'),
+  'finish-fish': skip('Порядок завершення засолювання і зберігання наведений у кроці.'),
+};
